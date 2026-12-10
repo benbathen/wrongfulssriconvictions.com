@@ -1,0 +1,278 @@
+// Improved styling for the London Gadd article
+.london-gadd-article
+  // color tokens
+  --accent: #c0392b
+  --muted: #777
+  --bg: #ffffff
+  --panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
+
+  font-family: 'Georgia', 'Times New Roman', serif
+  line-height: 1.75
+  color: #222
+  max-width: 980px
+  margin: 2.5rem auto
+  padding: 2.25rem
+  background: linear-gradient(to bottom, var(--bg), #f9f9f9)
+  box-shadow: var(--panel-shadow)
+  border-radius: 10px
+  transition: transform 180ms ease, box-shadow 180ms ease
+
+  &:hover
+    transform: translateY(-3px)
+
+  // Header block
+  .article-header
+    text-align: center
+    margin-bottom: 1.5rem
+
+    h1
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+      font-weight: 700
+      font-size: 2.4rem
+      color: #111
+      margin: 0
+      line-height: 1.12
+
+    .dateline
+      margin-top: 0.5rem
+      font-size: 0.95rem
+      color: var(--muted)
+
+  // Hero image with caption
+  figure.hero
+    margin: 1.25rem 0 2rem 0
+    display: block
+
+    img
+      width: 100%
+      height: auto
+      border-radius: 6px
+      display: block
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12)
+
+    figcaption
+      margin-top: 0.5rem
+      font-size: 0.9rem
+      color: var(--muted)
+      text-align: center
+
+  // Content paragraphs
+  p
+    margin-bottom: 1.25rem
+    font-size: 1.075rem
+    color: #2b2b2b
+
+  // Main title styling (ensure applied even without .article-header wrapper)
+  h1
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-weight: 700
+    font-size: 2.6rem
+    color: #111
+    margin: 0 0 1rem 0
+    line-height: 1.15
+    text-align: center
+
+  // Lead paragraph to orient the reader
+  p.lead
+    font-size: 1.18rem
+    color: #444
+    border-left: 5px solid var(--accent)
+    padding-left: 1rem
+    margin-bottom: 1.5rem
+    font-style: italic
+
+  h2
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-size: 1.65rem
+    color: var(--accent)
+    margin-top: 2rem
+    margin-bottom: 0.75rem
+    padding-bottom: 0.25rem
+    border-bottom: 1px solid #f1f1f1
+    text-align: center
+
+  h3
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-size: 1.35rem
+    color: #2c3e50
+    margin-top: 1.75rem
+    margin-bottom: 0.6rem
+    font-weight: 600
+    text-align: center
+
+  // Inline image used later in article
+  img.inline
+    display: block
+    max-width: 56%
+    height: auto
+    border-radius: 6px
+    margin: 2rem auto
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1)
+
+  // Floating image figures that wrap with text
+  .float-group
+    // contain floats
+    &:after
+      content: ""
+      display: table
+      clear: both
+
+  figure.float-figure
+    width: clamp(220px, 32%, 360px)
+    margin: 0.25rem 1rem 0.75rem 1rem
+    border-radius: 6px
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+    overflow: hidden
+
+    &.float-left
+      float: left
+      shape-outside: margin-box
+
+    &.float-right
+      float: right
+      shape-outside: margin-box
+
+    img
+      display: block
+      width: 100%
+      height: auto
+
+    figcaption
+      font-size: 0.9rem
+      color: var(--muted)
+      text-align: center
+      padding: 0.4rem 0.6rem 0.6rem
+
+    &.sm
+      width: clamp(160px, 26%, 280px)
+      margin: 0.25rem 0.9rem 0.65rem 0.9rem
+
+  // Bullet list styled as callouts
+  ul
+    margin: 1.25rem 0
+    padding-left: 0
+    list-style: none
+
+    li
+      background: #fbfbfb
+      border-left: 4px solid var(--accent)
+      padding: 0.9rem 1rem
+      border-radius: 6px
+      font-size: 1.03rem
+      color: #2d2d2d
+
+      strong
+        color: #16202a
+
+  // Data callout for FAERS statistics (moved from inline styles)
+  .fda-statistics
+    background: linear-gradient(to bottom, #fff3cd, #fef8e1)
+    border-left: 4px solid #ffc107
+    padding: 15px
+    margin: 20px 0
+    clear: both
+
+    h3
+      margin-top: 0
+      color: #856404
+      text-align: center
+      font-size: 1.3rem
+
+    p:last-of-type
+      margin-bottom: 0
+
+  // Timeline/info callout (moved from inline styles)
+  .timeline-callout
+    background: linear-gradient(to bottom, #eef6ff, #e3f2fd)
+    border-left: 4px solid #2f6fba
+    padding: 14px
+    margin: 20px 0
+    clear: both
+
+    h3
+      margin-top: 0
+      color: #2f6fba
+      text-align: center
+      font-size: 1.3rem
+
+    p:last-of-type
+      margin-bottom: 0
+
+  // FDA black-box warning callout (moved from inline styles)
+  .warning-callout
+    background: linear-gradient(to bottom, #fff3cd, #fef8e1)
+    border-left: 4px solid #ffc107
+    padding: 14px
+    margin: 20px 0
+    clear: both
+
+    h3
+      margin-top: 0
+      color: #856404
+      text-align: center
+      font-size: 1.3rem
+
+    p:first-of-type
+      margin-bottom: 8px
+
+    p:last-of-type
+      margin: 0
+
+  // Compact footnotes: smaller, italic, one-line each
+  .footnotes
+    font-size: 0.9rem
+    font-style: italic
+    color: #555
+    white-space: nowrap
+    overflow-x: auto
+    -webkit-overflow-scrolling: touch
+    margin-top: 0.75rem
+
+    sup
+      font-size: 0.85em
+      vertical-align: super
+      margin-right: .25rem
+
+  footer
+    margin-top: 2.75rem
+    padding-top: 1.5rem
+    border-top: 1px solid #eee
+    font-size: 0.95rem
+    color: var(--muted)
+    text-align: center
+
+  small
+    display: block
+    line-height: 1.6
+
+  // Responsive tweaks
+  @media (min-width: 900px)
+    .london-gadd-article
+      padding: 3rem
+
+    .article-header h1
+      font-size: 2.8rem
+
+    h1
+      font-size: 2.8rem
+
+    h2
+      font-size: 1.8rem
+
+    h3
+      font-size: 1.5rem
+
+  @media (max-width: 720px)
+    figure.float-figure
+      float: none !important
+      width: 100%
+      margin: 0.75rem 0
+
+  @media (max-width: 520px)
+    .london-gadd-article
+      margin: 1rem
+      padding: 1.25rem
+
+    .article-header h1
+      font-size: 1.6rem
+

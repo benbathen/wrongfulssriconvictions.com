@@ -31,7 +31,7 @@ export class NavigationPanelComponent implements OnInit {
       'Please Share This Link On Facebook.'
     ];
 
-    if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent)){
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent)) {
       this.cell = true;
     }
   }
@@ -40,9 +40,9 @@ export class NavigationPanelComponent implements OnInit {
     this.storePath('', this.router.config);
 
     for (let str of this.routes) {
-      this.displayRoutes.push( str.replaceAll("/", "").replaceAll("_", " ").replaceAll("-", " ") );
+      this.displayRoutes.push(str.replaceAll("/", "").replaceAll("_", " ").replaceAll("-", " "));
     }
-    
+
 
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart || NavigationEnd || NavigationError) {
@@ -51,13 +51,30 @@ export class NavigationPanelComponent implements OnInit {
       }
     });
 
-    this.displayRoutes = this.displayRoutes.map((sentence) => {return this.capitalization(sentence);});
+    this.displayRoutes = this.displayRoutes.map((sentence) => { return this.capitalization(sentence); });
+  }
+
+  openDonate() {
+    try {
+      window.open('https://gofund.me/7b1c611c', '_blank');
+    } catch (e) {
+      console.error('Failed to open donate link', e);
+    }
+  }
+
+  openShare() {
+    try {
+      const url = encodeURIComponent('http://www.wrongfulssriconvictions.com');
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'width=600,height=400');
+    } catch (e) {
+      console.error('Failed to open share dialog', e);
+    }
   }
 
   capitalization(sentence: string) {
     const words = sentence.split(" ");
-    return words.map((word) => { 
-        return word[0].toUpperCase() + word.substring(1); 
+    return words.map((word) => {
+      return word[0].toUpperCase() + word.substring(1);
     }).join(" ");
   }
 

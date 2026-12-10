@@ -29,12 +29,9 @@ import { MarciWebberComponent } from './marci-webber/marci-webber.component';
 import { MedicallyInducedTremorComponent } from './medically-induced-tremor/medically-induced-tremor.component';
 import { BrowserModule } from '@angular/platform-browser';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
-import { RedactComponent } from './redact/redact.component';
 import { LawComponent } from './law/law.component';
 import { ImmediateComponent } from './immediate/immediate.component';
 import { GoogleMapsModule } from '@angular/google-maps';
-import { IacComponent } from './iac/iac.component';
-// import { LinksComponent } from './links/links.component';
 import { ForrestComponent } from './forrest/forrest.component';
 import { RobBontaComponent } from './rob-bonta/rob-bonta.component';
 import { InterviewComponent } from './interview/interview.component';
@@ -46,7 +43,16 @@ import { WebPollComponent } from './web-poll/web-poll.component'
 import { RouterModule } from '@angular/router';
 import { TestComponent } from './test/test.component';
 import { CommentsComponent } from './comments/comments.component';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { LondonGaddComponent } from './london-gadd/london-gadd.component';
+import { TimelineComponent } from './timeline/timeline.component';
+import { CarolynJacobsComponent } from './carolyn-jacobs/carolyn-jacobs.component';
+import { SsrisIllegalComponent } from './ssris-illegal/ssris-illegal.component';
+import { JudicialAnalysisComponent } from './judicial-analysis/judicial-analysis.component';
+import { JudicialMisconductComponent } from './judicial-misconduct/judicial-misconduct.component';
+import { UsVsForestComponent } from './us-vs-forest/us-vs-forest.component';
+import { CaliforniaComponent } from './california/california.component';
 
 
 
@@ -75,11 +81,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     ContactComponent,
     MarciWebberComponent,
     MedicallyInducedTremorComponent,
-    RedactComponent,
     LawComponent,
     ImmediateComponent,
-    IacComponent,
-    // LinksComponent,
     ForrestComponent,
     RobBontaComponent,
     InterviewComponent,
@@ -90,6 +93,14 @@ import { ReactiveFormsModule } from '@angular/forms';
     WebPollComponent,
     TestComponent,
     CommentsComponent,
+    LondonGaddComponent,
+    TimelineComponent,
+    CarolynJacobsComponent,
+    SsrisIllegalComponent,
+    JudicialAnalysisComponent,
+    JudicialMisconductComponent,
+    UsVsForestComponent,
+    CaliforniaComponent,
   ],
   imports: [
     GoogleMapsModule,
@@ -102,6 +113,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     PdfViewerModule,
     RouterModule,
     ReactiveFormsModule,
+    FormsModule,
+    HttpClientModule,
   ],
   providers: [{provide: LocationStrategy, useClass: HashLocationStrategy} ],
   bootstrap: [AppComponent]

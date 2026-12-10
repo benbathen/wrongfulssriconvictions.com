@@ -1,76 +1,61 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators, FormGroup } from '@angular/forms';
-
-export interface UserComment {
-  firstName: string;
-  lastName?: string;
-  email?: string;
-  comment: string;
-  createdAt: string;
-}
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CommentsService, Comment } from '../comments.service';
 
 @Component({
-  selector: 'app-comment',
+  selector: 'app-comments',
   templateUrl: './comments.component.html',
-  styleUrls: ['./comments.component.sass'],
+  styleUrls: ['./comments.component.sass']
 })
-
 export class CommentsComponent implements OnInit {
   formGroup!: FormGroup;
-  comments: UserComment[] = [];
-  private STORAGE_KEY = 'site_comments';
+  comments: Comment[] = [];
+  submitting = false;
+  message = '';
 
-  constructor(private fb: FormBuilder) {
-    this.formGroup = this.fb.group({
-      firstName: ['', Validators.required],
-      lastName: [''],
-      email: ['', [Validators.required, Validators.email]],
-      comment: ['', Validators.required],
-    });
-  }
+  constructor(
+    private fb: FormBuilder,
+    private commentsService: CommentsService
+  ) {}
 
   ngOnInit(): void {
+    this.formGroup = this.fb.group({
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      comment: ['', [Validators.required, Validators.minLength(5)]],
+    });
+
     this.loadComments();
   }
 
-  onSubmit() {
+  loadComments(): void {
+    this.commentsService.getComments().subscribe({
+      next: (items) => (this.comments = items),
+      error: (err) => console.error('Failed to load comments', err),
+    });
+  }
+
+  onSubmit(): void {
     if (this.formGroup.invalid) {
-      // mark all fields as touched to show validation
       this.formGroup.markAllAsTouched();
       return;
     }
+    this.submitting = true;
+    this.message = '';
 
-    const value = this.formGroup.value;
-    const newComment: UserComment = {
-      firstName: value.firstName,
-      lastName: value.lastName,
-      email: value.email,
-      comment: value.comment,
-      createdAt: new Date().toISOString(),
-    };
-
-    this.comments.unshift(newComment); // newest first
-    this.saveComments();
-    this.formGroup.reset();
-  }
-
-  loadComments() {
-    try {
-      const raw = localStorage.getItem(this.STORAGE_KEY);
-      if (raw) {
-        this.comments = JSON.parse(raw) as UserComment[];
-      }
-    } catch (err) {
-      console.error('Failed to load comments from storage', err);
-      this.comments = [];
-    }
-  }
-
-  saveComments() {
-    try {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.comments));
-    } catch (err) {
-      console.error('Failed to save comments to storage', err);
-    }
+    this.commentsService.postComment(this.formGroup.value).subscribe({
+      next: () => {
+        this.message = 'Thank you for your comment!';
+        this.formGroup.reset();
+        this.submitting = false;
+        this.loadComments();
+      },
+      error: (err) => {
+        console.error(err);
+        this.message = 'There was an error submitting your comment.';
+        this.submitting = false;
+      },
+    });
   }
 }

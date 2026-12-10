@@ -1,0 +1,32 @@
+{
+  "olanzapine": {
+    "EMA": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "EudraVigilance": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "VigiAccess": { "total": null, "url": "https://vigiaccess.org/" }
+  },
+  "escitalopram": {
+    "EMA": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "EudraVigilance": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "VigiAccess": { "total": null, "url": "https://vigiaccess.org/" }
+  },
+  "bupropion": {
+    "EMA": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "EudraVigilance": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "VigiAccess": { "total": null, "url": "https://vigiaccess.org/" }
+  },
+  "gabapentin": {
+    "EMA": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "EudraVigilance": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "VigiAccess": { "total": null, "url": "https://vigiaccess.org/" }
+  },
+  "zolpidem": {
+    "EMA": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "EudraVigilance": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "VigiAccess": { "total": null, "url": "https://vigiaccess.org/" }
+  },
+  "quetiapine": {
+    "EMA": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "EudraVigilance": { "total": null, "url": "https://www.adrreports.eu/en/search_subst.html#" },
+    "VigiAccess": { "total": null, "url": "https://vigiaccess.org/" }
+  }
+}

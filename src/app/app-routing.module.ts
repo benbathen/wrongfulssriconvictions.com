@@ -17,6 +17,7 @@ import { TranscriptComponent } from './transcript/transcript.component';
 import {CanActivate, ActivatedRouteSnapshot, Router, RouterStateSnapshot} from '@angular/router';
 import { ScientificResearchComponent } from './scientific-research/scientific-research.component';
 import { FalseTestimonyComponent } from './false-testimony/false-testimony.component';
+import { SsrisIllegalComponent } from './ssris-illegal/ssris-illegal.component';  
 import { FrimComponent } from './frim/frim.component';
 import { OtherPatientsComponent } from './other-patients/other-patients.component';
 import { ContactComponent } from './contact/contact.component';
@@ -25,11 +26,8 @@ import { MedicallyInducedTremorComponent } from './medically-induced-tremor/medi
 import { HttpClientModule } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
-import { RedactComponent } from './redact/redact.component';
 import { LawComponent } from './law/law.component';
 import { ImmediateComponent } from './immediate/immediate.component';
-import { IacComponent } from './iac/iac.component';
-//import { LinksComponent } from './links/links.component';
 import { ForrestComponent } from './forrest/forrest.component';
 import { RobBontaComponent } from './rob-bonta/rob-bonta.component';
 import { InterviewComponent } from './interview/interview.component';
@@ -39,6 +37,12 @@ import { TardiveDyskenisiaComponent } from './tardive-dyskenisia/tardive-dyskeni
 import { WebPollComponent } from './web-poll/web-poll.component';
 import { CommentsComponent } from './comments/comments.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { LondonGaddComponent } from './london-gadd/london-gadd.component';
+import { TimelineComponent } from './timeline/timeline.component';
+import { CarolynJacobsComponent } from './carolyn-jacobs/carolyn-jacobs.component';
+import { JudicialAnalysisComponent } from './judicial-analysis/judicial-analysis.component';
+import { JudicialMisconductComponent } from './judicial-misconduct/judicial-misconduct.component';
+import { UsVsForestComponent } from './us-vs-forest/us-vs-forest.component';
 
 
 
@@ -48,6 +52,7 @@ const routes: Routes = [
   {path: 'state-habeas-petition', component: StateHabeasPetitionComponent},
   {path: 'dna_evidence', component: DnaEvidenceComponent},
   {path: 'false_testimony', component: FalseTestimonyComponent},
+  {path: 'timeline', component: TimelineComponent},
   {path: 'frim', component: FrimComponent},
   {path: 'transcript', component: TranscriptComponent},
   {path: 'fda-hearing-transcript', component: FdaHearingTranscriptsComponent},
@@ -62,21 +67,24 @@ const routes: Routes = [
   {path: 'katinka-blackford-newman', component: KatinkaBlackfordNewmanComponent},
   {path: 'medicating_normal' , component: MedicatingNormalComponent},
   {path: 'marci_webber', component: MarciWebberComponent},
+  {path: 'london-gadd', component: LondonGaddComponent},
   {path: 'prescription_for_murder', component: PrescriptionForMurderComponent},
   {path: 'law', component: LawComponent},
- // {path: 'links', component: LinksComponent},
   {path: 'gofundme', component: GofundmeComponent},
   {path: 'contact', component: ContactComponent},
-  {path: 'redact', component: RedactComponent},
   {path: 'immediate', component: ImmediateComponent},
   {path: 'forrest', component: ForrestComponent},
-  {path: 'iac', component: IacComponent},
   {path: 'rob-bonta', component: RobBontaComponent},
   {path: 'interview', component: InterviewComponent},
   {path: 'results', component: ResultsComponent},
   {path: 'stories', component: StoriesComponent},
+  {path: 'ssris-illegal', component: SsrisIllegalComponent},
   {path: 'web-poll', component: WebPollComponent},
+  {path: 'carolyn-jacobs', component: CarolynJacobsComponent},
   {path: 'comments', component: CommentsComponent},
+  {path: 'judicial-analysis', component: JudicialAnalysisComponent},
+  {path: 'judicial-misconduct', component: JudicialMisconductComponent},
+  {path: 'usvsforest', component: UsVsForestComponent},
   {path: '**', redirectTo: 'introduction' }
 ];
 

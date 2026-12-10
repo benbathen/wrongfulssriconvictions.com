@@ -1,34 +1,76 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles and shared utilities */
 :root
     --font-sans: 'Roboto, "Helvetica Neue", Arial, sans-serif'
     --font-display: 'Impact, "Arial Black", sans-serif'
-    --color-warn: #c62828
-    --color-text: #111111
-    --color-muted: #6b6b6b
-    --color-bg: #ffffff
-    --color-card-bg: #fafafa
-    --container-max: 1200px
-    --card-radius: 6px
-    --shadow-1: 0 5px 12px rgba(0,0,0,0.12)
+    --color-warn: '#c62828'
+    --color-primary: '#04537b'
+    --color-accent: '#1899dc'
+    --color-text: '#0e2b38'
+    --color-muted: '#6b6b6b'
+    --color-bg: '#ffffff'
+    --color-card-bg: '#f7fafc'
+    --container-max: '1200px'
+    --card-radius: '6px'
+    --shadow-1: '0 5px 12px rgba(0,0,0,0.12)'
+    --shadow-2: '0 8px 20px rgba(0,0,0,0.16)'
 
-$small: 500px
-$medium: 900px
+$sm: 600px
+$md: 900px
+$lg: 1200px
 $white: rgba(250, 250, 255, 0.25)
-$fdadarkblue: #001871
 
+@import 'app/shared/introduction-article.sass'
 
 body
-    font-size: larger
-    line-height: 36pt
-    background-color: $white
-    @media screen and (max-width: $small) 
-        font-size: medium
-        line-height: 8pt
+    font-family: var(--font-sans)
+    font-size: 18px
+    line-height: 1.6
+    color: var(--color-text)
+    background: linear-gradient(45deg, #808080, #d3d3d3)
+    background-attachment: fixed
+    background-repeat: no-repeat
+    background-size: cover
+    -webkit-font-smoothing: antialiased
+    -moz-osx-font-smoothing: grayscale
+
+/* Fallback for mobile browsers that ignore background-attachment: fixed */
+body::before
+    content: ""
+    display: none
+    position: fixed
+    inset: 0
+    z-index: -1
+    background: linear-gradient(45deg, #808080, #d3d3d3)
+    background-repeat: no-repeat
+    background-size: cover
+    pointer-events: none
+    will-change: transform
+    transform: translateZ(0)
+
+@media (max-width: 720px)
+    /* on small screens, disable the normal body background and enable the fixed pseudo-element */
+    body
+        background: none
+
+    body::before
+        display: block
+ 
+@media screen and (max-width: $sm)
+    body
+        font-size: 16px
+        line-height: 1.55
 
 body *
-    line-height: 28pt
-    @media screen and (max-width: $small) 
-        line-height: 16pt
+    box-sizing: border-box
+
+a
+    text-decoration: underline
+    color: var(--color-primary)
+    text-underline-offset: 3px
+    transition: color .2s, opacity .2s
+    &:hover
+        color: var(--color-accent)
+        opacity: .9
 
 
 .pdf
@@ -39,45 +81,86 @@ body *
     box-shadow: 3px 3px 2px rgba(0, 0, 0, 0.25)
     border: 1px solid black
 
+.container
+    width: 100%
+    max-width: var(--container-max)
+    margin: 0 auto
+    padding: 0 16px
+    @media screen and (max-width: $sm)
+        padding: 0 12px
+    @media screen and (min-width: $lg)
+        padding: 0 20px
+
 .background
-    width: 80vw
+    width: 100%
     margin: 0 auto
     height: auto
-    background-color: var(--color-card-bg)
-    padding-left: 2vw
-    padding-right  : 2vw
-    box-shadow: rgba(0, 0, 0, 0.24) 0px 5px 10px
-    @media only screen and (max-width: 600px) 
-        
-.bold
-    font-weight: 600
-    color: black
-    text-decoration: underline
-    font-family: verdana
-    font-style: italic
+    background: linear-gradient(to bottom, var(--color-card-bg), #f0f4f8)
+    padding: clamp(12px, 3vw, 24px)
+    border-radius: var(--card-radius)
+    box-shadow: var(--shadow-1)
 
 .title
     display: block
-    font-weight: bolder
+    font-weight: 800
     font-style: italic
-    font-size: 36pt
-    line-height: 42pt
-    margin: 2vw
+    font-size: clamp(24px, 4.2vw, 40px)
+    line-height: 1.2
+    margin: clamp(12px, 2.5vw, 24px)
     color: var(--color-warn)
     text-align: center
     -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.05)
     text-shadow: 2px 5px 5px rgba(0, 0, 0, 0.35)
     padding: 1vh
-    @media screen and (max-width: $small) 
-        font-size: 24pt
 
-a
-    text-decoration: none
-    color: $fdadarkblue
+.card
+    background: #fff
+    border-radius: var(--card-radius)
+    box-shadow: var(--shadow-1)
+    padding: clamp(12px, 2.5vw, 20px)
 
-a
-    text-decoration: none
-    color: $fdadarkblue
+.btn
+    display: inline-block
+    padding: 10px 16px
+    border-radius: 6px
+    font-weight: 600
+    text-align: center
+    cursor: pointer
+    transition: background-color .2s, box-shadow .2s, transform .2s
+
+.btn-primary
+    background: linear-gradient(to bottom, var(--color-primary), #064867)
+    color: #fff
+    &:hover
+        background: linear-gradient(to bottom, #064867, #0a4a5c)
+        box-shadow: var(--shadow-2)
+        transform: translateY(-1px)
+
+.btn-accent
+    background: linear-gradient(to bottom, var(--color-accent), #0f86c2)
+    color: #fff
+    &:hover
+        background: linear-gradient(to bottom, #0f86c2, #0d7ab5)
+        box-shadow: var(--shadow-2)
+        transform: translateY(-1px)
+
+ul, ol
+    padding-left: 1.2rem
+    li
+        margin: 6px 0
+
+figure
+    margin: clamp(8px, 2vw, 16px) auto
+    text-align: center
+    figcaption
+        font-size: 0.9rem
+        color: var(--color-muted)
+        margin-top: 6px
+
+section
+    margin: clamp(12px, 3vw, 24px) 0
+    &.container
+        padding: 0
 
 .center
     display: block
@@ -89,7 +172,7 @@ a
     h1, h2, h3
         color: var(--color-text)
         margin: 0.85rem 0
-        line-height: 1.3
+        line-height: 1.25
 
 code
     font-family: 'Courier New', monospace
@@ -103,16 +186,31 @@ sup
     vertical-align: super
     margin-left: 0.15rem
     h1
-        font-size: clamp(1.25rem, 3.5vw, 1.9rem)
+        font-size: clamp(1.6rem, 3.6vw, 2.2rem)
         font-weight: 700
 
     h2
-        font-size: clamp(1.05rem, 2.9vw, 1.45rem)
+        font-size: clamp(1.3rem, 3.1vw, 1.8rem)
         font-weight: 700
 
     h3
-        font-size: clamp(0.95rem, 2.2vw, 1.1rem)
+        font-size: clamp(1.05rem, 2.4vw, 1.25rem)
         font-weight: 600
+
+/* Fluid media */
+img, video
+    max-width: 100%
+    height: auto
+
+/* Utility: responsive grid */
+.grid
+    display: grid
+    grid-template-columns: repeat(12, 1fr)
+    gap: 16px
+    @media screen and (max-width: $md)
+        grid-template-columns: repeat(8, 1fr)
+    @media screen and (max-width: $sm)
+        grid-template-columns: repeat(4, 1fr)
 
 
 

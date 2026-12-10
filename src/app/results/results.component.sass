@@ -1,0 +1,82 @@
+$small: 500px
+$midGrey: #333
+
+.results-article
+	--accent: #c0392b
+	--muted: #777
+	--bg: #ffffff
+	--panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
+
+	font-family: Arial, sans-serif
+	line-height: 1.75
+	color: #222
+	max-width: 980px
+	margin: 2.5rem auto
+	padding: 2.25rem
+	background: linear-gradient(to bottom, var(--bg), #f9f9f9)
+	box-shadow: var(--panel-shadow)
+	border-radius: 10px
+
+	h1
+		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+		font-weight: 700
+		font-size: 2.2rem
+		color: #111
+		margin: 0 0 0.75rem 0
+		line-height: 1.15
+		text-align: center
+
+	p.lead
+		font-size: 1.05rem
+		color: #444
+		border-left: 5px solid var(--accent)
+		padding-left: 1rem
+		margin-bottom: 1rem
+		font-style: italic
+
+	p
+		margin-bottom: 1rem
+		font-size: 1rem
+		color: #2b2b2b
+
+	.donate
+		text-align: center
+		margin-left: auto !important
+		margin-right: auto !important
+		margin-bottom: 12px
+		margin-top: 0px
+		font-size: 12pt
+		font-weight: bold
+		margin: 5px
+		border-radius: 5px
+		background-color: green
+		color: white
+		width: 200px
+
+	.center
+		display: block
+		margin: 0 auto
+		max-width: 100%
+		width: auto
+		height: auto
+		box-sizing: border-box
+
+	.float-figure
+		width: clamp(160px, 28%, 320px)
+		img
+			display: block
+			width: 100%
+			height: auto
+		figcaption
+			font-size: 0.85rem
+			color: var(--muted)
+
+	.gif-row
+		display: flex
+		gap: 12px
+		justify-content: center
+		align-items: center
+		img
+			max-width: 320px
+			height: auto
+

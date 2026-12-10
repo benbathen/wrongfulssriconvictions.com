@@ -2,33 +2,78 @@ $small: 600px
 
 p
     margin: 0 auto
-    margin-top: 2%
+    margin-top: 0
     padding: 5px
     font-size: large
     line-height: 18pt
 
 .pdf
+    display: block
     width: 100%
+    max-width: 100%
     height: 800px
+    margin: 1rem auto
+    box-sizing: border-box
+    clear: both
+    border: 1px solid #e6e6e6
+    border-radius: 6px
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+
+// Constrain embedded PDF internals and prevent spill/overlap
+:host ::ng-deep .pdf .ng2-pdf-viewer-container
+    max-width: 100%
+    overflow: hidden
     margin: 0 auto
+
+:host ::ng-deep .pdf canvas
+    max-width: 100% !important
+    height: auto !important
 
 
 .victim
+    // card container styled similar to London Gadd
+    --panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
     width: 100%
     margin: 0 auto
     margin-top: 2vh
     margin-bottom: 2vh
-    padding: 1vw
-    border: 1px solid darkgray
-    background-color: white
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25)
-    border-radius: 5px
+    padding: 1.5rem
+    border: 1px solid #e6e6e6
+    background: linear-gradient(to bottom, #ffffff, #f9f9f9)
+    box-shadow: var(--panel-shadow)
+    border-radius: 10px
+    scroll-margin-top: 100px
+    transition: transform 180ms ease, box-shadow 180ms ease
+
+    &:hover
+        transform: translateY(-2px)
+
+.victim img
+    border-radius: 6px
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25)
+    border: none
 
 .images
     display: flex
     margin: 0 auto
     margin-top: 2vw
     margin-bottom: 2vw
+
+/* Float image strip left/right on alternating cards so text wraps */
+.victim.left .images,
+.victim.right .images
+    display: block
+    width: 32%
+    max-width: 340px
+    min-width: 220px
+
+.victim.left .images
+    float: left
+    margin: 0 1.25rem 0.75rem 0
+
+.victim.right .images
+    float: right
+    margin: 0 0 0.75rem 1.25rem
 
 .images img
     display: block
@@ -37,14 +82,20 @@ p
     margin: 0 auto
     border: 4px solid black
     box-shadow: 3px 5px 3px rgba(0, 0, 0, 0.5)
-    border-radius: 15px
+    border-radius: 6px
     background-color: transparent
     vertical-align: middle
+
+/* When floated, stack images vertically */
+.victim.left .images img,
+.victim.right .images img
+    width: 100%
+    margin: 0 0 8px 0
 
 h1
     text-align: center
     font-weight: bolder
-    font-size: 72pt
+    font-size: 2.6rem
     margin: 2vw
 
 .center
@@ -52,34 +103,173 @@ h1
     margin: 0 auto
     margin-top: 2vh
     margin-bottom: 2vh
-    max-width: 60vw
+    max-width: 100%
+    height: auto
+
+// Typography refinements inside cards
+.victim h2
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-size: 1.65rem
+    color: #c0392b
+    margin-top: 1.25rem
+    margin-bottom: 0.75rem
+    padding-bottom: 0.25rem
+    border-bottom: 1px solid #f1f1f1
+    text-align: center
+
+.victim h3
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-size: 1.35rem
+    color: #2c3e50
+    margin-top: 1rem
+    margin-bottom: 0.6rem
+    font-weight: 600
+    text-align: center
+
+.victim p
+    margin-bottom: 1rem
+    font-size: 1.075rem
+    color: #2b2b2b
+
+// Article content styling for detailed patient stories
+.article-title
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-size: 1.8rem
+    font-weight: 700
+    color: #c0392b
+    text-align: center
+    margin: 2rem 0 1.5rem 0
+    padding-bottom: 0.5rem
+    border-bottom: 2px solid #e6e6e6
+
+.article-subtitle
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-size: 1.4rem
+    font-weight: 600
+    color: #2c3e50
+    margin: 2rem 0 1rem 0
+    text-align: center
+    border-bottom: 1px solid #ddd
+    padding-bottom: 0.25rem
+
+.article-paragraph
+    margin-bottom: 1.25rem
+    font-size: 1.1rem
+    line-height: 1.6
+    color: #2b2b2b
+    text-align: justify
+
+.article-list
+    margin: 1rem 0 1.5rem 2rem
+    font-size: 1.1rem
+    line-height: 1.6
+    color: #2b2b2b
+
+.article-list li
+    margin-bottom: 0.5rem
+
+.article-quote
+    font-style: italic
+    color: #555
+    border-left: 4px solid #c0392b
+    padding-left: 1rem
+    margin: 1.5rem 0
+    background-color: #f9f9f9
+    padding: 1rem
+    border-radius: 4px
+
+// Image figure styling akin to London Gadd
+.victim figure
+    margin: 0.75rem 0 1rem 0
+    display: block
+
+.victim figure img
+    width: 100%
+    height: auto
+    border-radius: 6px
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+
+.victim figure figcaption
+    margin-top: 0.4rem
+    font-size: 0.9rem
+    color: #777
+    text-align: center
 
 .patientNav
-    position: fixed
-    bottom: 20%
-    left: 5px
-    font-size: 12pt
-    color: white
-    background-color: rgba(150, 150, 150, 0.65)
-    border-radius: 5px
-    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.25)
-    border: 1px solid white
-    padding: 0vh
-    z-index: 50
-    width: 5%
-    @media screen and (max-width: $small) 
-        position: fixed
-        width: auto
-        font-size: 8pt
-        left: 0px
-        background-color: rgba(150, 150, 150, .55)
-        bottom: 30%
+    display: none
 
 .patientNav *
-    display: block
-    @media screen and (max-width: $small)
-        margin: 2%
+    display: none
 
 .background
-    float: right
-    with: 70vw
+    float: none
+    width: 100%
+    max-width: 1200px
+    margin: 0 auto
+    padding: 10px 16px 0
+    @media screen and (max-width: $small)
+        max-width: 100%
+        width: 100%
+
+/* keep victim cards fully visible and centered under the content area */
+.victim
+    max-width: 980px
+    margin-left: auto
+    margin-right: auto
+    margin-top: 10px
+    overflow: hidden
+
+/* Responsive: drop floats on small screens */
+@media screen and (max-width: $small)
+    .victim.left .images,
+    .victim.right .images
+        float: none
+        width: 100%
+        max-width: 100%
+        margin: 0 0 1rem 0
+    .victim.left .images img,
+    .victim.right .images img
+        width: 100%
+        margin-bottom: 8px
+
+/* Ensure single images like Adam Lanza stay centered and within card */
+#lanza img,
+#richardson img,
+#ramos img,
+#lindsay img,
+#yates img,
+#jacobs img
+    display: block
+    max-width: 100%
+    height: auto
+    margin: 0 auto
+
+.patient-img 
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25)
+  border: none
+  border-radius: 6px
+  max-width: 260px
+  margin: 0 20px 20px 0
+  display: block
+
+
+#ramos .patient-img 
+  max-width: 160px
+
+
+.float-left 
+  float: left
+  margin-right: 20px
+
+
+.float-right 
+  float: right
+  margin-left: 20px
+
+
+.victim:after 
+  content: ""
+  display: table
+  clear: both
+
+

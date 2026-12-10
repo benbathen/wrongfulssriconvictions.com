@@ -1,0 +1,91 @@
+.misconduct-container 
+  max-width: 900px
+  margin: 40px auto
+  padding: 20px 28px
+  background:#fafafa
+  border-radius: 10px
+  border: 1px solid #dedede
+  line-height: 1.6
+  font-size: 1.05rem
+
+
+.misconduct-container h2 
+  margin-bottom: 20px
+  font-size: 1.8rem
+  font-weight: 600
+
+.images
+  display: flex
+  margin: 0 auto
+  margin-top: 2vw
+  margin-bottom: 2vw
+
+.images img
+  display: block
+  width: 25%
+  height: auto
+  margin: 0 auto
+  border: 4px solid black
+  box-shadow: 3px 5px 3px rgba(0, 0, 0, 0.5)
+  border-radius: 6px
+  background-color: transparent
+  vertical-align: middle
+
+.receipt-image
+  text-align: center
+  margin: 2rem 0
+  padding: 1rem
+  background: #f8f8f8
+  border: 2px solid #ddd
+  border-radius: 8px
+
+.receipt-image img
+  max-width: 100%
+  height: auto
+  border: 2px solid #999
+  border-radius: 4px
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.3)
+
+.image-caption
+  margin-top: 0.5rem
+  font-size: 0.9rem
+  color: #666
+  font-style: italic
+
+// Floating image figures for text wrapping
+.float-group
+  // contain floats
+  &:after
+    content: ""
+    display: table
+    clear: both
+
+figure.float-figure
+  width: clamp(220px, 32%, 360px)
+  margin: 0.25rem 1rem 0.75rem 1rem
+  border-radius: 6px
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+  overflow: hidden
+
+  &.float-left
+    float: left
+    shape-outside: margin-box
+
+  &.float-right
+    float: right
+    shape-outside: margin-box
+
+  img
+    display: block
+    width: 100%
+    height: auto
+
+  figcaption
+    font-size: 0.9rem
+    color: #666
+    text-align: center
+    padding: 0.4rem 0.6rem 0.6rem
+
+  &.sm
+    width: clamp(160px, 26%, 280px)
+

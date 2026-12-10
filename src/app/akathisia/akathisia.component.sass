@@ -14,22 +14,28 @@ $small: 100%
 
 iframe
     display: block
-    width: 80vw
+    width: 100%
+    max-width: 100%
     height: 50vw
     margin: 0 auto
+    box-sizing: border-box
     @media screen and (max-width: $small) 
         max-width: 100%
 
-p
+@import '../shared/introduction-article.sass'
+
+.pdf
+    display: block
     margin: 0 auto
-    line-height: 24pt
+    width: 100%
+    max-width: 100%
+    height: auto
+    box-sizing: border-box
+    box-shadow: 3px 3px 2px rgba(0, 0, 0, 0.25)
+    border: 1px solid #ccc
 
-h1
-    font-size: 32pt
-    font-weight: bold
-    text-align: center
-    margin-top: 5vh
-
+img
+    max-width: 100%
 img
     display: block
     max-width: 100%

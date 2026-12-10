@@ -1,0 +1,438 @@
+.jm-page
+  background: #f2f5fb
+  padding: 18px 0 40px
+
+  // keep gutters consistent with the rest of the site
+  .jm-main
+    max-width: 1280px
+    margin: 0 auto
+    padding: 0 18px
+
+  // Sticky jump nav
+  .jm-controls
+    position: sticky
+    top: 0
+    z-index: 20
+    padding: 10px 0
+    backdrop-filter: blur(8px)
+
+    &__card
+      max-width: 1280px
+      margin: 0 auto
+      padding: 14px 16px
+      border-radius: 16px
+      background: rgba(255, 255, 255, 0.92)
+      border: 1px solid rgba(0, 0, 0, 0.06)
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10)
+
+    &__kicker
+      font-size: 0.85rem
+      color: rgba(0, 0, 0, 0.65)
+      letter-spacing: 0.02em
+
+    &__title
+      margin: 6px 0 2px
+      font-size: 1.6rem
+      line-height: 1.1
+      font-weight: 800
+
+    &__subtitle
+      margin: 8px 0 8px
+      color: rgba(0, 0, 0, 0.70)
+
+    &__actions
+      display: flex
+      flex-wrap: wrap
+      gap: 8px
+
+  .jm-btn
+    appearance: none
+    border: 1px solid rgba(0, 0, 0, 0.12)
+    background: #fff
+    color: rgba(0, 0, 0, 0.85)
+    padding: 8px 10px
+    border-radius: 10px
+    font-weight: 700
+    cursor: pointer
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease
+
+    &:hover
+      transform: translateY(-1px)
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12)
+
+    &:active
+      transform: translateY(0px)
+
+  // Main article
+  .jm-article
+    background: #ffffff
+    border-radius: 18px
+    border: 1px solid rgba(0, 0, 0, 0.06)
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.12)
+    padding: 26px 30px
+    margin-top: 14px
+
+    // global typography
+    font-size: 1.02rem
+    line-height: 1.68
+    color: rgba(0, 0, 0, 0.88)
+
+    /* Force left alignment for article body content and descendants */
+    text-align: left !important
+
+    & *
+      text-align: left !important
+
+    /* Keep headings centered */
+    h1, h2, h3
+      text-align: center !important
+
+    a
+      color: #0b57d0
+      text-decoration: none
+      border-bottom: 1px solid rgba(11, 87, 208, 0.22)
+
+      &:hover
+        border-bottom-color: rgba(11, 87, 208, 0.55)
+
+    p
+      margin: 0 0 14px
+
+    ul, ol
+      margin: 0 0 16px 22px
+
+    h1, h2, h3, h4
+      color: rgba(0, 0, 0, 0.92)
+      line-height: 1.15
+
+    h3
+      margin: 18px 0 10px
+      font-size: 1.25rem
+
+    // legacy layout wrappers converted from Stripo tables
+
+      /* Ensure article text is left-aligned (override table align attributes)
+         Keep headings centered (titles should remain centered) */
+      p, ul, ol, div, section, span, a, td, th, figcaption, blockquote, li
+        text-align: left !important
+
+      /* Headings remain centered */
+      h1, h2, h3
+        text-align: center !important
+
+      /* Override legacy helper classes and inline align attributes */
+      .jm-align-center, [align="center"]
+        text-align: left !important
+      display: block
+      width: 100%
+      max-width: 100%
+
+    .jm-align-center
+      text-align: center
+
+    .jm-align-right
+      text-align: right
+
+    // Images
+    .jm-img
+      display: block
+      height: auto
+      max-width: 100%
+      border-radius: 14px
+      border: 1px solid rgba(0, 0, 0, 0.10)
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14)
+      background: #fff
+
+    /* Portrait specific: keep portrait stacked with caption underneath */
+    .jm-portrait
+      display: flex
+      flex-direction: column
+      align-items: center
+      text-align: center
+
+      &__img
+        float: none !important
+        margin: 0 auto 10px auto
+        width: 220px
+        max-width: 38%
+        height: auto
+        border-radius: 8px
+
+      &__caption
+        margin-top: 6px
+        font-size: 0.95rem
+        color: rgba(0,0,0,0.8)
+
+      &__meta
+        font-size: 0.9rem
+        color: rgba(0,0,0,0.65)
+        margin-top: 4px
+
+    /* Judicial card: left-floating portrait card with credentials underneath */
+    .jm-judicial-card
+      float: left
+      width: 260px
+      max-width: 34%
+      background: #fff
+      padding: 12px
+      margin: 0 18px 18px 0
+      border-radius: 12px
+      border: 1px solid rgba(0, 0, 0, 0.06)
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08)
+      display: flex
+      flex-direction: column
+      align-items: flex-start
+      text-align: left
+
+      img
+        display: block
+        width: 220px
+        max-width: 100%
+        height: auto
+        border-radius: 8px
+        margin: 0 0 10px 0
+
+      .jm-portrait__caption
+        margin: 0
+        font-weight: 800
+        font-size: 0.98rem
+        color: rgba(0,0,0,0.92)
+
+      .jm-portrait__meta
+        margin-top: 6px
+        font-size: 0.9rem
+        color: rgba(0,0,0,0.65)
+
+    /* Modifier: use when portrait should behave as a compact left card */
+    .jm-portrait--card
+      display: block
+      align-items: flex-start
+      text-align: left
+      float: left
+      margin: 0 18px 18px 0
+      width: 260px
+
+
+    .jm-img-float
+      width: min(360px, 46%)
+      max-width: 360px
+
+    .jm-float-right
+      float: right
+      margin: 4px 0 14px 18px
+
+    .jm-float-left
+      float: left
+      margin: 4px 18px 14px 0
+
+    .jm-img-block
+      margin: 18px auto
+      max-width: 980px
+
+    /* Video card: thumbnail with metadata block */
+    .jm-video-card
+      display: flex
+      gap: 18px
+      align-items: flex-start
+      background: #fff
+      border-radius: 12px
+      padding: 14px
+      border: 1px solid rgba(0,0,0,0.06)
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06)
+      margin: 12px 0
+
+      .jm-video-thumb
+        flex: 0 0 270px
+        display: block
+
+        img
+          width: 100%
+          height: auto
+          border-radius: 10px
+          display: block
+
+      .jm-video-meta
+        flex: 1 1 auto
+        min-width: 180px
+
+        .jm-meta-row
+          display: flex
+          gap: 12px
+          padding: 6px 0
+          border-bottom: 1px dashed rgba(0,0,0,0.04)
+
+          &:last-child
+            border-bottom: none
+
+        .jm-meta-label
+          font-weight: 800
+          width: 120px
+          color: rgba(0,0,0,0.8)
+
+        .jm-meta-value
+          color: rgba(0,0,0,0.76)
+
+    @media (max-width: 860px)
+      .jm-video-card
+        flex-direction: column
+        .jm-video-thumb
+          flex: 0 0 auto
+          width: 100%
+        .jm-video-meta
+          .jm-meta-label
+            width: auto
+
+    /* Share bar: tidy row of share buttons at article bottom */
+    .jm-share-bar
+      display: inline-flex
+      gap: 10px
+      align-items: center
+      justify-content: center
+      background: #f7f8fb
+      padding: 10px 14px
+      border-radius: 10px
+      border: 1px solid rgba(0,0,0,0.04)
+      margin: 18px auto 6px
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6)
+
+      .jm-share-item
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        width: 44px
+        height: 44px
+        background: #fff
+        border-radius: 8px
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06)
+        border: 1px solid rgba(0,0,0,0.04)
+        cursor: pointer
+        transition: transform 140ms ease, box-shadow 140ms ease
+        overflow: hidden
+        padding: 6px
+
+        &:hover
+          transform: translateY(-3px)
+          box-shadow: 0 12px 30px rgba(0,0,0,0.12)
+
+        svg
+          display: block
+          width: 22px
+          height: 22px
+
+      .jm-share-copy
+        display: inline-flex
+        gap: 6px
+        padding: 6px 10px
+
+        .jm-copy-label
+          font-size: 0.85rem
+          color: rgba(0,0,0,0.6)
+
+    // Section titles (keep the "perjury" section loud but readable)
+    .jm-section-title
+      margin: 22px 0 14px
+      padding: 0
+      font-size: 1.9rem
+      font-weight: 900
+      letter-spacing: 0.02em
+      text-transform: uppercase
+      color: #7c0000
+
+    // Quoted / emphasized blocks (if present in existing content)
+    .jm-quote,
+    blockquote
+      margin: 16px 0
+      padding: 14px 16px
+      background: #fbfbfd
+      border-left: 4px solid rgba(0, 0, 0, 0.18)
+      border-radius: 12px
+      color: rgba(0, 0, 0, 0.78)
+
+    // Impeachment (the one table we keep)
+    .jm-section--impeachment
+      margin: 26px 0 18px
+      padding: 18px 18px 12px
+      background: linear-gradient(180deg, rgba(255, 245, 245, 1), rgba(255, 255, 255, 1))
+      border: 1px solid rgba(124, 0, 0, 0.14)
+      border-radius: 18px
+
+    .jm-table-wrap
+      margin-top: 12px
+      overflow-x: auto
+      border-radius: 16px
+      border: 1px solid rgba(0, 0, 0, 0.10)
+      background: #fff
+
+    .jm-visually-hidden
+      position: absolute !important
+      width: 1px
+      height: 1px
+      padding: 0
+      margin: -1px
+      overflow: hidden
+      clip: rect(0,0,0,0)
+      white-space: nowrap
+      border: 0
+
+    table.jm-impeachment-table
+      width: 100%
+      border-collapse: separate
+      border-spacing: 0
+      font-size: 0.98rem
+
+      th, td
+        padding: 16px 18px
+        vertical-align: top
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08)
+
+      th
+        position: sticky
+        top: 0
+        z-index: 2
+        background: #f0f4ff
+        font-weight: 900
+        text-align: left
+
+      td
+        background: #fff
+
+      tbody tr:nth-child(even) td
+        background: #fbfbfc
+
+      td:first-child
+        width: 48%
+
+      td:last-child
+        width: 52%
+
+      strong
+        font-weight: 900
+
+  // small screens: keep it readable, remove floats
+  @media (max-width: 860px)
+    .jm-article
+      padding: 16px 16px
+
+      .jm-section-title
+        font-size: 1.5rem
+
+      .jm-img-float
+        width: 100%
+        max-width: 100%
+
+      .jm-float-right,
+      .jm-float-left
+        float: none
+        margin: 0 0 14px 0
+
+      /* Judicial card should stack on narrow screens */
+      .jm-judicial-card,
+      .jm-portrait--card
+        float: none
+        width: 100%
+        margin: 0 0 16px 0
+        display: flex
+        align-items: center
+        justify-content: center
+        img
+          margin: 0 12px 8px 0

@@ -1,5 +1,10 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
+# Large media assets
+/src/assets/videos/
+/src/assets/pdf/all_hearings_combined.pdf
+
+
 # compiled output
 /dist
 /tmp

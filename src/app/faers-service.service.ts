@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { Observable, of, from } from 'rxjs';
+import { Observable, of, from, forkJoin } from 'rxjs';
 import { map, catchError, tap, mergeMap } from 'rxjs/operators';
 
 
@@ -65,7 +65,7 @@ export interface FaersDrugObject {
   drugauthorizationnumb: number,
   drugseparatedosagenumb: number,
   drugintervaldosageunitnumb: number,
-  drugintervaldosagedefinition: number,
+  drugintervaldosagedefinition: string,
   drugdosagetext: string,
   drugdosageform: string,
   drugadministrationroute: string,
@@ -104,20 +104,70 @@ export class FaersServiceService {
   results: any;
   searchTerms: string[];
   public stats = new Map<string, number>();
+  public loading: boolean = false;
+  public progress: number = 0;
+  public prozacSuicideCount: number = 0;
   public cell = false;
   width: number = 880;
   height: number = (this.width / 3) * 2;
 
+  // Violent reaction MedDRA PTs we will aggregate per drug
+  public violentReactionTerms: string[] = [
+    'Homicide',
+    'Homicidal Ideation',
+    'Aggression',
+    'Hostility',
+    'Assault',
+    'Physical assault',
+    'Violent behaviour'
+  ];
+  // Synonyms mapping: UI terms -> known MedDRA preferred terms (canonical)
+  // Helps bridge US vs UK spellings and common variants when matching and during fallback queries
+  private reactionSynonyms: Record<string, string[]> = {
+    'Violent behavior': ['Violent behaviour'],
+    'Inappropriate sexual behavior': ['Inappropriate sexual behaviour'],
+    'Gun shot wound': ['Gunshot wound'],
+    'Tardive dyskinesia': ['Tardive dyskinesia'],
+    'Physical assault': ['Physical assault'],
+  };
+  // Results: per-drug per-term counts and totals
+  public violentCountsByDrug = new Map<string, Record<string, number>>();
+  public violentTotalsByDrug = new Map<string, number>();
+
+  private ssriSnriDrugs: string[] = [
+    'fluoxetine','paroxetine','citalopram','escitalopram','fluvoxamine','sertraline','venlafaxine','duloxetine'
+  ];
+
+  // Generic -> Brand mapping for labeling in charts and lists
+  public brandByGeneric: Record<string, string> = {
+    'fluoxetine': 'Prozac',
+    'paroxetine': 'Paxil',
+    'citalopram': 'Celexa',
+    'escitalopram': 'Lexapro',
+    'fluvoxamine': 'Luvox',
+    'sertraline': 'Zoloft',
+    'venlafaxine': 'Effexor',
+    'duloxetine': 'Cymbalta'
+  };
+
   constructor(private httpClient: HttpClient) {
-    this.searchTerms = ['Legal Problem', 'Acute Psychosis', 'GunShot Wound', 'Homicidal Ideation', 'Inapropriate Sexual Behavior', 'Confusional State', 'Suicidal Ideation', 'Intentional Self Injury', 'Homicide', 'Completed Suicide', 'Memory Impairment', 'Screaming', 'Disorientation', 'Imprisonment', 'Tardive Dyskenisia', 'Akathisia'];
+    this.searchTerms = ['Homicide', 'Homicidal ideation', 'Suicidal ideation', 'Completed suicide', 'Akathisia', 'Death', 'Gun shot wound', 'Acute psychosis', 'Aggression', 'Hostility', 'Assault', 'Physical assault', 'Violent behavior', 'Tardive dyskinesia', 'Confusional state', 'Intentional self-injury', 'Memory impairment', 'Screaming', 'Disorientation', 'Inappropriate sexual behavior', 'Legal problem', 'Imprisonment'];
     this.searchTerms.sort();
-    // Load per-term counts for accuracy (even if slightly slower) — this mirrors
-    // the previous per-term queries, ensuring exact match counts for each search term.
-    this.loadAllLexaproReportsCounts(3).subscribe({
-      next: () => {/* each item handled in pipeline */},
-      error: (err) => console.error('Error loading per-term FAERS counts:', err),
-      complete: () => console.info('Per-term FAERS counts load complete')
+    // Use aggregated count query for better efficiency and fuzzy matching
+    this.loading = true;
+    this.progress = 0;
+    this.loadLexaproReactionCounts().subscribe({
+      next: () => {},
+      error: (err) => console.error('Error loading FAERS reaction counts:', err),
+      complete: () => {
+        this.loading = false;
+        this.progress = 100;
+        console.info('FAERS counts load complete');
+      }
     });
+
+    // Load Prozac suicide statistics
+    this.loadProzacSuicideCount();
 
     if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent)) {
       this.cell = true;
@@ -128,12 +178,69 @@ export class FaersServiceService {
   }
 
   /**
+   * Return aggregated count for a specific MedDRA reaction term for a given drug
+   * using the cached count aggregation. Case-insensitive, exact-term key lookup.
+   */
+  public getReactionCountForDrug(drug: string, term: string): Observable<number> {
+    const keyLower = term.trim().toLowerCase();
+    return this.getLexaproReactionCountsCached(drug).pipe(
+      map((results) => {
+        const byLower = new Map<string, number>();
+        results.forEach(r => {
+          if (r.term) byLower.set(r.term.trim().toLowerCase(), Number(r.count) || 0);
+        });
+        return byLower.get(keyLower) || 0;
+      }),
+      catchError(err => {
+        console.error('getReactionCountForDrug failed', { drug, term, err });
+        return of(0);
+      })
+    );
+  }
+
+  /**
+   * Convenience: return counts of Tardive dyskinesia reports for VMAT inhibitors
+   * Austedo (deutetrabenazine) and Ingrezza (valbenazine).
+   */
+  public getTdCountsForVmatInhibitors(): Observable<Array<{ drug: string, brand: string, count: number }>> {
+    const pairs: Array<{drug: string, brand: string}> = [
+      { drug: 'deutetrabenazine', brand: 'Austedo' },
+      { drug: 'valbenazine', brand: 'Ingrezza' },
+    ];
+    const streams = pairs.map(p => this.getReactionCountForDrug(p.drug, 'Tardive dyskinesia').pipe(
+      map(count => ({ drug: p.drug, brand: p.brand, count }))
+    ));
+    return forkJoin(streams);
+  }
+
+  /**
+   * Get the most frequently reported reaction terms for a drug using openFDA aggregated counts.
+   * Returns an array sorted by count desc, limited to `limit` items.
+   */
+  public getTopReactionsForDrug(drug: string, limit: number = 10): Observable<Array<{ term: string, count: number }>> {
+    return this.getLexaproReactionCountsCached(drug).pipe(
+      map((results) => {
+        const arr: Array<{ term: string, count: number }> = (results || [])
+          .map(r => ({ term: r.term, count: Number(r.count) || 0 }))
+          .sort((a, b) => b.count - a.count)
+          .slice(0, Math.max(0, limit));
+        return arr;
+      }),
+      catchError(err => {
+        console.error('getTopReactionsForDrug failed', { drug, err });
+        return of([]);
+      })
+    );
+  }
+
+  /**
    * Existing method kept as a fallback; returns full results for the search term.
+   * Uses case-insensitive text search in the reaction field.
    * Use sparingly (limit set to 1 if only meta.total is needed).
    */
   getLexaproStatistics(searchTerm: string): Observable<FaersResponseObject> {
     let params = new HttpParams()
-      .set('search', `(escitalopram) AND (${searchTerm})`)
+      .set('search', `(escitalopram) AND patient.reaction.reactionmeddrapt:"${searchTerm}"`)
       .set('limit', '1'); // smaller payload if you only need meta.results.total
 
     const key = environment.openFdaApiKey;
@@ -171,6 +278,73 @@ export class FaersServiceService {
   }
 
   /**
+   * Fetch counts for provided reactions using openFDA count=patient.reaction.reactionmeddrapt.exact,
+   * then build a dictionary mapping each requested reaction to its count if present,
+   * or undefined if not returned (indicating "unknown / possibly non-zero but below API cutoff").
+   * Terms are normalized with uppercase + trimmed for matching.
+   *
+   * Example:
+   *   reactions = ['INAPPROPRIATE SEXUAL BEHAVIOR','SEXUAL DYSFUNCTION']
+   *   => { 'INAPPROPRIATE SEXUAL BEHAVIOR': 12, 'SEXUAL DYSFUNCTION': undefined }
+   */
+  getCountsForReactions(
+    reactions: string[],
+    drug: string = 'escitalopram',
+    extraSearch?: string
+  ): Observable<Record<string, number | undefined>> {
+    if (!reactions || reactions.length === 0) {
+      return of({});
+    }
+
+    // Build base params: drug search plus optional extra search filters (e.g., date range)
+    let searchBase = `(${drug})`;
+    if (extraSearch && extraSearch.trim()) {
+      searchBase = `${searchBase} AND (${extraSearch.trim()})`;
+    }
+
+    let params = new HttpParams()
+      .set('search', searchBase)
+      .set('count', 'patient.reaction.reactionmeddrapt.exact')
+      .set('limit', '1000');
+
+    const key = environment.openFdaApiKey;
+    if (key) params = params.set('api_key', key);
+
+    return this.httpClient.get<any>('https://api.fda.gov/drug/event.json', { params }).pipe(
+      map(resp => {
+        const results: Array<{ term: string, count: number }> = resp?.results || [];
+        // Normalize API result terms to UPPERCASE and trim whitespace
+        const apiMap = new Map<string, number>();
+        results.forEach(r => {
+          const term = (r.term || '').toString().trim().toUpperCase();
+          const count = Number(r.count) || 0;
+          if (term) apiMap.set(term, count);
+        });
+
+        // Build output mapping: requested reactions normalized to UPPERCASE
+        const out: Record<string, number | undefined> = {};
+        reactions.forEach(raw => {
+          const key = (raw || '').toString().trim().toUpperCase();
+          if (!key) {
+            out[raw] = undefined;
+            return;
+          }
+          // return count if present; else undefined (unknown / not in top-N)
+          out[raw] = apiMap.has(key) ? apiMap.get(key) : undefined;
+        });
+        return out;
+      }),
+      catchError(err => {
+        console.error('Error fetching counts for reactions', err);
+        // On error, mark all as undefined to avoid falsely showing zeros
+        const out: Record<string, number | undefined> = {};
+        reactions.forEach(r => out[r] = undefined);
+        return of(out);
+      })
+    );
+  }
+
+  /**
    * Simple in-memory cache for counts with a TTL to avoid hitting the API repeatedly in short bursts.
    */
   private countsCache = new Map<string, { expiresAt: number, results: { term: string, count: number }[] }>();
@@ -189,14 +363,14 @@ export class FaersServiceService {
   }
 
   /**
-   * Return the number of matching FAERS reports for a search term. This uses the same
-   * search pattern as the original code: `(escitalopram) AND (${searchTerm})`. The
-   * `limit` is set to 1 for minimum payload; the response meta.results.total contains
+   * Return the number of matching FAERS reports for a search term. This uses
+   * case-insensitive text search in the reaction field to find matches.
+   * The `limit` is set to 1 for minimum payload; the response meta.results.total contains
    * the full number of matching reports.
    */
   getLexaproReportsCount(searchTerm: string): Observable<number> {
     let params = new HttpParams()
-      .set('search', `(escitalopram) AND (${searchTerm})`)
+      .set('search', `(escitalopram) AND patient.reaction.reactionmeddrapt:"${searchTerm}"`)
       .set('limit', '1');
 
     const key = environment.openFdaApiKey;
@@ -251,30 +425,321 @@ export class FaersServiceService {
   /**
    * Loads counts for `searchTerms` using one aggregated openFDA `count` query for the drug
    * and maps results into `this.stats`. This is far more efficient than making a request per term.
+   * Uses fuzzy matching to handle MedDRA term variations.
    */
   loadLexaproReactionCounts(drug: string = 'escitalopram') {
     return this.getLexaproReactionCountsCached(drug).pipe(
       tap((results) => {
-        // normalize result terms for lookups (lowercase, trimmed)
-        const normalizedMap = new Map<string, number>();
+        // Create a map of all reaction terms from the API (keep original case for display)
+        const termMap = new Map<string, { originalTerm: string, count: number }>();
         results.forEach(r => {
           if (r.term) {
-            normalizedMap.set(r.term.trim().toLowerCase(), r.count);
+            const normalized = r.term.trim().toLowerCase();
+            termMap.set(normalized, { originalTerm: r.term, count: r.count });
           }
         });
 
-        // update the stats map using configured searchTerms; fall back to zero when absent
+        // Match search terms against API results using fuzzy matching
+        const total = this.searchTerms.length;
+        let processed = 0;
         this.searchTerms.forEach(searchterm => {
-          const normalized = searchterm.trim().toLowerCase();
-          const count = normalizedMap.get(normalized) ?? 0;
+          const searchNormalized = searchterm.trim().toLowerCase();
+          
+          // Try exact match first
+          let match = termMap.get(searchNormalized);
+          
+          // If no exact match, try variations (remove/add spaces, plurals, etc.)
+          if (!match) {
+            // Try removing spaces
+            const noSpaces = searchNormalized.replace(/\s+/g, '');
+            for (const [key, value] of termMap.entries()) {
+              if (key.replace(/\s+/g, '') === noSpaces) {
+                match = value;
+                console.log(`Fuzzy matched "${searchterm}" to "${value.originalTerm}"`);
+                break;
+              }
+            }
+          }
+          
+          // If still no match, try synonyms (canonical MedDRA PTs)
+          if (!match) {
+            const syns = this.reactionSynonyms[searchterm] || [];
+            for (const s of syns) {
+              const sKey = s.trim().toLowerCase();
+              const m = termMap.get(sKey);
+              if (m) {
+                match = m;
+                console.log(`Synonym matched "${searchterm}" to canonical "${s}"`);
+                break;
+              }
+            }
+          }
+
+          // If still no match, try partial matching for compound terms
+          if (!match && searchNormalized.includes(' ')) {
+            for (const [key, value] of termMap.entries()) {
+              if (key.includes(searchNormalized) || searchNormalized.includes(key)) {
+                match = value;
+                console.log(`Partial matched "${searchterm}" to "${value.originalTerm}"`);
+                break;
+              }
+            }
+          }
+          
+          const count = match ? match.count : 0;
           this.stats.set(searchterm, count);
+          processed++;
+          this.progress = Math.min(95, Math.round((processed / total) * 70));
+          
+          if (!match && count === 0) {
+            console.warn(`No match found for "${searchterm}" in FAERS data`);
+          }
         });
+      }),
+      // Fallback: for any term still at 0, run per-term EXACT reaction field search (using synonyms when available)
+      mergeMap(() => {
+        const zeroTerms = this.searchTerms.filter(t => (this.stats.get(t) ?? 0) === 0);
+        if (zeroTerms.length === 0) {
+          return of(null);
+        }
+        const streams = zeroTerms.map((term, idx) => {
+          // Prefer querying canonical MedDRA synonym with EXACT match if available
+          const syns = this.reactionSynonyms[term] || [];
+          const queryTerm = syns[0] || term; // take first synonym as canonical else original
+          return this.getLexaproExactCount(queryTerm).pipe(
+            tap(count => {
+              this.stats.set(term, count);
+              if (count > 0) {
+                console.log(`Fallback exact count for "${term}" (queried as "${queryTerm}"): ${count}`);
+              }
+              const pct = 70 + Math.round(((idx + 1) / zeroTerms.length) * 25);
+              this.progress = Math.min(99, pct);
+            }),
+            catchError(err => {
+              console.error(`Fallback error for term ${term}`, err);
+              this.stats.set(term, 0);
+              return of(0);
+            })
+          );
+        });
+        return forkJoin(streams).pipe(
+          catchError(err => {
+            console.error('Error during fallback per-term counts', err);
+            return of([]);
+          })
+        );
       }),
       catchError((err) => {
         console.error('Failed to load lexapro reaction counts', err);
         // fill stats with zeros as a fallback
         this.searchTerms.forEach(term => this.stats.set(term, 0));
+        this.loading = false;
         return of(null);
+      })
+    );
+  }
+
+  /**
+   * Exact field query for a given MedDRA PT using patient.reaction.reactionmeddrapt.exact
+   * for escitalopram. Returns meta.results.total as count.
+   */
+  private getLexaproExactCount(term: string): Observable<number> {
+    let params = new HttpParams()
+      .set('search', `(escitalopram) AND patient.reaction.reactionmeddrapt.exact:"${term}"`)
+      .set('limit', '1');
+    const key = environment.openFdaApiKey;
+    if (key) params = params.set('api_key', key);
+    return this.httpClient.get<FaersResponseObject>('https://api.fda.gov/drug/event.json', { params }).pipe(
+      map(resp => resp?.meta?.results?.total ?? 0),
+      catchError(err => {
+        // User-friendly error logging
+        console.error('[FAERS] Exact count query failed for term:', term, err?.message || err);
+        // Always return a safe fallback
+        return of(0);
+      })
+    );
+  }
+
+  /**
+   * Load the count of suicide reports attributed to Prozac (fluoxetine).
+   * Searches for 'Completed Suicide' reactions associated with fluoxetine.
+   */
+  loadProzacSuicideCount(): Observable<number> {
+    let params = new HttpParams()
+      .set('search', '(fluoxetine) AND (Completed Suicide)')
+      .set('limit', '1');
+
+    const key = environment.openFdaApiKey;
+    if (key) {
+      params = params.set('api_key', key);
+    }
+
+    return this.httpClient.get<FaersResponseObject>('https://api.fda.gov/drug/event.json', { params }).pipe(
+      map(response => response?.meta?.results?.total ?? 0),
+      catchError(err => {
+        console.error('[FAERS] Error fetching Prozac suicide count:', err?.message || err);
+        return of(0);
+      })
+    );
+  }
+
+  /**
+   * Retrieve aggregated reaction counts for a given drug (by generic or substance name text search),
+   * then filter down to violent reaction terms and map into per-drug maps.
+   */
+  private loadViolentCountsForDrug(drug: string): Observable<{ drug: string, counts: Record<string, number>, total: number }> {
+    return this.getLexaproReactionCountsCached(drug).pipe(
+      map((results) => {
+        const byTermLower = new Map<string, number>();
+        results.forEach(r => {
+          if (r.term) byTermLower.set(r.term.trim().toLowerCase(), r.count);
+        });
+        const counts: Record<string, number> = {};
+        let total = 0;
+        this.violentReactionTerms.forEach(term => {
+          const key = term.trim().toLowerCase();
+          const c = byTermLower.get(key) ?? 0;
+          counts[term] = c;
+          total += c;
+        });
+        this.violentCountsByDrug.set(drug, counts);
+        this.violentTotalsByDrug.set(drug, total);
+        return { drug, counts, total };
+      }),
+      catchError(err => {
+        console.error(`[FAERS] Failed to load violent counts for ${drug}:`, err?.message || err);
+        const empty: Record<string, number> = {};
+        this.violentReactionTerms.forEach(t => empty[t] = 0);
+        this.violentCountsByDrug.set(drug, empty);
+        this.violentTotalsByDrug.set(drug, 0);
+        return of({ drug, counts: empty, total: 0 });
+      })
+    );
+  }
+
+  /**
+   * Load violent reaction counts for a list of drugs (generic names), returns
+   * an array summary with counts and totals per drug.
+   */
+  loadViolenceCountsForDrugs(drugs: string[]): Observable<{ drug: string, counts: Record<string, number>, total: number }[]> {
+    if (!drugs || drugs.length === 0) return of([]);
+    const streams = drugs.map(d => this.loadViolentCountsForDrug(d));
+    if (streams.length === 1) {
+      return streams[0].pipe(map(v => [v]));
+    }
+    return forkJoin(streams);
+  }
+
+  /**
+   * For each drug, retrieve aggregated reaction counts and extract totals for
+   * 'Completed Suicide' and 'Homicide'. Returns array entries per drug.
+   */
+  getSuicideHomicideCountsByDrug(drugs: string[]): Observable<Array<{ drug: string, suicide: number, homicide: number }>> {
+    if (!drugs || drugs.length === 0) return of([]);
+    const streams = drugs.map(drug => this.getLexaproReactionCountsCached(drug).pipe(
+      map(results => {
+        const lower = new Map<string, number>();
+        results.forEach(r => {
+          if (r.term) lower.set(r.term.trim().toLowerCase(), r.count || 0);
+        });
+        const suicide = lower.get('completed suicide') || 0;
+        const homicide = lower.get('homicide') || 0;
+        return { drug, suicide, homicide };
+      }),
+      catchError(err => {
+        console.error(`[FAERS] Failed suicide/homicide counts for ${drug}:`, err?.message || err);
+        return of({ drug, suicide: 0, homicide: 0 });
+      })
+    ));
+    return forkJoin(streams);
+  }
+
+  /**
+   * For each drug, compute totals for Violence (sum of violentReactionTerms) and
+   * Suicide (Completed Suicide + Suicidal ideation) using aggregated reaction counts.
+   */
+  getViolenceAndSuicideCountsByDrug(drugs: string[]): Observable<Array<{ drug: string, violence: number, suicide: number }>> {
+    if (!drugs || drugs.length === 0) return of([]);
+    const streams = drugs.map(drug => this.getLexaproReactionCountsCached(drug).pipe(
+      map(results => {
+        const lower = new Map<string, number>();
+        results.forEach(r => {
+          if (r.term) lower.set(r.term.trim().toLowerCase(), r.count || 0);
+        });
+        let violenceTotal = 0;
+        this.violentReactionTerms.forEach(t => {
+          violenceTotal += lower.get(t.trim().toLowerCase()) || 0;
+        });
+        const suicideTotal = (lower.get('completed suicide') || 0) + (lower.get('suicidal ideation') || 0);
+        return { drug, violence: violenceTotal, suicide: suicideTotal };
+      }),
+      catchError(err => {
+        console.error(`[FAERS] Failed violence/suicide counts for ${drug}:`, err?.message || err);
+        return of({ drug, violence: 0, suicide: 0 });
+      })
+    ));
+    return forkJoin(streams);
+  }
+
+  /**
+   * Build an OR search group for drugs to combine SSRIs/SNRIs in a single query.
+   */
+  private buildDrugOr(drugs: string[]): string {
+    const safe = (drugs || this.ssriSnriDrugs).map(d => d.trim()).filter(Boolean);
+    return `(${safe.join(' OR ')})`;
+  }
+
+  /**
+   * Return yearly counts for a MedDRA reaction term across provided drugs, using openFDA count=receivedate.
+   */
+  getYearlyCountsForTermAcrossDrugs(term: string, drugs?: string[]): Observable<Record<string, number>> {
+    const drugOr = this.buildDrugOr(drugs || this.ssriSnriDrugs);
+    let params = new HttpParams()
+      .set('search', `${drugOr} AND patient.reaction.reactionmeddrapt.exact:"${term}"`)
+      .set('count', 'receivedate')
+      .set('limit', '1000');
+
+    const key = environment.openFdaApiKey;
+    if (key) params = params.set('api_key', key);
+
+    return this.httpClient.get<any>('https://api.fda.gov/drug/event.json', { params }).pipe(
+      map(resp => {
+        const out: Record<string, number> = {};
+        const rows = resp?.results || [];
+        rows.forEach((r: any) => {
+          const dateStr: string = r.time;
+          const count: number = r.count || 0;
+          const year = (dateStr || '').substring(0, 4);
+          if (year) out[year] = (out[year] || 0) + count;
+        });
+        return out;
+      }),
+      catchError(err => {
+        console.error(`[FAERS] Error fetching yearly counts for term '${term}':`, err?.message || err);
+        return of({});
+      })
+    );
+  }
+
+  /**
+   * Sum yearly counts across multiple terms for the provided drugs.
+   */
+  getYearlyCountsForTermsSum(terms: string[], drugs?: string[]): Observable<Record<string, number>> {
+    if (!terms || terms.length === 0) return of({});
+    const streams = terms.map(t => this.getYearlyCountsForTermAcrossDrugs(t, drugs));
+    return forkJoin(streams).pipe(
+      map(arr => {
+        const out: Record<string, number> = {};
+        arr.forEach(mapByYear => {
+          Object.keys(mapByYear).forEach(year => {
+            out[year] = (out[year] || 0) + (mapByYear[year] || 0);
+          });
+        });
+        return out;
+      }),
+      catchError(err => {
+        console.error('[FAERS] Error summing yearly counts for terms:', err?.message || err);
+        return of({});
       })
     );
   }
@@ -293,5 +758,59 @@ export class FaersServiceService {
     };
     this.httpClient.post('https://analyticsreporting.googleapis.com/v4/userActivity:search', body);
   }
-}
 
+  /**
+   * Return daily counts (by receivedate) for a MedDRA reaction term for a single drug.
+   * Date format returned by openFDA is YYYYMMDD; we preserve that as the key.
+   */
+  getDailyCountsForTerm(drug: string, term: string): Observable<Record<string, number>> {
+    let params = new HttpParams()
+      .set('search', `(${drug}) AND patient.reaction.reactionmeddrapt.exact:"${term}"`)
+      .set('count', 'receivedate')
+      .set('limit', '1000');
+
+    const key = environment.openFdaApiKey;
+    if (key) params = params.set('api_key', key);
+
+    return this.httpClient.get<any>('https://api.fda.gov/drug/event.json', { params }).pipe(
+      map(resp => {
+        const out: Record<string, number> = {};
+        const rows = resp?.results || [];
+        rows.forEach((r: any) => {
+          const dateStr: string = r.time;
+          const count: number = r.count || 0;
+          if (dateStr) out[dateStr] = (out[dateStr] || 0) + count;
+        });
+        return out;
+      }),
+      catchError(err => {
+        console.error(`[FAERS] Error fetching daily counts for term '${term}' (drug: ${drug}):`, err?.message || err);
+        return of({});
+      })
+    );
+  }
+
+  /**
+   * Sum daily counts across multiple terms for the provided single drug.
+   */
+  getDailyCountsSumForTerms(drug: string, terms: string[]): Observable<Record<string, number>> {
+    if (!terms || terms.length === 0) return of({});
+    const streams = terms.map(t => this.getDailyCountsForTerm(drug, t));
+    return forkJoin(streams).pipe(
+      map(arr => {
+        const out: Record<string, number> = {};
+        arr.forEach(mapByDate => {
+          Object.keys(mapByDate).forEach(date => {
+            out[date] = (out[date] || 0) + (mapByDate[date] || 0);
+          });
+        });
+        return out;
+      }),
+      catchError(err => {
+        console.error('[FAERS] Error summing daily counts for terms:', err?.message || err);
+        return of({});
+      })
+    );
+  }
+
+}

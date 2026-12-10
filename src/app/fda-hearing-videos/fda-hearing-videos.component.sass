@@ -1,25 +1,134 @@
-
-
+.centered-block-video
+    display: flex
+    flex-direction: column
+    align-items: center
+    justify-content: center
+    margin: 2.5rem auto 2.5rem auto
+    width: 100%
+    max-width: 480px
+    video
+        display: block
+        margin: 0 auto
+        width: 100%
+        max-width: 480px
+        border-radius: 10px
+        box-shadow: 0 4px 16px rgba(0,0,0,0.13)
 video
-    float: right
-    width: 50%
+    width: 320px
     height: auto
-    margin: 2vw
-    text-align: center
+    border-radius: 10px
+    box-shadow: 0 4px 16px rgba(0,0,0,0.13)
+    margin-bottom: 0
+    background: #000
 
-.richardson
+.video
+    margin: 0 0 0.5rem 0
     display: block
-    margin: 0 auto
-    width: 40%
-    height: 100%
 
-P
-    line-height: 36pt
+
+.fda-hearing-videos-article
+    max-width: 800px
+    margin: 2.5rem auto 2.5rem auto
+    padding: 2.5rem 2.5rem 2rem 2.5rem
+    background: #fff
+    border-radius: 18px
+    box-shadow: 0 8px 32px rgba(22,28,36,0.10)
+    font-size: 1.08rem
+    line-height: 1.8
+
+    h1
+        font-size: 2.1rem
+        font-weight: 700
+        text-align: center
+        margin-bottom: 2.2rem
+
+    h2
+        font-size: 1.3rem
+        font-weight: 600
+        margin: 2.2rem 0 1.1rem
+
+
+.video-float-left
+    float: left
+    margin: 2rem
+    max-width: 320px
+    width: 320px
+    shape-outside: inset(0 round 10px)
+
+
+.video-float-right
+    float: right
+    margin: 2rem
+    max-width: 320px
+    width: 320px
+    shape-outside: inset(0 round 10px)
+
+.clearfix::after
+    content: ""
+    display: table
+    clear: both
+
+.callout
+    background: #eaf4fb
+    border-left: 5px solid #0b76b9
+    border-radius: 8px
+    box-shadow: 0 2px 8px rgba(22,28,36,0.06)
+    padding: 1rem 1.2rem
+    margin: 1.2rem 0
+    font-size: 1.01rem
 
 .hearings
     display: block
-    width: 80vw
+    width: 100%
 
-.background
-    height: 3000px
-    
+ul
+    margin: 0.7rem 0 1.2rem 1.5rem
+    padding: 0
+    list-style: disc inside
+
+li
+    margin-bottom: 0.5rem
+
+    .callout
+        background: #eaf4fb
+        border-left: 5px solid #0b76b9
+        border-radius: 8px
+        box-shadow: 0 2px 8px rgba(22,28,36,0.06)
+        padding: 1rem 1.2rem
+        margin: 1.2rem 0
+        font-size: 1.01rem
+
+.hearings
+    display: block
+    width: 100%
+
+ul
+    margin: 0.7rem 0 1.2rem 1.5rem
+    padding: 0
+    list-style: disc inside
+
+li
+    margin-bottom: 0.5rem
+
+.video
+    margin: 12px 0
+
+.hearings
+    display: block
+    width: 100%
+
+// Reduce embedded video size when floated
+video.float-left,
+video.float-right
+    width: 320px
+    height: auto
+
+.ssri-chart-container
+  width: 100%
+  min-width: 320px
+  height: 220px
+  min-height: 220px
+  margin-top: 10px
+  background: #fff
+  border: 1px solid #eee
+

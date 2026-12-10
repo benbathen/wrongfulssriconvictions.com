@@ -5,6 +5,9 @@ img
 .gunshot
     width: 100%
     height: auto
+    border: 1px solid #ddd
+    border-radius: 6px
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10)
     
 
 .grid-container 
@@ -15,6 +18,11 @@ img
 .grid-item 
     margin-left: auto
     margin-right: auto
+    display: block
+    border: 1px solid #ddd
+    border-radius: 6px
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10)
+    background: #fff
 
 shadow
     box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5)
@@ -35,6 +43,27 @@ shadow
     width: auto
     height: 150%
     margin: 0 auto
+
+// Ensure embedded PDFs fit containers and have a subtle drop shadow
+.pdf
+    display: block
+    width: 100% !important
+    max-width: 100%
+    border: 1px solid #e6e6e6
+    border-radius: 8px
+    box-shadow: 0 10px 30px rgba(22, 28, 36, 0.10)
+    overflow: hidden
+    margin: 1rem 0
+
+// Tame internal ng2-pdf-viewer containers to prevent spill-over
+:host ::ng-deep .pdf .ng2-pdf-viewer-container
+    max-width: 100%
+    overflow: hidden
+    margin: 0 auto
+
+:host ::ng-deep .pdf canvas
+    max-width: 100% !important
+    height: auto !important
 
 
 

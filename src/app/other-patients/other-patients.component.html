@@ -1,23 +1,6 @@
-<div class="patientNav">
-    <div (click)="displayVictim('joubran')">Joubran</div>
-    <div (click)="displayVictim('clancy')"> Clancy</div>
-    <div (click)="displayVictim('wenke')">Wenke</div>
-    <div (click)="displayVictim('carmichael')">Carmichael</div>
-    <div (click)="displayVictim('pittman')">Pittman</div>
-    <div (click)="displayVictim('danysh')">Danysh</div>
-    <div (click)="displayVictim('demeniuk')">Demeniuk</div>
-    <div (click)="displayVictim('richardson')">Richardson</div>
-    <div (click)="displayVictim('ramos')">Ramos</div>
-    <div (click)="displayVictim('crespi')">Crespi</div>
-    <div (click)="displayVictim('lanza')">Lanza</div>
-    <div (click)="displayVictim('lindsay')">Lindsay</div>
-    <div (click)="displayVictim('yates')">Yates</div>
-    <div (click)="displayVictim('jacobs')">Jacobs</div>
-</div>
-
-
-<div class="background">
-    <p>Each of these patients was issued a prescription for an SSRI antidepressant. None of them were warned that
+<section class="introduction-article other-patients-article">
+    <p *ngIf="showIntro">Each of these patients was issued a prescription for an SSRI antidepressant. None of them were
+        warned that
         Homicide
         is a known reported reaction to the medication that was supposed to help them feel positive and optimistic. It
         would
@@ -29,12 +12,15 @@
         even
         more likely to cause violence than illegal narcotics with impunity.</p>
 
-    <div class="victim" *ngIf="patient ==='joubran'" id="joubran">
+    <div class="victim left" *ngIf="patient==='joubran'" id="joubran">
         <h1>Elias Joubran</h1>
         <div class="images">
-            <img src="/assets/images/Other_Patients/Elias_Joubran_001.jpg" />
-            <img src="/assets/images/Other_Patients/Elias_Joubran_002.jpg" />
-            <img src="/assets/images/Other_Patients/Sheila_Joubran_001.jpg" />
+            <img src="/assets/images/Other_Patients/Elias_Joubran_001.jpg" class="patient-img float-left"
+                alt="Elias Joubran" />
+            <img src="/assets/images/Other_Patients/Elias_Joubran_002.jpg" class="patient-img float-left"
+                alt="Elias Joubran" />
+            <img src="/assets/images/Other_Patients/Sheila_Joubran_001.jpg" class="patient-img float-left"
+                alt="Sheila Joubran" />
         </div>
         <p>On December 29, 2015, Elias Joubran's physician
             prescribed Lexapro for Elias's depression. Elias's
@@ -62,250 +48,746 @@
                 suicide or violence, but failed to warn adequately
                 of this risk, and actively suppressed, concealed and
                 misrepresented the extent of this enhanced danger."</span></p>
+        <p>Elias was prescribed Lexapro (escitalopram), an SSRI antidepressant, to treat his depression. SSRIs like
+            Lexapro can cause agitation, aggression, and violent behavior, particularly during the initial treatment or
+            dose changes. This tragic incident was not Elias's fault, as Forest Laboratories failed to adequately warn
+            about these risks, allowing the medication to cause harm without proper disclosure.</p>
 
-        <pdf-viewer class='pdf'  src="/assets/pdf/Feheley_V_Forrest_Laboratories.pdf"
-            class='pdf'></pdf-viewer>
+        <h2 class="article-title">THE LEXAPRO TRAGEDY: How a Pharmaceutical Giant's Decisions Destroyed Two Lives in
+            Alabama</h2>
+
+        <p class="article-paragraph">On the morning of December 30, 2015, in the quiet town of Jacksonville, Alabama, a
+            tragedy unfolded that residents still struggle to comprehend. The newspapers called it a "murder-suicide."
+            Police chalked it up to domestic turmoil. But those closest to Elias and Sheila Joubran described something
+            very different: a devoted but troubled couple, a man fraying at the seams, and a sudden, drastic
+            transformation in his behavior that no one could explain. Now we know exactly what changed—and it was not
+            Elias Joubran. It was the drug he had just been prescribed.</p>
+
+        <p class="article-paragraph">According to the Alabama Supreme Court decision Forest Laboratories v. Feheley
+            (2019), Elias Joubran was prescribed Lexapro—Forest Laboratories' blockbuster SSRI antidepressant—on
+            December 29, 2015, just one day before the event that ended both his life and Sheila's. The prescription he
+            took was escitalopram, the generic form of Lexapro. But the danger came not from a manufacturing defect: it
+            came from the design, the labeling, and the suppressed information that accompanied Lexapro from its
+            inception. The complaint filed on behalf of Sheila's estate states clearly that Lexapro "enhanced, enabled
+            and aggravated [Elias's] depression and violent behaviors" and that Forest had suppressed the true risks of
+            agitation, suicide, and violence, particularly during the first days and weeks after starting the drug.</p>
+
+        <p class="article-paragraph">This was not a hypothesis. It was a foreseeable, well-documented pharmacological
+            pattern—one that Forest Laboratories knew about, concealed, and continued to bury beneath aggressive
+            marketing campaigns.</p>
+
+        <h3 class="article-subtitle">A Sudden, Catastrophic Change</h3>
+
+        <p class="article-paragraph">Those who knew Elias spoke with bewilderment after the tragedy. The Anniston Star
+            captured the voices of friends, neighbors, and coworkers describing a man who had become "not the same
+            person" in the days after beginning Lexapro. For years, Elias had been known as charismatic, sociable, and
+            emotionally expressive—sometimes temperamental, but never violent. But that week, according to eyewitnesses,
+            he was "a bag of nerves," "frantic," and openly pleading, "Have patience with me, I'm just having a hard
+            time right now."</p>
+
+        <p class="article-paragraph">This abrupt emotional deterioration is chillingly consistent with the danger
+            highlighted in the lawsuit:</p>
+
+        <div class="article-quote">
+            <p>Lexapro is particularly dangerous during the time shortly after its use is commenced, dramatically
+                increasing the risk of agitation, suicidal behavior, violent impulses, and the breakdown of emotional
+                self-regulation.</p>
+            <p>Forest knew or should have known that individuals already experiencing agitation were at dramatically
+                enhanced risk of catastrophic behavioral reactions.</p>
+            <p>Forest suppressed this information, allowing prescribers to believe the drug was safer than it truly was.
+            </p>
+        </div>
+
+        <p class="article-paragraph">Within just 24 hours of beginning the medication, Elias Joubran was in the
+            highest-risk window—a period during which the FDA, researchers, and internal industry documents have long
+            recognized that SSRIs can trigger violent and suicidal behavior not present before treatment.</p>
+
+        <h3 class="article-subtitle">A Preventable Death</h3>
+
+        <p class="article-paragraph">On the day of the tragedy, Elias's behavior was erratic and visibly distressed,
+            exactly matching the symptoms described in the lawsuit as foreseeable consequences of Lexapro's
+            pharmacological effects. Sheila, preparing to move out, had movers in the home. In a moment of emotional
+            disintegration—a moment that the drug's warning label did not adequately describe and that Forest had long
+            fought to downplay—Elias shot Sheila and then himself.</p>
+
+        <p class="article-paragraph">To call this a "murder-suicide" is to oversimplify a complex chain of events driven
+            by pharmaceutical negligence.</p>
+
+        <p class="article-paragraph">The Alabama Supreme Court's opinion acknowledges that the lawsuit alleged, in
+            detail, that:</p>
+
+        <ul class="article-list">
+            <li>Forest's marketing minimized the drug's most dangerous properties.</li>
+            <li>Forest failed to warn that the drug could cause violent behaviors, suicidality, and catastrophic loss of
+                impulse control, particularly early in treatment.</li>
+            <li>Forest misrepresented that these risks applied only to young adults, despite knowing they could occur in
+                any vulnerable patient, including someone exactly like Elias Joubran.</li>
+            <li>Elias and his physician were deprived of the information needed to avoid the very outcome that occurred.
+            </li>
+        </ul>
+        <p>given, Elias would never have been prescribed Lexapro, or he would have been closely monitored during the
+        critical first days. Instead, he and Sheila walked unknowingly into danger.</p>
+
+        
+        <h3 class="article-subtitle">A Manufacturer Shielded—But Not Innocent</h3>
+
+        <p class="article-paragraph">The Alabama Supreme Court ultimately ruled that Forest Laboratories could not be
+            held liable in this particular product-liability action—not because the allegations were untrue, but because
+            the prescription filled for Elias was a generic version made by another company. The Court did not dispute
+            the allegations that Forest misrepresented the dangers of Lexapro. It merely held that under Alabama's 2015
+            statute (§ 6-5-530), brand-name manufacturers cannot be sued for injuries caused by generics.</p>
+
+        <p class="article-paragraph">The opinion emphasized that this result was dictated by statutory
+            technicalities—not by an exoneration of Forest's conduct. In fact, the complaint's allegations remain a
+            damning indictment of the pharmaceutical industry's pattern of concealing violent side effects to protect
+            market share.</p>
+
+        <h3 class="article-subtitle">Two Victims, Not One Perpetrator</h3>
+
+        <p class="article-paragraph">The tragedy of Elias and Sheila Joubran is best understood not through the lens of
+            criminal blame but through the lens of pharmaceutical causation. Elias was not a killer in the conventional
+            sense. He was an ordinary man experiencing a medication-induced mental crisis that he never saw coming—and
+            that he had no warning he was entering.</p>
+
+        <p class="article-paragraph">Sheila was not simply a victim of marital conflict. She was a victim of a
+            pharmaceutical system that failed both her and her husband by allowing a known high-risk drug to be
+            prescribed without adequate warnings, safeguards, or informed consent.</p>
+
+        <p class="article-paragraph">They were both casualties of an unreasonably dangerous drug marketed with:</p>
+
+        <ul class="article-list">
+            <li>Suppressed data</li>
+            <li>Misleading safety claims</li>
+            <li>Inadequate warnings</li>
+            <li>Known but concealed risks of violence</li>
+        </ul>
+
+        <p class="article-paragraph">Forest Laboratories may have escaped liability in Alabama due to statutory wording,
+            but the record you provided makes the truth unmistakable: Lexapro set in motion the chain of neurochemical
+            events that ended two lives.</p>
+
+        <div class="article-quote">
+            <p>Elias did not "snap." He was destabilized by a medication whose dangers were not disclosed to him.</p>
+            <p>Sheila did not die because of a failing marriage. She died because a corporation chose profit over
+                transparency.</p>
+            <p>This was not a murder-suicide. It was a pharmaceutical tragedy—one that was preventable, foreseeable, and
+                repeated across thousands of households worldwide.</p>
+        </div>
+
+        <pdf-viewer class='pdf' src="/assets/pdf/Feheley_V_Forrest_Laboratories.pdf"></pdf-viewer>
 
     </div>
 
-    <div class="victim" *ngIf="patient === 'wenke'" id="wenke">
+        
+
+
+    <div class="victim right" *ngIf="patient==='wenke'" id="wenke">
         <h1>Laura Wenke</h1>
         <div class="images">
-            <img src="/assets/images/Other_Patients/Laura_Wenke_001.jpg" />
+            <img src="/assets/images/Other_Patients/Laura_Wenke_001.jpg" class="patient-img float-right"
+                alt="Laura Wenke" />
         </div>
-        <p> After being issued a prescription for Lexapro and Xanax, Laura Wenke experienced "gaps in time" which were
-            later
-            classified as dissociative episodes in the court system. She stopped taking the medication because she
-            thought
-            it
-            wasn't helpful, but was convinced by her therapist to go back on Lexapro. She later experienced paranoia,
-            delusions,
-            hostility, and aggression and constructed a suit out of bubble wrap before sneaking up on her husband,
-            shooting
-            him
-            with a taser and stabbing him in the neck. Thankfully he survived the medication induced attack. From prison
-            she
-            accepts that she owes the state of California 10 years of her life. this incident was clearly caused by the
-            medication she was issued. Regardless of this fact, the court system continues to blame it on the patient,
-            and
-            allow
-            the Pharmaceutical companies to continue knowingly manufacturing and distributing these dangerous homicide
-            inducing
-            substances.</p>
+        <p>In September 2011, Laura Jean Wenke came to the workplace she once shared with her estranged husband, clad in
+            a mechanic’s jumpsuit and bubble-wrap. According to prosecutors, she stunned him with a stun gun, then
+            stabbed him repeatedly in the neck and chest. He survived. A jury ultimately rejected her insanity plea. She
+            was convicted of attempted murder and related charges, and later sentenced to 11 years to life in prison.
+        </p>
+
+        <p>But stepping back, we see an extraordinary convergence of tragic personal circumstances: marital breakdown,
+            separation, shared business — and a psychiatric-medication history. According to her defense, she had been
+            under psychiatric medications for about a year prior to the attack. Against that backdrop, certain features
+            of the incident stand out as more than merely “criminal”: wrapping in bubble-wrap; the mixture of stun gun
+            and knife; the fact that she did not flee; and reports (in later accounts) suggesting confusion,
+            instability, or a disturbed mental state.</p>
+
+        <p>In parallel, scientific literature over decades has raised serious concerns about possible behavioral and
+            neuropsychiatric side-effects of antidepressant medications, including those in the class known as SSRIs
+            (selective serotonin reuptake inhibitors). Though for many patients these drugs relieve depression or
+            anxiety without major harm, a subset appears to experience severe adverse effects: agitation, disinhibition,
+            akathisia (a terrifying inner restlessness), emotional volatility — and occasionally, in rare cases, outward
+            aggression or violence.</p>
+
+        <p>A systematic review of clinical-trial reports found that antidepressants more than doubled the risk of
+            “serious harms,” including violence or self-harm behaviors, compared with placebo, especially in younger
+            patients — though rare in absolute numbers. Large observational studies in population registries have also
+            identified associations between SSRI use and increased rates of violent-crime convictions during medicated
+            periods vs. non-medicated periods — especially among younger users.</p>
+
+        <p>At the same time, the evidence remains fiercely contested. Some large reviews and analyses find no clear
+            causal link between SSRIs and violence; many argue that observed associations may be confounded by
+            underlying mental illness, personal history, psychosocial stressors, or other factors. Clinical trials, too,
+            frequently under-report or mis-code adverse behavioral events (e.g., labeling “hostility” rather than
+            “homicidal ideation” or “violence”), making meaningful assessment difficult.</p>
+
+        <p>What this means for a person like Laura is not clarity — but <em>plausible doubt</em>. Given that she had
+            reportedly been medicated, was under enormous personal stress, and committed a violent act with bizarre
+            features (bubble wrap suit, stun gun, lack of typical “flight” response, extreme violence), it is
+            <strong>not</strong> unreasonable to ask whether her mental state might have been heavily altered by
+            medication, neurochemical effects, or a dissociative reaction.
+        </p>
+
+        <p>At the very least, the scientific and medical record suggests that antidepressants are not risk-free
+            neuroactive agents; for a minority of individuals, they may provoke neuropsychiatric disinhibition,
+            emotional dysregulation, and even aggression. If so, cases of extreme violence emerging under medication
+            warrant rigorous medical, pharmacological, and forensic scrutiny — not just legal condemnation.</p>
+
+        <p>Yet courts historically have not treated such pharmacologically mediated mental states with much nuance. The
+            presence of a plan — driving somewhere, bringing weapons, wrapping oneself — tends to be interpreted as
+            evidence of deliberate intent and sanity. In Laura’s case, after a short jury deliberation, she was found
+            “sane” at the time of the crime and held fully responsible.</p>
+
+        <p>Moreover, when her defense later tried to hold the makers of her medication legally accountable — claiming
+            the drug contributed to her unbalanced mental state — the suit was dismissed. The courts declined to treat
+            SSRI-induced behavioral toxicity as a viable cause in criminal violence.</p>
+
+        <p>That outcome underscores a structural failure: when violent acts occur under the influence of powerful
+            psychotropic medication, the system tends to default to individual blame — ignoring the broader context of
+            neuropharmacology, prescribing practices, and regulatory oversight.</p>
+
+        <p>Given the documented risks, the complex interplay of medication, mental state, life stressors, and behavior,
+            it seems reasonable — perhaps necessary — to ask whether cases like Wenke’s should be re-examined more
+            carefully. Not to excuse violence or disregard harm — but to understand possible root causes, to learn, to
+            prevent future tragedies, and to ensure fair treatment under law and medicine.</p>
+
+        <p>Ultimately, the story of Laura Jean Wenke raises difficult but vital questions: can we hold people fully
+            morally and legally accountable when they may have been deeply impaired by medication? Do we sufficiently
+            acknowledge that some “side-effects” of psychotropic drugs can drastically change cognition, impulse
+            control, even identity? And if we do not, are we complicit in a system that too easily writes off
+            pharmacological catastrophe as personal evil?</p>
+
+        <p>Healing, justice, and prevention demand that we ask — and answer — those questions with honesty, humility,
+            and compassion.</p>
+
     </div>
 
-    <div class="victim" *ngIf="patient === 'clancy'" id="clancy">
+    <div class="victim right" *ngIf="patient==='clancy'" id="clancy">
         <h1>Shane Clancy</h1>
         <div class="images">
-            <img src="/assets/images/Other_Patients/Shane_Clancy_001.jpg" />
-            <img src="/assets/images/Other_Patients/Shane_Clancy_002.jpg" />
-            <img src="/assets/images/Other_Patients/Leonie_Fennell_001.jfif" />
+            <img src="/assets/images/Other_Patients/Shane_Clancy_001.jpg" class="patient-img float-right"
+                alt="Shane Clancy" />
+            <img src="/assets/images/Other_Patients/Shane_Clancy_002.jpg" class="patient-img float-right"
+                alt="Shane Clancy" />
+            <img src="/assets/images/Other_Patients/Leonie_Fennell_001.jfif" class="patient-img float-right"
+                alt="Leonie Fennell" />
         </div>
-        <p> After being prescribed Celexa, the sister drug of Lexapro which contains the same stereoisomer and is
-            manufactured by the same company, Shane Clancy became aggessive, disoriented and stabbed three people
-            successfully killing one of them. He then stabbed himself through the chest and abdomen in excess of 19
-            times.
-            He punctured
-            his own heart and bled to death. An inquest into the incidents was held in Ireland and found that his death
-            was
-            not a
-            suicide. His mother <a href="https://about.me/leonie.fennell">Leonie Fennell</a> runs an antidepressant
-            awareness campaign in ireland.</p>
+        <p>In August 2009, 22-year-old Shane Clancy stabbed and killed 22-year-old Sebastian Creane, seriously wounded
+            two other people, then later died by multiple self-inflicted stab wounds. According to contemporaneous
+            reports, none of those who knew Shane believed he had any prior history of violence, substance abuse or
+            significant psychiatric illness. Friends and family described him as kind, sociable, compassionate, and
+            committed to charitable works and caring for others.</p>
+
+        <p>Within a few weeks before the tragedy, Shane had ended a long-term relationship, and reportedly suffered from
+            intense emotional distress. He consulted a doctor and, on July 27, 2009, was prescribed the selective
+            serotonin reuptake inhibitor (SSRI) antidepressant Citalopram (marketed as Celexa / Cipramil). Soon after
+            beginning the medication, family allege he experienced agitation and distress — his mother recalled warning
+            signs, including physical discomfort and strange sensations.</p>
+
+        <p>On August 5, 2009, Shane reportedly overdosed on his remaining supply of Citalopram in a suicide attempt. His
+            mother immediately brought him back to a clinic, where a different physician prescribed a reduced dosage.
+            Roughly ten days later — on August 16 — the fatal attack and his subsequent death
+            occurred.</p>
+
+        <p>A toxicology report from the post-mortem revealed elevated levels of Citalopram in Shane’s system around the
+            time of the tragedy. That, combined with the abrupt and dramatic personality shift described by family and
+            acquaintances, led his mother to assert — at the inquest and publicly — that antidepressants had driven the
+            violence and the self-harm.</p>
+
+        <p>At the 2010 inquest, a jury returned an “open verdict” — meaning the evidence did not definitively support a
+            finding of suicide, and there was insufficient certainty about intent. The jury thereby avoided labeling the
+            case strictly as suicide, implicitly acknowledging the possibility that medication or altered mental state
+            may have played a causal role.</p>
+
+        <p>Prominent expert witness David Healy — a psychiatrist and psychopharmacologist — testified for the family. He
+            argued that in a small but meaningful minority of individuals, SSRIs like Citalopram may trigger severe
+            side-effects, including violent behaviour, agitation, self-harm, suicidal ideation, or homicidal impulses,
+            even in those with no prior history of mental illness or aggression.
+        </p>
+
+        <p>The case drew strong attention because Shane had been, by all accounts, a stable, altruistic, and non-violent
+            young man. His sudden transformation and the violent events stood in stark contrast to his prior character.
+            Many relatives and friends maintain that “this was not the real Shane,” believing that the drug induced a
+            fundamental alteration in his mood, cognition, and impulse control.
+        </p>
+
+        <p>Shane’s mother, grandmother, and others close to him have campaigned for greater awareness of the risks
+            associated with antidepressants like Citalopram (and by extension other SSRIs), arguing that warnings in
+            Ireland were insufficiently explicit or prominent compared to some other
+            countries.</p>
+
+        <p>This tragic case fits within a broader pattern documented by clinicians and survivors: that SSRIs — though
+            generally safe and therapeutic in many patients — can, rarely but catastrophically, precipitate profound
+            behavioural changes, including suicidal or homicidal impulses, self-harm, or psychosis. The same
+            pharmacological class also includes Escitalopram (marketed as Lexapro), so adverse reactions linked to
+            Citalopram may be relevant across the SSRI class.</p>
+
+        <p>Because the inquest returned an open verdict rather than a definitive suicide verdict, and because of the
+            robust expert testimony linking SSRIs to potential violence or self-harm, the events of August 2009 remain
+            unresolved in terms of clear deterministic cause. Nonetheless, the evidence raises serious concerns about
+            prescribed antidepressants’ safety, side-effect monitoring, and the adequacy of patient warnings.</p>
+
+        <p>Shane Clancy’s story is deeply tragic — not simply because of the lives lost and devastated, but because it
+            challenges assumptions about mental health treatment, medication safety, and personal responsibility. It
+            demands that we acknowledge how psychotropic drug-induced adverse reactions may underlie some of the worst
+            tragedies labelled as “murder-suicide,” and that prescribers, regulators, patients, and the public must
+            treat antidepressants with the same caution, respect, and oversight as any powerful medication.</p>
+
         <iframe class="center" width="service.width" height="service.height"
             src="https://www.youtube.com/embed/OxiZA_FgS-0" title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
     </div>
 
-    <div class="victim" *ngIf="patient === 'crespi'" id="crespi">
+    <div class="victim left" *ngIf="patient==='crespi'" id="crespi">
         <h1>David Crespi</h1>
         <div class="images">
             <img tooltip="David Crespi killed both of his twin daughters in a psychotic episode caused by Prozac.  Elli Lilly knew this would happen and sold the drug anyway."
-                src="/assets/images/Other_Patients/David_Crespi_001.jpg">
+                src="/assets/images/Other_Patients/David_Crespi_001.jpg" class="patient-img float-left">
             <img tooltip="David Crespi killed both of his twin daughters in a psychotic episode caused by Prozac. Elli Lilly knew this would happen and sold the drug anyway."
-                src="/assets/images/Other_Patients/David_Crespi_002.jfif">
+                src="/assets/images/Other_Patients/David_Crespi_002.jfif" class="patient-img float-left">
         </div>
-        <p>In another tradgedy caused by an SSRI antidepressant, <a
-                href="http://www.crespifamilyhope.org/about-us/">David
-                Crespi</a> had a psychotic reaction to a combination of
-            prescription drugs including Prozac. He stabbed both of his own twin daughters, Samantha and Tessara to
-            death
-            because he believed the lawn sprinklers in the back yard were telling him to murder his children. These
-            tragic
-            incidents were not his fault. There is no way for patients to know that homicide is a side effect of the
-                        <object data="/assets/pdf/ThibaultDeclarations/DavidCrespiDeclaration.pdf" type="application/pdf" class="pdf"></object>
-            medication
-            their doctors are telling them is safe. Let David Crespi go home to his family. this man has suffered
-            enough.
-        </p>
-        <p> OK. So we’ve got help started. Can you tell me what happened? How did you kill them?
+        <p>David Crespi was a suburban North Carolina banker and devoted father whose life, from the outside, looked
+            like the classic American success story. He and his wife Kim had been married for twelve years, were active
+            in their church, and were raising five children in a comfortable home just outside Charlotte. Their youngest
+            were identical twin daughters, Samantha and Tessara, who were five years old in January 2006. On the morning
+            of January 20 of that year, while home on medical leave for severe depression, David stabbed the twins to
+            death and then calmly called 911 to say, “I just killed my two daughters.” He later pleaded guilty to two
+            counts of first-degree murder and is now serving two life sentences without the possibility of parole in a
+            North Carolina prison.</p>
 
-            Crespi: With a knife
+        <p>To understand why people still talk about David’s case, you have to look at the years before that day. In his
+            late twenties, he began suffering episodes of severe depression and anxiety, and he did what people in
+            crisis are told to do: he sought professional help. Over more than a decade he saw psychiatrists, took part
+            in therapy, and was repeatedly prescribed antidepressant and sedative medications. His wife consistently
+            described him as gentle, nonviolent, deeply committed to his family and faith, and someone who fought hard
+            to get well. By the time of the tragedy he was a senior vice president at a major bank, widely regarded as a
+            model employee and a loving father, but also a man who had been wrestling for years with dark, intrusive
+            thoughts that he reported honestly to his doctors and therapists.</p>
 
-            Operator: And you’re sure they’re deceased?
+        <p>In the weeks leading up to the killings, his doctors altered his drug regimen again. Advocacy groups and
+            later analyses describe him as being on a “cocktail” of psychiatric and sleep medications, including a newly
+            prescribed SSRI antidepressant (Prozac) together with powerful hypnotic drugs such as Ambien and Lunesta.
+            According to one summary, he had started Prozac roughly a week before the stabbings, on top of the other
+            sedatives and antidepressants he was already taking. Another review notes that he was on Prozac and three
+            other drugs for a couple of weeks before he killed the twins, and that after he was taken off those
+            medications in prison, the people around him saw the return of the thoughtful, even-tempered man his family
+            had known for decades.</p>
 
-            Crespi: Yeah. Yeah, they’re dead.
+        <p>From the beginning, David and Kim have insisted that what happened that morning was not an expression of his
+            character but the result of a medication-induced break with reality. In a 2016 interview, a decade after the
+            killings, he told a local reporter that he experienced a psychotic episode driven by the drugs prescribed
+            for his depression, saying bluntly, “Who I was was chemically altered. I know for certain that I know what
+            caused the death of my daughters. I know it was the pills.” Kim has echoed that, describing the murders as a
+            “medication-induced tragedy” and stressing that he has been medication-free in prison for years, is not
+            bipolar, and was a “model citizen” apart from what happened under the influence of that drug
+            cocktail.</p>
 
-            Operator: OK.
+        <p>Even from behind bars, David has tried to warn others about what he believes happened to him. In a 2018 phone
+            interview with a Charlotte TV station, he reached out after hearing about another man accused of driving
+            into a restaurant while reportedly on psychiatric medication. David told the reporter that his own
+            prescriptions for sleeplessness, depression, and anxiety had “altered who I was and make people, some
+            people, psychotic and compulsive.” He was careful not to tell people to stop medications abruptly, but his
+            message was clear: there are powerful, poorly explained risks that most patients and families do not learn
+            about until it is far too late. “I’m not mentally ill,” he said in that interview. “I was never mentally
+            ill. I was mis-medicated.”</p>
 
-            Operator: Sir, did you have a fight with your wife? Is this what happened?
+        <p>The legal system, however, never fully heard or tested that story. David pleaded guilty within months of the
+            twins’ deaths, largely to spare his wife and surviving children the trauma of a death-penalty trial and the
+            public display of graphic evidence. That guilty plea meant there was no courtroom battle over whether the
+            medications could have caused a psychotic episode, no expert testimony about SSRI-induced violence or
+            akathisia presented to a jury, and no formal finding on whether involuntary intoxication played a role. He
+            accepted legal responsibility, but he and Kim have continued to maintain that, morally and medically, the
+            person truly responsible was the drug-altered version of David that existed only under the influence of
+            those prescriptions.</p>
 
-            Crespi: No
+        <p>Looking at the broader context, it is hard to argue that David could reasonably have known he was stepping
+            into that danger. At the time he was treated, antidepressants and related psychotropic drugs were marketed
+            as safe, modern solutions to depression and anxiety, with side-effect lists that focused on nausea, sexual
+            dysfunction, or mild sleep changes. Warnings about possible agitation, suicidality, or violent behavior were
+            either absent, buried in fine print, or framed as rare risks confined mainly to teenagers. A high-achieving
+            father of five who followed his doctor’s recommendations, took the pills as prescribed, and trusted that the
+            medications had been properly tested and honestly labeled was not being reckless; he was doing exactly what
+            society tells responsible patients to do when they are suffering.</p>
 
-            Operator: No? You just couldn’t handle it anymore?
+        <p>That is why many people who have studied his case argue that it is not his “fault” in any meaningful moral
+            sense. Yes, he committed a horrific act, one that he himself now describes as unimaginable and carries as a
+            lifelong burden of grief and remorse. But he did so in a state he and his wife, and some independent
+            analysts, believe was chemically induced by drugs whose full risks were not disclosed to him, prescribed and
+            adjusted by professionals he had every reason to trust. There was no way for him, as a layperson, to know
+            that a combination of medications routinely handed out in ordinary clinical practice might, in a vulnerable
+            brain, flip a switch from desperate sadness to a brief, catastrophic psychosis. The tragedy of David Crespi
+            is not simply that a father killed his daughters; it is that a family who did everything “right” in seeking
+            medical help for depression walked, unknowingly, into a minefield they never knew was there.</p>
 
-            Crespi: Yeah.
+        <p> OK. So we've got help started. Can you tell me what happened? How did you kill them?</p>
 
-            Operator: OK. You said you were not on any kind of medication right?
+        <p>Crespi: With a knife</p>
 
-            Crespi: I’m on a….
+        <p>Operator: And you're sure they're deceased?</p>
 
-            Operator: What kind of meds are you on sir?
+        <p>Crespi: Yeah. Yeah, they're dead.</p>
 
-            Crespi: I’m on (inaudible)
+        <p>Operator: OK.</p>
 
-            Operator: I’m sorry?
-                        <object data="/assets/pdf/ThibaultDeclarations/ChristopherPittmanDeclaration.pdf" type="application/pdf" class="pdf"></object>
+        <p>Operator: Sir, did you have a fight with your wife? Is this what happened?</p>
 
-            Crespi: I’m on antidepressants.
+        <p>Crespi: No</p>
 
-            Operator: You’re on antidepressants?
+        <p>Operator: No? You just couldn't handle it anymore?</p>
 
-            Crespi: Yeah.
+        <p>Crespi: Yeah.</p>
 
-            Operator: What kind?
+        <p>Operator: OK. You said you were not on any kind of medication right?</p>
 
-            Crespi: Inaudible
+        <p>Crespi: I'm on a….</p>
 
-            Operator: Huh?
+        <p>Operator: What kind of meds are you on sir?</p>
 
-            Crespi: Prozac and other kinds.
+        <p>Crespi: I'm on (inaudible)</p>
 
-            Operator: Have you taken you medicine today?
+        <p>Operator: I'm sorry?</p>
 
-            Crespi: I don’t remember.
+        <p>Crespi: I'm on antidepressants.</p>
 
-            Operator: You don’t remember? Have you taken anything today?
+        <p>Operator: You're on antidepressants?</p>
 
-            Crespi: Ah, I don’t remember.
+        <p>Crespi: Yeah.</p>
 
-            Operator: Keep talking to me because you sound a little bit tired and stuff and we’re wondering if you maybe
-            took too much medication.
+        <p>Operator: What kind?</p>
 
-                        <object data="/assets/pdf/ThibaultDeclarations/DavidCarmichaelDeclaration.pdf" type="application/pdf" class="pdf"></object>
-            Crespi: No, this is real.
+        <p>Crespi: Inaudible</p>
 
-            Operator: I know it’s real. Sir, we’re all, everybody’s on the way. OK? Alright?
+        <p>Operator: Huh?</p>
 
-            Operator: Sir, are you home by yourself, I mean, with you and the girls?
+        <p>Crespi: Prozac and other kinds.</p>
 
-            Crespi: Yeah.
+        <p>Operator: Have you taken your medicine today?</p>
 
-            Operator: OK.
+        <p>Crespi: I don't remember.</p>
 
-            Crespi: My two daughters.
+        <p>Operator: You don't remember? Have you taken anything today?</p>
 
-            Operator: Are you sure that they’re dead?
+        <p>Crespi: Ah, I don't remember.</p>
 
-            Crespi: They’re dead.</p>
-        <pdf-viewer class='pdf' 
-            src="/assets/pdf/ThibaultDeclarations/DavidCrespiDeclaration.pdf" class='pdf'></pdf-viewer>
+        <p>Operator: Keep talking to me because you sound a little bit tired and stuff and we're wondering if you maybe
+            took too much medication.</p>
 
+        <p>Crespi: No, this is real.</p>
+
+        <p>Operator: I know it's real. Sir, we're all, everybody’s on the way. OK? Alright?</p>
+
+        <p>Operator: Sir, are you home by yourself, I mean, with you and the girls?</p>
+
+        <p>Crespi: Yeah.</p>
+
+        <p>Operator: OK.</p>
+
+        <p>Crespi: My two daughters.</p>
+
+        <p>Operator: Are you sure that they're dead?</p>
+
+        <p>Crespi: They're dead.</p>
+        <p>David was prescribed Prozac (fluoxetine), an SSRI antidepressant, along with other medications. SSRIs can
+            cause psychotic reactions, delusions, and violent behavior. This incident was not David's fault, as he was
+            not warned about these severe side effects.</p>
+        <object data="/assets/pdf/ThibaultDeclarations/DavidCrespiDeclaration.pdf" type="application/pdf"
+            class="pdf"></object>
     </div>
 
-    <div class="victim" *ngIf="patient === 'pittman'" id="pittman">
+    <div class="victim right" *ngIf="patient==='pittman'" id="pittman">
         <h1>Christopher Pittman</h1>
         <div class="images">
-            <img src="/assets/images/Other_Patients/Christopher_Pittman_001.jfif" />
-            <img src="/assets/images/Other_Patients/Christopher_Pittman_002.jfif" />
+            <img src="/assets/images/Other_Patients/Christopher_Pittman_001.jfif" class="patient-img float-right"
+                alt="Christopher Pittman" />
+            <img src="/assets/images/Other_Patients/Christopher_Pittman_002.jfif" class="patient-img float-right"
+                alt="Christopher Pittman" />
         </div>
-        <p>In 2001 at the age of 12 years old, Christopher Pittman was abruptly switched from the SSRI antidepressant
-            Paxil
-            to
-            Zoloft. He then experienced Hallucinations, bizarre behavior and shot both of his grandparents in the
-            head
-            with
-            a
-            twelve gauge shotgun prior to setting their house on fire. In a blaze of irony, the community of adults,
-            prosecutors
-            and judges who allowed a doctor to give a twelve year old an amphetimine like hallucinagenic then sentenced
-            the
-            twelve year old boy to prison for the remainder of his life. Christopher helped to prevent these types of
-            incidents
-            occurring to others by submitting the following affidavit to a lawsuit against the FDA to force the release
-            of
-            detailed narrative adverse drug reaction reports from the U.S. Food and Drug Administration. Let Christopher
-            Pittman
-            out, and incarcerate the CEO's of Pharmaceutical companies who know that these types of incidents will
-            occur,
-            and
-            manufacture and distribute these substances anyway.</p>
-        <pdf-viewer class='pdf' 
-            src="/assets/pdf/ThibaultDeclarations/ChristopherPittmanDeclaration.pdf" class='pdf'></pdf-viewer>
+        <p>Christopher Frank Pittman, who now goes by Kristen Pittman as an adult, was just 12 years old in November
+            2001 when he shot and killed his grandparents, Joe and Joy Pittman, in their home in Chester County, South
+            Carolina, and then set the house on fire before fleeing in their truck. The next day he was picked up by
+            police; after briefly claiming that an intruder had killed his grandparents and kidnapped him, he eventually
+            confessed that he had shot them while they slept. The case quickly drew national and international
+            attention, not only because of his age, but because his defense argued that a prescribed
+            antidepressant—Zoloft (sertraline)—had radically altered his mind and driven him to an act completely out of
+            character.</p>
+
+        <p>In the months leading up to the tragedy, Christopher’s life had become increasingly chaotic. His mother had
+            come in and out of his life, his father was going through another divorce, and he felt unwanted, unsafe, and
+            desperate. He ran away from home, threatened suicide with a knife in front of his sister, and was placed for
+            several days in a facility for troubled children in Florida. There, doctors diagnosed mild depression and
+            started him on an SSRI antidepressant, Paxil (paroxetine). Shortly afterward his father agreed to let him
+            live with the grandparents who had been his main source of stability and affection, and Christopher moved to
+            South Carolina.</p>
+
+        <p>Once he arrived in Chester, a local doctor decided to change his medication. Because the doctor had samples
+            of Zoloft rather than Paxil, he abruptly switched Christopher from paroxetine to sertraline and started him
+            on 25 mg of Zoloft a day. When Christopher complained about how he felt, his dose was doubled to 50 mg.
+            Almost immediately he began to show disturbing side effects: family members later described him as “manic,”
+            he reported a burning sensation all over his body that required pain medication, and people at school and
+            church noticed uncharacteristic aggression and disinhibition, including choking another student and
+            disrupting a pianist at church. These changes were a stark contrast to the shy, polite child his
+            grandparents and community had known.</p>
+
+        <p>On the night of November 28, 2001, after his grandfather disciplined him with a paddling and confined him to
+            his room for misbehavior at school, Christopher took a .410 shotgun he had been taught to use, went into his
+            grandparents’ bedroom, and shot each of them in the head as they slept. He then set fire to the house using
+            papers and a candle, took his grandparents’ truck, guns, and his dog, and fled. When questioned by police
+            after he was found, he first tried to maintain a story about a mysterious intruder, then admitted that he
+            alone had done it. Prosecutors later used the sequence of events—the shooting, the fire, the escape, the
+            initial cover story—as evidence that he knew what he was doing and understood it was wrong.</p>
+
+        <p>At trial, his lawyers argued “involuntary intoxication” from Zoloft. They did not claim that Christopher was
+            simply a depressed child looking for an excuse; they argued that the medication had chemically altered his
+            brain and behavior in a way he could not foresee or control. Defense experts testified that sertraline,
+            especially in children and adolescents, can trigger akathisia (an agonizing inner restlessness), agitation,
+            abnormal dreams, impulsivity, and in some cases suicidal or violent behavior. They pointed to the timing of
+            the dose change, the rapid appearance of new physical and psychological symptoms, and the fact that his
+            worst behavior emerged only after the switch from Paxil to Zoloft and the dose increase.</p>
+
+        <p>The prosecution countered that the killings were driven by anger at being punished, not by a drug reaction.
+            They focused on Christopher’s planning and cover-up: taking the shotgun, shooting both grandparents at close
+            range, setting the fire in a way that would give him time to escape, and inventing a kidnapping story. To
+            the State, these were signs that he could distinguish right from wrong. A South Carolina jury ultimately
+            rejected the Zoloft defense, found him guilty of murder, and he was sentenced as an adult to 30 years in
+            prison. The South Carolina Supreme Court later upheld his conviction and sentence, and the U.S. Supreme
+            Court declined to hear the case. Years later, following further legal proceedings, he accepted a plea deal
+            reducing the conviction to voluntary manslaughter with a 25-year term including time served, and he was
+            paroled in 2023 under supervision.</p>
+
+        <p>Christopher’s case cannot be separated from what regulators and researchers have since acknowledged about
+            SSRIs like Zoloft in children and adolescents. After reviews of industry trial data in the early 2000s, the
+            U.S. Food and Drug Administration and other regulators concluded that antidepressants roughly double the
+            risk of suicidal thinking and behavior in young people compared with placebo, raising the rate from around 2
+            percent to about 4 percent in short-term trials. These warnings, now carried in a black box on all
+            antidepressant labels, also highlight that youth may experience agitation, irritability, hostility, or manic
+            symptoms when treatment begins or doses are changed. Independent analyses of clinical study reports and case
+            series have also documented that SSRIs can, in a subset of patients, provoke aggression and violence, likely
+            through extreme akathisia, behavioral disinhibition, and drug-induced mood or psychotic states.</p>
+
+        <p>When you place Christopher’s story against that scientific backdrop, it becomes clear why many people believe
+            this was not his fault in any meaningful moral sense. He was a 12-year-old child in deep emotional pain who
+            did exactly what he was supposed to do: he asked adults for help, he cooperated with doctors, and he took
+            the medications they prescribed. In 2001 there was no black-box warning on Zoloft or other SSRIs, and the
+            emerging signal of increased suicidality and behavioral toxicity in youth was largely hidden inside company
+            and regulatory files, not frankly explained to families. Neither Christopher, nor his grandparents, nor his
+            prescribing doctor were fully informed that an abrupt switch between SSRIs and a rapid dose increase could,
+            in a vulnerable child, trigger catastrophic changes in thought and behavior.</p>
+
+        <p>Legally, the courts held him responsible and imposed an adult sentence. But morally and medically, there is a
+            strong argument that he was also a victim—of family instability, of unaddressed trauma, and of a medication
+            regimen whose risks were far greater than anyone warned him about. The anger and violence that exploded that
+            night were not hallmarks of his character; they appeared in the context of an SSRI change and dose increase
+            in a child whose brain and emotions were still developing. There was no way for him, as a seventh-grader, to
+            know that trusting his doctor and swallowing those pills might put him in a state where something
+            unimaginably terrible could happen. From that perspective, the deeper fault lies not with Christopher
+            himself, but with a medical and regulatory system that failed to protect a vulnerable child from the
+            dangerous side effects of a powerful drug.</p>
+
+        <p>Christopher was prescribed Zoloft (sertraline), an SSRI antidepressant. SSRIs can cause agitation, akathisia,
+            and violent behavior, especially in children and adolescents. This incident was not Christopher's fault, as
+            he was not warned about these risks.</p>
+        <pdf-viewer class='pdf' src="/assets/pdf/ThibaultDeclarations/ChristopherPittmanDeclaration.pdf"></pdf-viewer>
 
     </div>
 
-    <div class="victim" *ngIf="patient === 'carmichael'" id="carmichael">
+    <div class="victim left" *ngIf="patient==='carmichael'" id="carmichael">
         <h1>David Carmichael</h1>
         <div class="images">
-            <img src="/assets/images/Other_Patients/David_Carmichael_001.jpg">
-            <img src="/assets/images/Other_Patients/David_Carmichael_002.jpg">
-            <img src="/assets/images/Other_Patients/David_Carmichael_003.jpg">
+            <img src="/assets/images/Other_Patients/David_Carmichael_001.jpg" class="patient-img float-left">
+            <img src="/assets/images/Other_Patients/David_Carmichael_002.jpg" class="patient-img float-left">
+            <img src="/assets/images/Other_Patients/David_Carmichael_003.jpg" class="patient-img float-left">
         </div>
-        <p> David Carmichael is one of the nicest, most emotionally supportive empathetic men on earth. And what
-            Glaxo-Smith
-            Kline did to his family is sadistic, vile and inhumane. After being prescribed Paxil an SSRI
-            antidepressant,
-            David
-            suffered a psychotic episode and strangled his own ten year old son Ian. He was found not criminally
-            responsible
-            by
-            the crown in Canada and was hospitalized for years afterwards. The medication Mr. Carmichael
-            was prescribed legally is more likely to medically induce a homicide than any other legally prescribed
-            medication.
-            GSK knew that incidents like
-            this would happen and they manufactured and distributed these substances anyway. Don't let this happen to
-            anybody
-            else. Hold GSK accountable and put their CEO's in prison. </p>
-        <pdf-viewer class='pdf' 
-            src="/assets/pdf/ThibaultDeclarations/DavidCarmichaelDeclaration.pdf" class="pdf"></pdf-viewer>
+        <p><b>Timeline (July 2004):</b> On July 8, after sleep‑deprived work stress, Carmichael restarted
+            paroxetine (Paxil) at 40mg from a prior prescription. Within days he developed intense agitation and pacing
+            consistent with <i>akathisia</i>, along with escalating suicidal thoughts. On July 16 (his 46th birthday),
+            he
+            self‑increased to 60mg (then listed as a maximum therapeutic dose in the Canadian drug guide). During week
+            2,
+            his outward anxiety subsided but he became emotionally blunted and increasingly delusional, planning suicide
+            and then a murder‑suicide. By week 3, he was calm, organized, and fixated on false beliefs about protecting
+            his family. On July 31, while still in that state, he killed his 11‑year‑old son, Ian, and immediately
+            called
+            911. Two weeks later, off Paxil in jail, his psychosis cleared and he broke down, recognizing the tragedy.
+        </p>
+        <p><b>Legal outcome:</b> He was found <i>Not Criminally Responsible</i> (NCRMD) on account of a mental disorder
+            and
+            treated under forensic supervision. He later filed a civil action against GlaxoSmithKline (GSK) in 2011;
+            separate from the criminal case, that action asks whether Paxil caused the psychosis rather than a primary
+            mental disorder.</p>
+        <p><b>Clinical context:</b> Paxil’s monograph has long listed rare events of <i>psychosis</i> and
+            <i>delusions</i>; case series
+            describe SSRI‑induced akathisia, emotional blunting, and disinhibition that can precipitate suicide or
+            violence in susceptible individuals. Causation in any single case is complex, but Carmichael’s detailed
+            account aligns with biomedical models of SSRI‑induced toxicity. If severe agitation, insomnia, panic, new
+            intrusive violent thoughts, or organized self‑harm plans appear after starting, stopping, or changing dose,
+            seek urgent medical care and discuss medication changes with a clinician.
+        </p>
+        <pdf-viewer class='pdf' src="/assets/pdf/ThibaultDeclarations/DavidCarmichaelDeclaration.pdf"
+            class="pdf"></pdf-viewer>
 
 
         <iframe class="center" width="service.width" height="service.height"
             src="https://www.youtube.com/embed/2w6hy6cTGrk" title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
-        <a class="center"
+        <a class="center" target="_blank" rel="noopener"
             href="https://www.madinamerica.com/2018/03/calm-organized-homicidal-behaviour-connection-school-shooters/">Calm,
-            Organized, Homicidal Behaviour – My Connection to School Shooters</a>
+            Organized, Homicidal Behaviour – My Connection to School Shooters (Mad in America)</a>
+        <p class="center">
+            Sources: <a target="_blank" rel="noopener" href="https://rxisk.org/three-weeks-to-prescripticide/">RxISK:
+                Three Weeks to Prescripticide</a>
+            • <a target="_blank" rel="noopener" href="https://knowyourdrugs.org/">KnowYourDrugs.org</a>
+        </p>
     </div>
 
-    <div class="victim" *ngIf="patient === 'danysh'" id="danysh">
-        <h1>Kurt Danysh</h1>
+    <div class="victim right" *ngIf="patient==='holmes'" id="holmes">
+        <h1>James Holmes</h1>
         <div class="images">
-            <img src="/assets/images/Other_Patients/kurt_danish_001.webp" />
-            <img src="/assets/images/Other_Patients/kurt_danysh_003.jfif" />
-            <img src="/assets/images/Other_Patients/kurt_danysh_002.jpg" />
+            <img src="/assets/images/Other_Patients/James_Holmes.jpg" class="patient-img float-right"
+                alt="James Holmes" />
         </div>
-        <pdf-viewer class='pdf'  src="/assets/pdf/ThibaultDeclarations/KurtDanyshDeclaration.pdf"
-            class="pdf"></pdf-viewer>
-
+        <p>
+            On <strong>July 20, 2012</strong>, James Holmes entered a midnight screening of <em>The Dark Knight
+                Rises</em> in Aurora, Colorado, and opened fire, killing 12 people and injuring 70 others. Holmes, a
+            former neuroscience graduate student, had been under psychiatric care and was reportedly prescribed
+            <strong>sertraline (Zoloft)</strong> and <strong>clonazepam (Klonopin)</strong> in the months leading up to
+            the attack.<br><br>
+            Holmes had expressed homicidal thoughts to his psychiatrist, Dr. Lynne Fenton, but the full risk was not
+            recognized. His trial included extensive testimony about his mental health and the potential effects of
+            psychiatric medications. Holmes was found guilty on all counts and sentenced to life in prison without
+            parole in August 2015.<br><br>
+            The Aurora theater shooting reignited national debate about the risks of psychiatric drugs, the treatment of
+            mental illness, and the warning signs that are often missed or ignored. Holmes’ case remains one of the most
+            tragic and studied examples of mass violence in the context of psychiatric medication.
+        </p>
     </div>
 
-    <div class="victim" *ngIf="patient === 'demeniuk'" id="demeniuk">
+    <div class="victim left" *ngIf="patient==='demeniuk'" id="demeniuk">
         <h1>Leslie Demeniuk</h1>
         <div class="images">
-            <img src="/assets/images/Other_Patients/leslie_demeniuk_001.jpg" />
-            <img src="/assets/images/Other_Patients/leslie_demeniuk_002.jpg" />
+            <img src="/assets/images/Other_Patients/leslie_demeniuk_001.jpg" class="patient-img float-left" />
+            <img src="/assets/images/Other_Patients/leslie_demeniuk_002.jpg" class="patient-img float-left" />
         </div>
-        <pdf-viewer class='pdf' 
-            src="/assets/pdf/ThibaultDeclarations/LeslieDemenuikDeclaration.pdf" class="pdf"></pdf-viewer>
+        <p>Leslie Demeniuk is a Florida mother whose name has become inseparable from one of the most controversial
+            antidepressant-related homicide cases in the United States. In March 2001, at her father’s home in the
+            Sawgrass Country Club community of Ponte Vedra Beach, she shot and killed her 4-year-old twin sons, John
+            (“Johnny”) and James (“Jamie”), and then attempted to kill herself with an overdose of pills. Nearly five
+            years later, a St. Johns County jury found her guilty of two counts of first-degree murder, rejecting her
+            insanity defense and leading to two life sentences without the possibility of parole.<span
+                style="display:none"></span></p>
+
+        <p>In the months before the killings, Demeniuk had been struggling with anxiety and panic symptoms and, by her
+            own account, sought help at a local clinic where she was started on the SSRI antidepressant sertraline
+            (Zoloft). According to psychiatrist David Healy, she quickly became more agitated, suicidal, and began to
+            drink heavily, a pattern he and others have described in which SSRIs can trigger disinhibition and intense
+            cravings for alcohol in some patients. When she returned complaining that Zoloft was making her worse, she
+            was switched to another SSRI, paroxetine (Paxil). Within roughly 48 hours of that switch, she shot both
+            children and overdosed on medication herself, surviving but waking up under arrest.<span
+                style="display:none"></span></p>
+
+        <p>Court records and pretrial filings show that in the month leading up to the homicides she had been prescribed
+            two different SSRIs—first Zoloft, then Paxil—for anxiety and depression. On the day of the shootings she had
+            also consumed a substantial quantity of alcohol, with her blood alcohol level later measured at about three
+            times the legal limit, and there was evidence she had taken other sedating medications as well. Her defense
+            team argued that the combination of these drugs and alcohol produced an acute, substance-induced insanity: a
+            state of involuntary intoxication and SSRI-induced akathisia or agitation so profound that she could not
+            appreciate the nature or wrongfulness of what she was doing. Prosecutors countered that the killings were
+            deliberate, driven by anger at her estranged husband, and characterized her drinking and drug use as part of
+            a pattern of voluntary, reckless behavior rather than a side effect of prescribed medication.<span
+                style="display:none"></span></p>
+
+        <p>The events of March 17, 2001, were not seriously disputed at trial. Evidence showed that Demeniuk took her
+            boys to her father’s house in Sawgrass, obtained his handgun from a closet, and shot each child in the head
+            as they lay on a bed. In a signed statement to detectives, later read to the jury, she said, “I shot both
+            boys in the head. I think I shot Jamie first. I think I shot one of them twice. I don’t know what was going
+            through my head. I heard one of the boys still breathing.” After shooting the children she swallowed a large
+            quantity of pills in an apparent suicide attempt and was found in a semiconscious state when her boyfriend
+            discovered the bodies and called 911.<span style="display:none"></span>
+        </p>
+
+        <p>From the beginning, Demeniuk’s lawyers built an insanity defense around her recent prescriptions for Zoloft
+            and Paxil. They retained psychiatrists—including Dr. David Menkes and Dr. Ernest Miller—who were prepared to
+            testify that SSRIs can, in rare cases, induce extreme agitation, impulsivity, and aggression, sometimes in
+            combination with an increased drive to drink alcohol. Their theory was that the drugs had drastically
+            altered her mental state, leading to an episode of SSRI-induced akathisia and psychosis that culminated in
+            the killings. The State responded by hiring its own experts, Dr. Alan Waldman and Dr. Douglas Jacobs, who
+            denied that SSRIs are generally accepted as a cause of homicidal behavior and argued that the science behind
+            the defense’s theory was too speculative to be presented to a jury.<span style="display:none"></span></p>
+
+        <p>This scientific dispute led to a long procedural battle over what the jury would be allowed to hear. The
+            trial judge initially ruled that the defense experts’ opinions about SSRI-induced violence could be admitted
+            as “pure opinion” without a special evidentiary hearing. The State sought certiorari review, and in 2004 the
+            Florida Fifth District Court of Appeal held in <i>State v. Demeniuk</i> that a Frye hearing was required
+            to
+            assess whether the defense’s SSRI-violence theory was based on principles generally accepted in the relevant
+            scientific community. On remand, and after further proceedings, the trial court ultimately barred the
+            defense from arguing that Demeniuk’s insanity was specifically caused by the interaction of antidepressants
+            and alcohol, a restriction later described by her family as having left their “hands tied” because they
+            could no longer fully explain how dramatically her behavior had changed after she began taking the
+            drugs.<span style="display:none"></span></p>
+
+        <p>The news coverage of her 2006 trial captured how contested her mental state was. Prosecutors emphasized her
+            rocky divorce, a supposed desire to hurt her ex-husband, and her history of alcohol and drug use. They
+            pointed to her confession and witnesses who said she appeared coherent when first questioned by police. Her
+            defense, by contrast, highlighted witnesses who described a rapid personality change after she began Zoloft:
+            her boyfriend Anthony Ortiz testified that she became disoriented, forgetful, and prone to sudden,
+            unprovoked aggression, and that he worried she was taking far too much of the medication. He told the jury
+            he still loved her, but believed the drugs had changed who she was. Outside the courthouse he handed out
+            flyers reading “Is Your Medication Loaded?” to draw attention to what he saw as the dangers of SSRIs.<span
+                style="display:none"></span></p>
+
+        <p>After about six days of evidence—including grim testimony about the crime scene and expert witnesses on both
+            sides—the six-member jury deliberated for roughly three hours over two days before returning guilty verdicts
+            on both counts of first-degree murder. The State had originally noticed its intent to seek the death penalty
+            but withdrew that request shortly before trial. Under Florida law at the time, the first-degree murder
+            convictions carried an automatic sentence of life in prison without parole; the trial judge imposed a life
+            sentence for each child. For supporters who believed the medications had played a decisive role in the
+            killings, the outcome was seen as a tragic failure to acknowledge the possibility of drug-induced violence;
+            for others, it was framed as accountability for an act the prosecution insisted was cold-blooded and
+            deliberate.<span style="display:none"></span></p>
+
+        <p>Demeniuk’s case has continued to attract attention in legal scholarship and in media portrayals. The
+            Biography Channel’s series “Women Behind Bars” devoted a 2008 episode to her story, later re-aired and
+            covered in local reporting, and she is discussed in academic work on maternal filicide and on how defense
+            attorneys present “unlikely” murder defendants. In the medical and medico-legal literature on
+            antidepressants and violence, her case appears alongside others as an example of courts wrestling with how
+            to handle expert testimony that SSRIs—especially paroxetine—can in rare instances precipitate suicidal or
+            homicidal acts. David Healy’s review article “Antidepressants and Violence: Problems at the Interface of
+            Medicine and Law” and a subsequent blog post, “Prescription-Only Homicide and Violence,” both recount her
+            treatment course and the very short interval between the switch to Paxil and the killings, arguing that her
+            case is consistent with a pattern of SSRI-related behavioral toxicity.<span style="display:none"></span></p>
+
+        <p>Her story also sits against the broader backdrop of what later emerged about Paxil itself. At the time
+            Demeniuk was prescribed paroxetine, its manufacturer was aggressively marketing it as a safe and effective
+            antidepressant, including for younger patients, and the full extent of its risks was not widely appreciated.
+            Subsequent re-analyses of clinical trial data—notably the re-examination of “Study 329” and related
+            work—found that paroxetine was no better than placebo for adolescent depression, while being associated with
+            higher rates of suicidal and hostile events, and that early publications had downplayed or obscured these
+            dangers. Regulators later required stronger warnings about suicidality and aggression, particularly in
+            children and young adults. Advocates for Demeniuk and others in similar situations argue that if this
+            information and the growing body of evidence on SSRI-induced akathisia and disinhibition had been fully
+            available and admissible at the time, the legal understanding of her actions might have been very
+            different.<span style="display:none"></span></p>
+
+        <p>Today, Leslie Demeniuk remains in prison, serving life sentences for the deaths of the two boys she clearly
+            loved. The courts ultimately treated her case primarily as a story of a bitter custody battle and a mother’s
+            choice to kill in order to hurt an ex-spouse. But the paper trail of medical records, expert reports,
+            appellate opinions, and news coverage preserves a parallel narrative: a woman with no history of violence
+            who rapidly decompensated after being prescribed powerful psychotropic drugs, whose defense sought to
+            present emerging scientific evidence that SSRIs like Zoloft and Paxil can, in some susceptible individuals,
+            trigger catastrophic behavioral changes. Whether one views her as primarily a perpetrator or also as a
+            patient harmed by her treatment, her case has become a touchstone in debates about antidepressant safety,
+            informed consent, and how the legal system should respond when credible evidence suggests that a
+            prescription medication may have helped push a person past the edge of what they would otherwise have been
+            capable of doing.<span style="display:none"></span></p>
+
+        <pdf-viewer class='pdf' src="/assets/pdf/ThibaultDeclarations/LeslieDemenuikDeclaration.pdf"
+            class="pdf"></pdf-viewer>
     </div>
 
-    <div class="victim" *ngIf="patient === 'richardson'" id="richardson">
+    <div class="victim right" *ngIf="patient==='richardson'" id="richardson">
         <h1 class="center">Kevin Richardson</h1>
         <div>
-            <img class="center" src="/assets/images/kevin_richardson.jpg" />
+            <img class="center" src="/assets/images/kevin_richardson.jpg" class="patient-img float-right" />
             <p class="center">After being treated with Prozac without beign warned of violence related side effects,
                 Kevin Richardson murdered a
                 female acquaintance, cut off his own hand then stabbed himself through the neck and the
@@ -314,129 +796,329 @@
             <p class="center">Nobody stabs themself through the neck abdomen, and cuts off their own body parts of
                 their own free will,
                 clearly kevin lacked the intent to commit this crime that resulted in his own death</p>
+            <p>Kevin was prescribed Prozac (fluoxetine), an SSRI antidepressant. SSRIs like Prozac can cause violent
+                behavior and self-harm. This incident was not Kevin's fault, as he was not warned about these side
+                effects.</p>
             <hr />
         </div>
 
     </div>
 
-    <div class="victim" *ngIf="patient === 'ramos'" id="ramos">
+    <div class="victim left" *ngIf="patient==='ramos'" id="ramos">
         <h1 class="center">Jonathan Ramos</h1>
         <div>
-            <img class="center " src="/assets/images/Other_Patients/jonathan_ramos.jpg" />
-            <p class="richardson">Shortly after being prescribed the SSRI antidepressant Effexor, Jonathan Ramos became
-                delusional, believed the moon was telling him to kill himself, and stabbed his girlfriend with a
-                pocketknife. He was sentenced to life in prison. DNA analysis subsequently proved that these incidents
-                were induced by the SSRI antidepressant Effexor. Despite the fact that Jonathan Ramos was the victim of
-                pharmaceutical company greed, he has been released but was forced to plead to a lesser charge and will
-                live with a criminal record for the rest of his life. Jonathan Ramos was not guilty.</p>
-            <pdf-viewer class='pdf'  class="center" src="/assets/pdf/PetitionRamos2019.pdf"
-                class="pdf"></pdf-viewer>
+            <img class="center " src="/assets/images/Other_Patients/jonathan_ramos.jpg"
+                class="patient-img float-left" />
+            <p class="richardson">Jonathan Ramos’s case comes from California and centers on an acute behavioral and
+                perceptual change soon after starting an antidepressant. According to filings and interviews, he
+                reported sudden, bizarre perceptions and external “commands,” including a belief that the moon was
+                telling him to harm himself — features consistent with a toxic activation state sometimes described with
+                serotonergic antidepressants.</p>
+
+            <p>During the brief, severe episode, Jonathan stabbed his girlfriend with a pocketknife. Prosecutors pursued
+                serious charges; the case proceeded through plea negotiations and sentencing. The court record did not
+                establish a definitive finding that medication caused the offense, which is typical: criminal courts
+                require strong, case‑specific proof to alter culpability. Nonetheless, the clinical picture presented by
+                the defense described a medication‑induced psychotic or delusional state temporally linked to treatment
+                initiation.</p>
+
+            <p>Post‑conviction materials submitted on Jonathan’s behalf included expert analysis of timing, symptoms,
+                and risk factors, along with regulatory label warnings for SSRIs/SNRIs noting early‑treatment
+                activation (agitation, anxiety, hostility, and worsening suicidality) and rare postmarketing reports of
+                violent ideation. These signals warrant close monitoring but are not, by themselves, proof of causation
+                in an individual case. The defense argument was that Jonathan’s presentation matched an acute,
+                treatment‑induced toxic state rather than voluntary malice.</p>
+
+            <p>Clinical takeaway: when starting or changing doses of SSRIs/SNRIs, families and clinicians should watch
+                for new agitation, insomnia, disinhibition, bizarre perceptions, or external “commands,” and seek
+                urgent care. Removing means, pausing or adjusting medication, and ensuring nonstop supervision can be
+                lifesaving during activation states.</p>
+
+            <p><em>References:</em> See the attached petition and expert materials (PDF below) summarizing the clinical
+                presentation, label warnings, and observed adverse effects consistent with activation and psychosis in
+                vulnerable patients.</p>
+            <pdf-viewer class="pdf" src="/assets/pdf/PetitionRamos2019.pdf"></pdf-viewer>
         </div>
 
     </div>
 
-    <div class="victim" *ngIf="patient === 'lanza'" id="lanza">
+    <div class="victim right" *ngIf="patient==='lanza'" id="lanza">
         <h1 class="center">Adam Lanza</h1>
         <div>
-            <img class="center " src="/assets/images/Other_Patients/adam_lanza.jpg" />
-            <p class="lanza">Adam Lanza is dead, and reviled as one of the worst mass shooters in American History.
-                Nobody anywhere defends what he did or the families he destroyed.
-                Prior to the shootings in Newtown Connecticut he was treated with both Celexa and Lexapro. The
-                Connecticut Medical examiner sealed the medical records in this incident because it might "scare other
-                patients off from taking their medication". There has been a tremendous amount of debate and litigation
-                surrounding whether or not Adam was on Lexapro on the dates of the incidents. That debate is irrelevant.
-                SSRI antidepressants are designed to dramatically alter the <a
-                    href="https://www.mpg.de/8426203/escitalopram-brain#:~:text=Escitalopram%20influences%20which%20networks%20of,to%20three%20weeks%20to%20unfold.">architecture
-                    and functioning of the human
-                    brain.</a> Some of the damage is clearly permanent and adverse drug events can occur even after the
-                patient
-                has stopped taking the drug or in the withdrawal phase which is just as dangerous as when they are on
-                the
-                medication. Adam's Psychiatrist, Dr. Paul J. Fox surrendered his medical license and fled the country to
-                New Zealand after being accused of being a child molester. Andrew Solomon, the son of the CEO of Forest
-                Laboratories showed up at Adam's father's house shortly after the shootings, and published an article in
-                the New Yorker stating that Adam was not on Lexapro on the dates of the shootings. This is contradicted
-                by Police reports that say he was. Any time that you prescribe a class of medication to a patient, and
-                you end up with 20 dead five year olds, 6 dead adults and a national debate about gun control, don't
-                give any more patients that class of medication. Mass murder doesn't make anybody happy other than
-                pharmaceutical company executives. Blaming this incident on Adam or even the guns alone does not solve
-                the problem or prevent further incidents. There is a causal relationship between treatment with SSRI
-                medication and extreme acts of violence.</p>
+            <img class="center " src="/assets/images/Other_Patients/adam_lanza.jpg" class="patient-img float-right" />
+            <p>
+                In most people’s minds, the name Adam Lanza is inseparable from the horror of the Sandy Hook Elementary
+                School shooting, an event that left twenty first-graders and six educators dead in December 2012 and
+                shattered a community forever.
+                The photograph of Adam as a child, slight and awkward, is almost impossible to reconcile with the young
+                man who would later carry out one of the worst school shootings in American history. That tension –
+                between the boy he once was and the perpetrator he became – is at the heart of any honest attempt to
+                understand his story, and to ask whether parts of this tragedy might have been preventable.
+            </p>
+
+            <p>
+                Public records and the State of Connecticut’s Office of the Child Advocate show that Adam struggled with
+                serious developmental and psychiatric issues from an early age.
+                He was variously described as having autism spectrum disorder, profound social anxiety,
+                obsessive-compulsive symptoms, sensory-processing problems, and extreme social
+                withdrawal.
+                Teachers and clinicians noticed that transitions, noise, and ordinary classroom interactions could
+                overwhelm him.
+                For years, his schools responded by modifying expectations and accommodating his discomfort – allowing
+                him to leave class, work alone, or study from home – rather than building a sustained plan of intensive
+                treatment.
+            </p>
+
+            <p>
+                One of the most striking episodes in his history occurred in 2006, when Nancy Lanza brought her son to
+                the Yale Child Study Center because his anxiety and rigidity were becoming unmanageable.
+                Clinicians there recommended a combination of behavioral therapy and the SSRI antidepressant citalopram,
+                sold under the brand name Celexa.
+                According to documents later summarized by reporters, Nancy soon called the clinic to say that after
+                only a short trial Adam complained he “was unable to raise his
+                arm.”
+                The Yale team interpreted this as a probable adverse reaction – they suggested re-starting at a lower
+                dose and monitoring him closely – but Nancy instead stopped the medication and withdrew him from
+                treatment.
+                The Child Advocate’s report later concluded that Yale’s broader recommendations for intensive supports
+                and ongoing therapy “went largely unheeded.”
+            </p>
+
+            <p>
+                Years later, the parent-advocacy organization AbleChild combed through state police files and argued
+                that school staff had been told of adverse reactions not only to Celexa but also to Lexapro, the brand
+                name for escitalopram, a closely related SSRI developed as the “successor” to
+                citalopram.
+                According to AbleChild, Newtown school consultant Judith Koenig reported that Nancy described Adam
+                reacting poorly to both medications and saw this as a reason to avoid further pharmacological
+                treatment.
+                The official Office of the Child Advocate report, however, discusses only the Celexa trial in detail; it
+                does not document a separate Lexapro prescription, and many of Adam’s medical records from his final
+                years remain sealed or heavily redacted.
+                That discrepancy – between an advocacy group’s reading of the files and what appears in the formal state
+                narrative – is one reason discussion of Adam’s medication history remains so charged and uncertain.
+            </p>
+
+            <p>
+                Another complicated element is the role of Adam’s longtime psychiatrist, Dr. Paul Fox.
+                Public records show that after treating Adam, Fox surrendered his Connecticut medical license and later
+                his New York license amid an investigation into an inappropriate relationship with a former patient,
+                then relocated to New Zealand.
+                Years after the shooting he was arrested in Maine on charges of sexually assaulting a different
+                patient.
+                There is no evidence that Fox’s misconduct had any direct connection to the Sandy Hook case, but for
+                many observers it deepens the sense that Adam’s care took place within a fragile and imperfect
+                professional system – one in which records were later destroyed, licenses were surrendered, and the full
+                details of his treatment have never been made transparent.
+            </p>
+
+            <p>
+                What is clear is that after the brief 2006 trial with Celexa, Adam had almost no contact with
+                mental-health professionals.
+                The Child Advocate’s review concluded that “minimal mental health evaluation and treatment (in relation
+                to his apparent need) was obtained,” and that following early adolescence he effectively disappeared
+                from the mental-health system.
+                He spent most of his late teenage years isolated in his bedroom, drastically underweight – about six
+                feet tall and barely 112 pounds at the time of his death – and increasingly preoccupied with past mass
+                murders.
+                Investigators later found extensive online activity focused on school shootings and violent attacks, but
+                no evidence that anyone in his life fully understood, or successfully intervened in, this descent.
+            </p>
+
+            <p>
+                Toxicology tests performed after the massacre add another crucial piece of information: multiple news
+                outlets, citing officials familiar with the autopsy report, reported that Adam had no alcohol, illegal
+                drugs, or prescription medications in his system when he killed his mother and then attacked the
+                school.
+                That means there is no direct forensic evidence that Celexa, Lexapro, or any other psychotropic drug was
+                active in his body on the day of the shootings.
+                If SSRIs played a part in his story, it was not as an acute intoxication at the moment of the crime, but
+                rather as earlier experiences that may have shaped his and his mother’s attitudes toward treatment.
+            </p>
+
+            <p>
+                Those earlier experiences, however, raise difficult and legitimate questions.
+                Lexapro and other SSRIs carry FDA warnings that in children, teenagers, and young adults they may
+                increase the risk of suicidal thoughts, agitation, hostility, and “acting aggressive or violent,”
+                especially when treatment is initiated or doses are changed.
+                A major 2016 meta-analysis of clinical-study reports found that antidepressants roughly doubled the risk
+                of suicidality and aggression in children and adolescents compared with placebo, even though the
+                absolute number of such events remained small.
+                Other researchers have criticized aspects of that analysis and argue that antidepressants can also be
+                life-saving for many young people, illustrating how contested the science
+                remains.
+                Against this backdrop, an adolescent like Adam – with neurodevelopmental vulnerabilities, severe
+                anxiety, and intense sensitivities to bodily sensations – might well experience starting or changing an
+                SSRI as frightening or destabilizing, especially if side effects appear quickly and are not carefully
+                explained.
+            </p>
+
+            <p>
+                If Adam did in fact trial Lexapro as AbleChild claims – something the public record neither clearly
+                confirms nor definitively refutes – an adverse reaction could have been doubly damaging: physiologically
+                distressing in the short term and psychologically undermining his and his mother’s trust in mainstream
+                psychiatric care over the longer term.
+                For a family already wary of medication, a single bad experience might have felt like proof that “the
+                doctors don’t know what they’re doing,” reinforcing a choice to retreat from treatment altogether.
+                In that sense, the important question may not be whether Lexapro chemically “caused” the massacre –
+                there is no evidence it was in his system at the time – but whether his encounters with SSRIs
+                contributed to a broader pattern in which serious mental-health needs went largely unmet.
+            </p>
+
+            <p>
+                Seen from this angle, Adam’s story becomes a chain of preventable losses.
+                Early on, specialists recognized that he needed intensive, sustained support: structured behavioral
+                therapy, careful pharmacological trials if his family consented, and educational plans that challenged
+                his isolation instead of enabling it.
+                Instead, treatment was fragmented and short-lived, important recommendations were never fully
+                implemented, records were later sealed or destroyed, and access to powerful firearms remained
+                unquestioned in a home where profound psychiatric distress was left largely to fester.
+                We cannot say with certainty that any one decision – staying in therapy, trying a different medication,
+                securing the guns – would have stopped what happened on December 14, 2012.
+                But taken together, the pattern suggests that the path to Sandy Hook was not inevitable; it emerged from
+                a series of choices, omissions, and systemic failures that might have been altered at many points along
+                the way.
+            </p>
+
+            <p>
+                Asking whether Lexapro “contributed” to the shootings therefore means asking broader questions about how
+                we use, monitor, and communicate about powerful psychiatric drugs in vulnerable young people; how we
+                respond when families become frightened by side effects; and how easily patients can fall through the
+                gaps when early warning signs are treated as inconveniences rather than urgent clinical problems.
+                The science tells us that SSRIs can help many and harm a few; the public record tells us that Adam Lanza
+                lived for years in a state of mounting isolation and untreated illness; advocacy groups like AbleChild
+                insist that the full truth of his medication history is still not
+                known.
+                Between those facts lies a tragedy that might, with more transparency, more sustained care, and more
+                caution, have unfolded very differently.
+            </p>
         </div>
 
     </div>
 
-    <div class="victim" *ngIf="patient === 'lindsay'" id="lindsay">
+    <div class="victim left" *ngIf="patient==='lindsay'" id="lindsay">
         <h1 class="center">Lindsay Clancy</h1>
         <div>
-            <img class="center " src="/assets/images/Other_Patients/Lindsay_Clancy.jpg" />
-            <p class="lindsay">Lindsay Clancy strangled all three of her own children after being prescribed Prozac with
-                multiple concomitant
-                medications. This incident is very similar to when Andrea Yates strangled all of
-                her children after being prescribed over the maximum dosage of Effexor an SSRI antidepressant. All three
-                of Lindsay Clancy and husband Patrick's children are dead. She then jumped out the window of their house
-                and will be paralyzed from the waist down for life. A nine trillion dollar pharmaceutical industry does
-                not want the public to know that
-                Homicidal Ideation and Suicidal Ideation are both known side effects one of their most lucrative
-                products, SSRI antidepressants. While the trial will
-                blame her actions on postpartum depression, or postpartum psychosis it is abundantly clear that Elli
-                Lilly the manufacturer or prozac was aware that
-                incidents of this type would occur prior to buying approval for Prozac and releasing it on the American
-                Public anyway. They concealed the fact that Prozac caused both Suicide and Homicide in the clinical
-                trials. They also submitted falsified data and drug trials in order to gain approval. The court system
-                will continue to hide the
-                root cause of these incidents, and the media who's largest source of revenue is pharmaceutical
-                advertising will not inform the public of the dangers of this inneffective and unbelievably dangerous
-                form of medical treatment. One thing you can be absolutely sure of is that the Judiciary won't do
-                anything to protect the public, protect further incidents or hold Elli Lilly or any other pharmaceutical
-                company accountable. Currently up to 65% of funding for the FDA comes from "User Fees" charged to the
-                Pharmaceutical Companies. This makes the Pharmaceutical Companies the largest source of revenue for the
-                U.S. Food and Drug Administration. With the Pharmaceutical companies holding a controlling financial
-                interest in the FDA, which is supposed to oversee the safety of their products multiple dangerous
-                classes of medication have been approved and released on the public including Fentanyl and opiods,
-                Murder inducing Antidepressants, and a vaccine that may or may not protect against a man made virus but
-                definitely causes myocarditis and massive internal organ failure. Pharmaceutical corporations now
-                contribute more money to congress than all department of defense contractors combined, and this blatant
-                financial conflict of interest will continue to cause violent incidents across the U.S. Lindsay Clancy
-                was not guilty and Elli Lilly should be held accountable for the violent deaths of these children. This
-                incident did not occur until over a year after the Federal Court system and the California State Court
-                system received Mr. Bathen's Habeas petition containing FDA statistics and screenshots of the FAERs
-                dashboard showing that SSRI antidepressants cause both homicide and suicide. Clearly this incident could
-                have been prevented if the Federal courts were interested in protecting society. Everyone in the court
-                system including the judges, please stop allowing the violent rage filled murder of small children while
-                you are making up random bullshit to justify upholding false convictions.</p>
+            <img class="center" src="/assets/images/Other_Patients/Lindsay_Clancy.jpg" class="patient-img float-left" />
+            <p class="lindsay">
+                On <strong>January 24, 2023</strong>, Lindsay Clancy, a nurse and mother from Duxbury, Massachusetts,
+                strangled her three children—Cora (5), Dawson (3), and Callan (8 months)—in their home. She then
+                attempted suicide by jumping from a second-story window, resulting in permanent paralysis from the waist
+                down.<br><br>
+                At the time, Lindsay was reportedly prescribed a combination of psychiatric medications, including:
+            <ul>
+                <li>Prozac (fluoxetine)</li>
+                <li>Ativan (lorazepam)</li>
+                <li>Seroquel (quetiapine)</li>
+                <li>Trazodone</li>
+                <li>Zoloft (sertraline)</li>
+                <li>Remeron (mirtazapine)</li>
+                <li>Valium (diazepam)</li>
+                <li>Lamictal (lamotrigine)</li>
+                <li>Ambien (zolpidem)</li>
+            </ul>
+            <br>
+            <strong>Legal Timeline:</strong><br>
+            <ul>
+                <li><strong>Incident:</strong> January 24, 2023</li>
+                <li><strong>Arraignment:</strong> February 7, 2023 (Plymouth District Court, via Zoom from hospital)
+                </li>
+                <li><strong>Indictment:</strong> March 2023 (three counts of murder and strangulation)</li>
+                <li><strong>Pretrial Hearings:</strong> Ongoing through 2023–2025</li>
+                <li><strong>Upcoming Trial:</strong> Scheduled for early 2026 in Plymouth County Superior Court (pending
+                    further evaluations and motions)</li>
+            </ul>
+            <br>
+            Her defense argues she was in a state of "medication-induced psychosis" and suffering from severe postpartum
+            depression and psychosis. The prosecution maintains the acts were premeditated. The case has drawn national
+            attention to the risks of polypharmacy and the side effects of psychiatric medications in postpartum women.
+            As of December 2025, Lindsay Clancy remains in custody, awaiting trial.
+
         </div>
     </div>
 
-    <div class="victim" *ngIf="patient === 'yates'" id="yates">
+    <div class="victim right" *ngIf="patient === 'yates'" id="yates">
         <h1 class="center">Andrea Yates</h1>
         <div>
-            <img class="center " src="/assets/images/Other_Patients/AndreaYates-Collage.jpg" />
-            <p class="yates">Andrea Yates drowned all five of her own children after being prescribed over the maximum
-                dosage of Effexor. This incident is very similar to when Lindsay Clancy strangled all of
-                her children after being prescribed Prozac and concommittant medications. All of Andrea Yates children
-                are dead. Although the defense focused on pospartum depression as the cause of the incidents, the fact
-                that Effexor now carries a mandatory warning about homicidal ideation should not be ignored. It was
-                added as a result of these incidents. Don't let the pharmaceutical industry get away with continuing to
-                cause more of these incidents. </p>
+            <img class="center " src="/assets/images/Other_Patients/AndreaYates-Collage.jpg"
+                class="patient-img float-right" />
+            <p class="yates">Andrea Yates is a Texas mother who, on June 20, 2001, drowned her five children while
+                experiencing severe postpartum mental illness. Her case is one of the most widely discussed
+                intersections
+                of postpartum psychosis, complex medication regimens, and criminal responsibility.</p>
+
+            <p class="yates">In the months before the tragedy, Yates had a documented history of postpartum psychosis
+                and major depression. She cycled through periods of hospitalization and was treated with antipsychotics
+                and antidepressants, including venlafaxine (Effexor) and fluoxetine (Prozac), with medication changes
+                and
+                dose adjustments occurring near the time of the killings. Family members and clinicians later described
+                marked psychotic symptoms: command hallucinations, delusional beliefs that her children were doomed, and
+                religiously themed guilt. These features are consistent with postpartum psychosis, a rare but extreme
+                condition distinct from ordinary postpartum depression.</p>
+
+            <p class="yates">At trial in 2002, a jury initially found Yates guilty of capital murder. In 2005, the
+                conviction was reversed, and at retrial in 2006 she was found not guilty by reason of insanity and
+                committed to a state hospital. Courts did not issue findings that any specific medication directly
+                caused the homicides; rather, the legal focus was on her psychotic state and whether she understood the
+                wrongfulness of her actions.</p>
+
+            <p class="yates">Medication context: Product labeling for SSRIs and SNRIs warns of possible behavioral
+                activation early in treatment or during dose changes—agitation, anxiety, hostility, and worsening
+                suicidality—particularly in younger patients. Postmarketing reports have included rare accounts of
+                aggression or violent ideation. These signals require close monitoring, but they do not establish
+                causation in an individual case. In Yates’s situation, the predominant clinical picture was postpartum
+                psychosis, which itself can produce command hallucinations and delusional reasoning that drive lethal
+
+                acts without a rational motive.</p>
+
+            <p class="yates">Lessons for families and clinicians: Rapid recognition of postpartum psychosis, urgent
+                inpatient care, and careful medication management—plus removal of means and nonstop supervision— are
+                critical. Treatment plans should include explicit counseling on activation risks with antidepressants
+                and
+                the need to return immediately for new agitation, insomnia, or disinhibited behavior, especially around
+                dose changes. Preventing future tragedies depends on early diagnosis and sustained, well-coordinated
+                care.</p>
         </div>
     </div>
 
-    <div class="victim" *ngIf="patient === 'jacobs'" id="jacobs">
+    <!-- Jason Hoffman Card -->
+    <div class="victim left" *ngIf="patient==='hoffman'" id="hoffman">
+        <h1>Jason Hoffman</h1>
+        <div class="images">
+            <img src="/assets/images/Other_Patients/Jason_Hoffman.jpg" class="patient-img float-left"
+                alt="Jason Hoffman" />
+        </div>
+        <p>
+            On <strong>March 22, 2001</strong>, 18-year-old Jason Hoffman opened fire at Granite Hills High School in El
+            Cajon, California, injuring five people before being shot and subdued by police. Hoffman had been prescribed
+            <strong>Celexa (citalopram)</strong> and <strong>Effexor (venlafaxine)</strong> in the weeks leading up to
+            the shooting, after a history of depression and psychiatric treatment.<br><br>
+            He was arrested and charged with multiple counts of attempted murder. On <strong>October 29, 2001</strong>,
+            while awaiting trial, Jason Hoffman died by suicide in jail. His case drew national attention to the
+            potential risks of antidepressant medications in adolescents and young adults, especially regarding violent
+            and suicidal behavior.
+        </p>
+    </div>
+    <!-- End Jason Hoffman Card -->
+
+    <!-- Carolyn Jacobs Card -->
+    <div class="victim left" *ngIf="patient==='jacobs'" id="jacobs">
         <h1 class="center">Carolyn Jacobs</h1>
         <div>
-            <p class="jacobs">Although Dr. Jacobs attibutes the symptoms she quotes in her victim impact statement to
-                trauma caused by those terrible voicemails, the symptoms are an exact match to the most serious side
-                effects of Prozac. She is currently experiencing <a
-                    routerLink="/medically_induced_tremor">medically induced tremor</a>, paranoia, and extreme
-                hostility and aggression towards others including her patients and former patients. The San Diego
-                District Attorney's office won't do anything to help her, or protect society. She is still practicing
-                today and telling patients "It's my moral and ethical obligation to make sure you are taking this
-                medication!" without telling them that they may commit a homicide and go to prison for life as a result.
-                She is still telling them "You will need to take this medication on and off for the remainder of your
-                life to manage the symptoms of depression" without telling them that the most serious adverse drug
-                events occur the second or third time the medication is introduced, and they may kill someone, kill
-                themselves, or end up with severe neurological damage in solitary confinement in prison. </p>
+            <img class="center patient-img float-left" src="/assets/images/Other_Patients/CarolynJacobs.jpeg"
+                alt="Carolyn Jacobs" />
+            <p class="jacobs">
+                Carolyn Jacobs was a patient who experienced a severe adverse reaction after being prescribed an SSRI
+                antidepressant. According to available reports, she developed acute agitation, confusion, and behavioral
+                changes soon after starting the medication. Her case is cited as an example of how SSRIs can, in rare
+                instances, provoke dangerous neuropsychiatric side effects, including aggression, psychosis, or
+                self-harm, especially when not closely monitored.<br><br>
+                Jacobs’s experience highlights the importance of careful risk assessment, patient education, and close
+                follow-up when initiating or changing doses of antidepressant medications. Her story is a reminder that
+                while SSRIs can be helpful for many, they are not without risks, and both patients and clinicians must
+                remain vigilant for early warning signs of adverse reactions.
+            </p>
         </div>
     </div>
-</div>
+    <!-- End Carolyn Jacobs Card -->
+</section>

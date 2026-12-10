@@ -1,36 +1,172 @@
-.grid-container 
-  display: inline-grid
-  column-gap: 5%
-  grid-template-columns: 80% auto
-  margin-left: auto
-  margin-right: auto
+// Improved styling for the Katinka Blackford Newman article
+.katinka-article
+  // color tokens
+  --accent: #c0392b
+  --muted: #777
+  --bg: #ffffff
+  --panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
 
-.grid-item 
-  font-size: 15px
-  text-align: left
-  margin: 5px
+  font-family: 'Georgia', 'Times New Roman', serif
+  line-height: 1.75
+  color: #222
+  max-width: 980px
+  margin: 2.5rem auto
+  padding: 2.25rem
+  background: linear-gradient(to bottom, var(--bg), #f9f9f9)
+  box-shadow: var(--panel-shadow)
+  border-radius: 10px
+  transition: transform 180ms ease, box-shadow 180ms ease
 
-.emphasize
-   font-weight: bold
+  &:hover
+    transform: translateY(-3px)
 
-iframe
-  display: block
-  margin: 0 auto
-  @media only screen and (max-width: 600px) 
-    width: 100%
-
-.credit
-    display: block
-    margin: 0 auto
+  // Header block
+  .article-header
     text-align: center
-a
-  color: darkgray
+    margin-bottom: 1.5rem
 
-a:hover
-  color: black
+    h1
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+      font-weight: 700
+      font-size: 2.4rem
+      color: #111
+      margin: 0
+      line-height: 1.12
 
-a:clicked
-  color: white
+  // Hero image with caption
+  figure.hero
+    margin: 1.25rem 0 2rem 0
+    display: block
 
-#viewer
-  margin: 0 auto
+    img
+      max-width: 400px
+      height: auto
+      border-radius: 6px
+      display: block
+      margin: 0 auto
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12)
+
+    figcaption
+      margin-top: 0.5rem
+      font-size: 0.9rem
+      color: var(--muted)
+      text-align: center
+
+  // Content paragraphs
+  p
+    margin-bottom: 1.25rem
+    font-size: 1.075rem
+    color: #2b2b2b
+
+  // Main title styling
+  h1
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-weight: 700
+    font-size: 2.6rem
+    color: #111
+    margin: 0 0 1rem 0
+    line-height: 1.15
+    text-align: center
+
+  // Lead paragraph
+  p.lead
+    font-size: 1.18rem
+    color: #444
+    border-left: 5px solid var(--accent)
+    padding-left: 1rem
+    margin-bottom: 1.5rem
+    font-style: italic
+
+  h2
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-size: 1.65rem
+    color: var(--accent)
+    margin-top: 2rem
+    margin-bottom: 0.75rem
+    padding-bottom: 0.25rem
+    border-bottom: 1px solid #f1f1f1
+    text-align: center
+
+  // Video callout
+  .video-callout
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef)
+    border-left: 4px solid var(--accent)
+    padding: 15px
+    margin: 20px 0
+    clear: both
+    border-radius: 6px
+
+    h3
+      margin-top: 0
+      color: var(--accent)
+      text-align: center
+      font-size: 1.3rem
+
+    iframe
+      display: block
+      margin: 0 auto
+      width: 100%
+      max-width: 640px
+      height: 360px
+      border-radius: 6px
+
+    .credit
+      margin-top: 10px
+      font-size: 0.9rem
+      color: var(--muted)
+      text-align: center
+
+  // PDF callout
+  .pdf-callout
+    background: linear-gradient(to bottom, #fff3cd, #fef8e1)
+    border-left: 4px solid #ffc107
+    padding: 15px
+    margin: 20px 0
+    clear: both
+    border-radius: 6px
+
+    h3
+      margin-top: 0
+      color: #856404
+      text-align: center
+      font-size: 1.3rem
+
+    .pdf
+      display: block
+      margin: 0 auto
+      max-width: 100%
+      height: 600px
+      border-radius: 6px
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1)
+
+  .emphasize
+    font-weight: bold
+
+  a
+    color: darkgray
+
+  a:hover
+    color: black
+
+  // Responsive tweaks
+  @media (min-width: 900px)
+    .katinka-article
+      padding: 3rem
+
+    h1
+      font-size: 2.8rem
+
+    h2
+      font-size: 1.8rem
+
+  @media (max-width: 720px)
+    iframe
+      height: auto
+
+  @media (max-width: 520px)
+    .katinka-article
+      margin: 1rem
+      padding: 1.25rem
+
+    h1
+      font-size: 1.6rem

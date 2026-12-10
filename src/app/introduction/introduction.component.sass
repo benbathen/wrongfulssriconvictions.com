@@ -7,6 +7,193 @@ $midGrey: #333
     margin: 0 auto
     max-width: 80vw
 
+// Audio player styling
+.audio-figure
+  text-align: center
+  margin: 1rem auto
+  max-width: 80vw
+
+.audio-caption
+  font-size: 1rem
+  color: #c0392b
+  margin-bottom: 0.5rem
+  font-weight: 700
+  text-transform: none
+  letter-spacing: 0.2px
+
+.audio-player
+  display: block
+  margin: 0 auto
+  width: 100%
+  max-width: 640px
+  height: auto
+  background: transparent
+  display: inline-block !important
+  -webkit-appearance: auto !important
+  appearance: auto !important
+  /* ensure native controls are not hidden by other CSS */
+  min-height: 32px
+  z-index: 2
+
+.ethics-note
+  font-size: 0.95rem
+  color: #444
+  margin: 0.75rem 5% 1.25rem
+  line-height: 1.4
+  background: rgba(255,255,255,0.0)
+  font-style: italic
+
+/* removed custom audio-actions styles to prefer native controls */
+
+// Modal Styles
+.modal-overlay
+    position: fixed
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    background-color: rgba(0, 0, 0, 0.7)
+    display: flex
+    justify-content: center
+    align-items: center
+    z-index: 9999
+    animation: fadeIn 0.3s ease-in
+
+.modal-dialog
+    background: white
+    border-radius: 8px
+    max-width: 500px
+    width: 90%
+    max-height: 90vh
+    overflow-y: auto
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3)
+    position: relative
+    animation: slideIn 0.3s ease-out
+
+.modal-close
+    position: absolute
+    top: 15px
+    right: 15px
+    background: transparent
+    border: none
+    font-size: 32px
+    cursor: pointer
+    color: #666
+    line-height: 1
+    padding: 0
+    width: 32px
+    height: 32px
+    display: flex
+    align-items: center
+    justify-content: center
+    transition: color 0.2s
+    &:hover
+        color: #000
+
+.modal-content
+    padding: 40px 30px 30px
+    h2
+        color: rgb(4, 83, 123)
+        margin: 0 0 15px
+        font-size: 28px
+        font-weight: bold
+    p
+        color: #333
+        margin: 0 0 25px
+        font-size: 16px
+        line-height: 24px
+
+.form-group
+  margin-bottom: 20px
+  label
+    display: block
+    margin-bottom: 8px
+    font-weight: 600
+    color: #333
+    font-size: 14px
+
+  // form controls inside the group
+  input, textarea, select
+    width: 100%
+    padding: 12px 15px
+    border: 2px solid #ddd
+    border-radius: 4px
+    font-size: 15px
+    transition: border-color 0.2s
+    box-sizing: border-box
+    &:focus
+      outline: none
+      border-color: rgb(4, 83, 123)
+    &::placeholder
+      color: #999
+
+  &.sm
+    width: clamp(140px, 20%, 220px)
+    margin: 0 0 1rem 1rem
+    float: right
+
+  // make sure small images inside groups don't push layout
+  img
+    max-width: 100%
+    height: auto
+
+.form-actions
+    display: flex
+    gap: 10px
+    margin-top: 25px
+    button
+        flex: 1
+        padding: 12px 20px
+        border: none
+        border-radius: 4px
+        font-size: 16px
+        font-weight: 600
+        cursor: pointer
+        transition: all 0.2s
+
+.btn-submit
+    background-color: rgb(4, 83, 123)
+    color: white
+    &:hover:not(:disabled)
+        background-color: rgb(3, 63, 93)
+    &:disabled
+        background-color: #ccc
+        cursor: not-allowed
+
+.btn-cancel
+    background-color: #f0f0f0
+    color: #666
+    &:hover
+        background-color: #e0e0e0
+
+.privacy-note
+    margin-top: 20px
+    font-size: 12px
+    color: #666
+    text-align: center
+    font-style: italic
+
+.thank-you
+    text-align: center
+    h2
+        color: green
+    p
+        font-size: 18px
+
+@keyframes fadeIn
+    from
+        opacity: 0
+    to
+        opacity: 1
+
+@keyframes slideIn
+    from
+        transform: translateY(-50px)
+        opacity: 0
+    to
+        transform: translateY(0)
+        opacity: 1
+
 
 .yassa
     display: inline
@@ -38,10 +225,11 @@ $midGrey: #333
     margin-top: 20px
 
 .grid-container 
-    display: inline-grid
-    margin: 0 auto
     display: grid
-    grid-template-columns: auto auto
+    margin: 0 auto
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr)
+    gap: 12px
+    align-items: start
     max-width: 100vw
     overflow: hidden
     background-color: rgb(4,83,123)
@@ -71,13 +259,26 @@ p
     display: block
     max-width: 100%
     padding: 1vw
-    line-height: 4pt
+    line-height: 1.4
+    font-size: 16px
     background-image: url('/assets/images/fda_approved.png')
     background-repeat: no-repeat
     background-position: right bottom
     background-size: 200px 200px
+    word-break: break-word
+    hyphens: auto
+    & > span
+        display: block
+        margin-bottom: 6px
+        font-weight: 600
+    & > div
+        display: block
+        margin: 4px 0
+        line-height: 1.4
     @media screen and (max-width: $small) 
-        width: 75vw
+        width: 100%
+        grid-column: 1 / -1
+        font-size: 15px
 
 
 .donate
@@ -94,5 +295,245 @@ p
     color: white
     width: 200px
 
+.floatLeft
+  float: left
+
 .donate:visited
     color: white
+
+// Improved styling for the Introduction article
+.introduction-article
+  // color tokens
+  --accent: #c0392b
+  --muted: #777
+  --bg: #ffffff
+  --panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
+
+  font-family: Arial, sans-serif
+  line-height: 1.75
+  color: #222
+  max-width: 980px
+  margin: 2.5rem auto
+  padding: 2.25rem
+  background: linear-gradient(to bottom, var(--bg), #f9f9f9)
+  box-shadow: var(--panel-shadow)
+  border-radius: 10px
+  transition: transform 180ms ease, box-shadow 180ms ease
+
+  &:hover
+    transform: translateY(-3px)
+
+  // Main title styling
+  h1
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-weight: 700
+    font-size: 2.6rem
+    color: #111
+    margin: 0 0 1rem 0
+    line-height: 1.15
+    text-align: center
+
+  // Lead paragraph
+  p.lead
+    font-size: 1.18rem
+    color: #444
+    border-left: 5px solid var(--accent)
+    padding-left: 1rem
+    margin-bottom: 1.5rem
+    font-style: italic
+
+  // Content paragraphs
+  p
+    margin-bottom: 1.25rem
+    font-size: 1.075rem
+    color: #2b2b2b
+
+  // Video callout
+  .video-callout
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef)
+    border-left: 4px solid var(--accent)
+    padding: 15px
+    margin: 20px 0
+    clear: both
+    border-radius: 6px
+
+    h3
+      margin-top: 0
+      color: var(--accent)
+      text-align: center
+      font-size: 1.3rem
+
+    video
+      display: block
+      margin: 0 auto
+      width: 100%
+      max-width: 640px
+      height: auto
+      border-radius: 6px
+
+    p
+      font-size: 0.9rem
+      color: var(--muted)
+      text-align: center
+      margin-top: 10px
+
+  // Stats callout
+  .stats-callout
+    background: linear-gradient(to bottom, #ffffff, #f8f9fa)  // Clean white to light gray gradient
+    border-left: 4px solid #003366  // Official FDA blue
+    padding: 8px 10px  // Reduced padding for more compact height
+    margin: 6px 0 6px 0  // Tighter margins so text wraps closer
+    border-radius: 4px
+    box-shadow: 0 2px 6px rgba(0, 51, 102, 0.1)  // Subtle shadow with FDA blue
+    max-width: 220px
+    // Let the parent figure handle the float so text wraps correctly
+    // Avoid floating this inner element which can break wrapping
+    clear: none
+    shape-outside: inset(0)  // help with wrapping in modern browsers
+    -webkit-shape-outside: inset(0)
+    /* Allow full height to display all statistics */
+    overflow-y: auto
+
+    .progress-bar
+      width: 100%
+      height: 6px
+      background: #e6eef6
+      border-radius: 4px
+      overflow: hidden
+      margin: 6px 0 8px 0
+
+      .progress-fill
+        height: 100%
+        width: 0%
+        background: #00A6D2 // FDA light blue
+        transition: width 0.25s ease
+
+    .fda-logo
+      width: 35px  // Slightly smaller logo
+      height: auto
+      float: right
+      margin-left: 6px
+      margin-bottom: 6px
+
+    h3
+      margin-top: 0
+      color: #003366  // Official FDA blue
+      text-align: center
+      font-size: 1rem  // Slightly smaller font
+      clear: none
+      font-weight: 600
+
+    p
+      font-size: 0.85rem  // Smaller font
+      margin: 6px 0 8px 0
+      color: #212121  // FDA dark gray
+      line-height: 1.3
+
+    ul
+      margin: 0.25rem 0
+      padding-left: 0.5rem
+      list-style: none
+
+      li
+        background: rgba(0, 166, 210, 0.08)  // Very light FDA light blue background
+        border-left: 3px solid #00A6D2  // FDA light blue accent
+        padding: 0.25rem 0.4rem
+        margin-bottom: 0.2rem
+        font-size: 0.8rem
+        border-radius: 3px
+        color: #212121  // FDA dark gray
+
+  // Floating image figures
+  .float-group
+    // contain floats
+    &:after
+      content: ""
+      display: table
+      clear: both
+
+  figure.float-figure
+    width: clamp(220px, 32%, 360px)
+    margin: 0.25rem 1rem 0.75rem 1rem
+    border-radius: 6px
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+    overflow: hidden
+
+    &.float-left
+      float: left
+      shape-outside: margin-box
+
+    &.float-right
+      float: right
+      shape-outside: margin-box
+
+    img
+      display: block
+      width: 100%
+      height: auto
+
+    figcaption
+      font-size: 0.9rem
+      color: var(--muted)
+      text-align: center
+      padding: 0.4rem 0.6rem 0.6rem
+
+    &.sm
+      width: clamp(160px, 26%, 280px)
+      margin: 0.25rem 0.9rem 0.65rem 0.9rem
+
+    &.blood-large
+      // make this specific figure noticeably larger on desktop
+      width: clamp(320px, 40%, 520px)
+      margin: 0.5rem 1rem 0.9rem 1rem
+      img
+        width: 100%
+        height: auto
+      figcaption
+        font-size: 1rem
+        font-weight: 700
+        color: #c0392b
+
+  // Image grid for reports
+  .image-grid
+    display: flex
+    gap: 1rem
+    margin: 1rem 0
+    flex-wrap: wrap
+    justify-content: center
+
+    img
+      max-width: 100%
+      height: auto
+      border-radius: 6px
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1)
+
+  .center
+    display: block
+    margin: 0 auto
+    max-width: 80vw
+
+  .donate
+    text-align: center
+    margin: 1rem 0
+
+  // Responsive tweaks
+  @media (min-width: 900px)
+    .introduction-article
+      padding: 3rem
+
+    h1
+      font-size: 2.8rem
+
+  @media (max-width: 720px)
+    figure.float-figure
+      float: none !important
+      width: 100%
+      margin: 0.75rem 0
+
+  @media (max-width: 520px)
+    .introduction-article
+      margin: 1rem
+      padding: 1.25rem
+
+    h1
+      font-size: 1.6rem

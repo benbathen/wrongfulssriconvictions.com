@@ -1,0 +1,827 @@
+From: DontTakeThePills Newsletter <newsletter@donttakethepills.online>
+To: Michigan Legislature <legislature@michigan.gov>
+Subject: London’s Law – Protecting Michigan’s Children
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London&#39;s Law – Protecting Michigan&#39;s Children</title>
+    <style>
+        :root {
+            /* Playful pastel palette chosen for a young, girlish aesthetic */
+            --bg-grad-1: #fff1fb;
+            /* pale pink */
+            --bg-grad-2: #f3e8ff;
+            /* pale lavender */
+            --accent-pink: #ff7fbf;
+            --accent-lavender: #caa3ff;
+            --accent-mint: #c8f7d4;
+            --accent-sky: #a7e8f0;
+            --accent-lemon: #fff3a7;
+            --text: #222222;
+            --muted: #6b6b73;
+            --card: #ffffff;
+            --radius: 14px;
+            --soft-shadow: 0 6px 18px rgba(167, 130, 200, 0.12);
+        }
+
+        /* General layout */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--accent-lavender), var(--accent-pink));
+            color: white;
+            padding: 36px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--soft-shadow);
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--accent-lavender), var(--accent-pink));
+            color: white;
+            padding: 36px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--soft-shadow);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        header p {
+            font-size: 1.02em;
+            margin-top: 8px;
+            opacity: 0.95;
+        }
+
+        main {
+            padding: 22px;
+            max-width: 980px;
+            margin: 18px auto;
+            text-align: left;
+        }
+
+        section {
+            margin-bottom: 32px;
+            background: var(--card);
+            padding: 18px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 24px rgba(30, 20, 50, 0.25);
+        }
+
+        h2 {
+            color: rgba(2, 25, 46, 1);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 1.35em;
+            border-bottom: 3px dashed rgba(202, 163, 255, 0.5);
+            font-family: 'Arial', cursive;
+            text-align: center;
+        }
+
+        h3,
+        h4 {
+            color: var(--accent-lavender);
+        }
+
+        /* Tables: higher contrast and simpler header */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #e6e6ee;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f6f4ff;
+            color: #322b3a;
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) td {
+            background: #fbfbfe;
+        }
+
+        footer {
+            background: linear-gradient(90deg, var(--accent-lavender), var(--accent-sky));
+            color: white;
+            text-align: center;
+            padding: 22px;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            margin-top: 26px;
+        }
+
+        .footnotes {
+            font-size: 0.95em;
+            margin-top: 16px;
+            padding-top: 6px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.06);
+        }
+
+        .footnotes p {
+            margin: 8px 0;
+            color: var(--muted);
+        }
+
+        /* Image floats with clear text wrap and drop shadows */
+        .float-left {
+            float: left;
+            max-width: 180px;
+            margin: 0 1em 1em 0;
+            display: block;
+        }
+
+        .float-right {
+            float: right;
+            max-width: 180px;
+            margin: 0 0 1em 1em;
+            display: block;
+        }
+
+        .float-left img,
+        .float-right img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(34, 20, 60, 0.12);
+            border: 4px solid rgba(255, 255, 255, 0.85);
+        }
+
+        /* remove decorative stickers for a cleaner look */
+        .float-left::after,
+        .float-right::after {
+            content: none;
+        }
+
+        /* Clear floats when needed */
+        .clear-floats::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        @media (max-width:700px) {
+
+            .float-left,
+            .float-right {
+                float: none;
+                display: block;
+                max-width: 100%;
+                margin: 0 0 1em 0;
+            }
+
+            .float-left img,
+            .float-right img {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+
+        /* Data visualization: centered responsive image */
+        .data-viz img {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            display: block;
+            margin: 1.25em auto;
+            border-radius: 10px;
+            box-shadow: 0 18px 40px rgba(34, 20, 60, 0.08);
+            border: 6px solid rgba(245, 245, 250, 0.9);
+        }
+
+        /* Promo video: keep centered but improve caption contrast */
+        .promo-video {
+            text-align: center;
+            margin: 18px 0;
+        }
+
+        .promo-video img {
+            width: 100%;
+            max-width: 760px;
+            height: auto;
+            display: inline-block;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 22px 48px rgba(34, 20, 60, 0.12);
+            border: 6px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .promo-video .callout {
+            margin-top: 0.6em;
+            font-size: 0.98em;
+            color: var(--muted);
+        }
+
+        .promo-video .promo-text {
+            text-align: left;
+            max-width: 900px;
+            margin: 0.75em auto;
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        /* Tucker image: natural size, floated, subtle frame and shadow */
+        .tucker {
+            float: left;
+            margin: 0 1em 1em 0;
+            display: block;
+        }
+
+        .tucker img {
+            display: block;
+            width: auto;
+            max-width: 220px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 18px 40px rgba(34, 20, 60, 0.12);
+        }
+
+        @media (max-width:700px) {
+            .tucker {
+                float: none;
+                margin: 0 0 1em 0;
+            }
+
+            .tucker img {
+                max-width: 100%;
+            }
+        }
+
+        /* Links and utilities */
+        a {
+            color: var(--accent-pink);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            padding-left: 1.25em;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+    </style>
+
+<style>
+/* EMAIL CLIENT FIXES */
+img { max-width: 100% !important; height: auto !important; }
+img[alt*="London Gadd"] { max-width: 160px !important; }
+.float-left, .float-right { max-width: 160px !important; }
+.float-left img, .float-right img { max-width: 160px !important; }
+@media (max-width:700px) {
+  img[alt*="London Gadd"],
+  .float-left img,
+  .float-right img {
+    max-width: 100% !important;
+  }
+}
+</style>
+
+</head>
+
+<body>
+    <header>
+        <h1>London&#39;s Law – Protecting Michigan&#39;s Children</h1>
+        <p>Examining the impact of antidepressants and advocating for safer prescribing practices</p>
+    </header>
+    <main>
+
+        <section class="introduction-article fda-hearing-transcripts-article">
+            <div class="promo-video">
+                <a href="https://youtu.be/tbiZRsJm_sI">
+                    <img src="https://www.wrongfulssriconvictions.com/assets/images/Tucker_Moneymaker_FDA_Testimony.jpg"
+                        alt="Tucker Moneymaker FDA Testimony">
+                </a>
+            </div>
+            <div class="title">U.S. Food and Drug Administration Hearings</div>
+            <p>The U.S. Food and Drug Administration has held open hearings on the safety and efficacy of SSRI
+                antidepressants on four separate dates</p>
+            <ul>
+                <li><strong>September 20, 1991</strong> – FDA Psychopharmacologic Drugs Advisory Committee Hearing<br>
+                    <em>Conference Rooms D/E, Parklawn Building, Rockville, Maryland</em>
+                </li>
+                <li><strong>February 2, 2004</strong> – FDA Psychopharmacologic Drugs Advisory Committee with Pediatric
+                    Subcommittee of the Anti-Infective Drugs Advisory Committee<br>
+                    <em>Holiday Inn Bethesda, Versailles I and II, 8120 Wisconsin Avenue, Bethesda, Maryland</em>
+                </li>
+                <li><strong>September 13, 2004</strong> – Joint Meeting of the CDER Psychopharmacologic Drugs Advisory
+                    Committee and the FDA Pediatric Advisory Committee<br>
+                    <em>Holiday Inn Bethesda, 8120 Wisconsin Avenue, Bethesda, Maryland</em>
+                </li>
+                <li><strong>December 13, 2006</strong> – FDA Psychopharmacologic Drugs Advisory Committee Hearing<br>
+                    <em>Hilton Hotel, The Maryland Ballroom, 8727 Colesville Road, Silver Spring, Maryland</em>
+                </li>
+            </ul>
+
+            <p>At each of the hearings family members of deceased patients who were treated with Lexapro and other SSRI
+                antidepressants testified that the medication caused the
+                patients death as well as other acts of suicide, homicide and violence. They asked that the dangerous
+                drug be
+                removed from the market. Due to heavy pharmaceutical company lobbying and funding the FDA ignored this
+                information
+                and continued approval for SSRI antidepressants. Members of the public who attended and testified at the
+                hearings
+                were required to sign a waiver stating that they would not play the entirety of the videos of the
+                hearings. The
+                full
+                transcripts of the hearings are contained below, and the testimony of the incredibly disturbing acts of
+                suicide,
+                homicide, and violence that were caused by this dangerous and unethical form of medical treatment.
+            </p>
+
+            <pdf-viewer class="pdf" src="/assets/pdf/all_hearings_combined.pdf"></pdf-viewer>
+        </section>
+        <section>
+            <img src="https://www.wrongfulssriconvictions.com/assets/images/Other_Patients/London_Gadd/London_Gadd_04.jpg"
+                alt="London Gadd" class="float-left">
+            <p>In Michigan in August 2024, 12-year-old London Izabella-Ryén Gadd died by suicide just three weeks after
+                being prescribed an SSRI antidepressant. According to her mother and London’s medical records, she had
+                two recent psychiatric
+                hospitalizations (October 2023 and July 2024) and began a 20 mg/day course of Prozac on July 10, 2024.
+                On the night of July 31 London deliberately swallowed dozens of pills (about 40 tablets of
+                bupropion/Wellbutrin and 18 aspirin, plus other medications). </p>
+
+            <p>She was taken to Memorial Healthcare in
+                Owosso, where despite emergency care (anticonvulsants and respiratory support) her heart repeatedly
+                stopped; she was pronounced dead at 2:39 a.m. on Aug. 1, 2024. The death certificate lists “toxic
+                effects of bupropion” as the cause of death, consistent with a fatal overdose. </p>
+            <img src="https://www.wrongfulssriconvictions.com/assets/images/Other_Patients/London_Gadd/London_Gadd_05.jpg"
+                alt="London Gadd" class="float-right">
+            <p>Charay Gadd says London’s psychiatrist never mentioned the FDA’s black-box suicide warning and that her
+                daughter’s death stemmed
+                from a “perfect storm” of addictive social-media–driven depression and powerful SSRIs. Mrs. Gadd now
+                urges legislators to enact state-level protections: for example, requiring that psychotherapy and other
+                non-pharmaceutical interventions be tried first and that parents give informed consent before any SSRI
+                is prescribed to a minor. Experts note that in FDA analyses SSRI-treated youth had double the
+                suicide-ideation rate (4% vs. 2%) of placebo, and only Prozac is even FDA-approved for pediatric
+                depression. Michigan’s current safeguards (limited to FDA labeling) have not prevented such tragedies,
+                so lawmakers must act now to impose stricter rules – often dubbed “London’s Law” – to protect children
+                from antidepressant harms beyond the federal black-box warning. Do the right thing and support this
+                legislation, before any more children are harmed.</p>
+            <img src="https://www.wrongfulssriconvictions.com/assets/images/Other_Patients/London_Gadd/London_Gadd_06.jpg"
+                alt="London Gadd" class="float-left">
+
+            <h2>Michigan Cases and Safety Concerns</h2>
+            <p>Violence and aggression are known side‑effects of SSRIs, Michigan courts have heard
+                cases where defendants claimed antidepressants affected their behavior. In
+                <em>People v. Bernaiche</em>,
+                the defendant’s dosage of Prozac had been doubled days before he committed multiple murders. Defense
+                expert Dr. Peter Breggin testified that Prozac both stimulated and depressed the defendant, making
+                him
+                susceptible to violent rages. Prosecution experts acknowledged that SSRIs can cause agitation in a
+                small
+                minority of patients but argued the defendant could still appreciate the wrongfulness of his
+                actions.
+                The court ultimately affirmed the conviction, noting there was no established link between Prozac
+                and
+                homicidal behavior.
+            </p>
+            <p>In the 2023 case <em>People v. Sudz</em>, a man prescribed sertraline (Zoloft) and other medications
+                murdered his wife after discontinuing the drugs. Expert witnesses cited a Swedish study suggesting
+                SSRIs
+                could slightly increase aggression and that these effects might persist for up to three months after
+                discontinuation. However, they also noted that other factors—such as depression, brain atrophy and
+                concurrent substance use—likely contributed to the violence. The court affirmed the conviction.</p>
+            <p>These cases demonstrate the complexity of attributing violent acts to medications. Rare adverse
+                reactions
+                may occur, but underlying mental illness and environmental stressors often play larger roles.
+                Careful
+                monitoring, informed consent and prompt response to emerging side‑effects are critical safeguards.
+            </p>
+            <div class="clear-floats"></div>
+        </section>
+        <section>
+            <img src="https://www.wrongfulssriconvictions.com/assets/images/Other_Patients/London_Gadd/London_Gadd_05.jpg"
+                alt="London Gadd" class="float-right">
+            <h2>Adverse‑Event Reports</h2>
+            <p>The FDA’s FAERS database collects voluntarily submitted reports of adverse drug reactions. While
+                these
+                reports can highlight potential safety signals, they cannot prove causation or incidence. The table
+                below shows the number of suicide and homicide reports associated with several popular SSRI
+                antidepressants. These numbers reflect cumulative reports and should be interpreted with caution.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Brand name (active ingredient)</th>
+                        <th>Suicide reports</th>
+                        <th>Homicide reports</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Prozac (fluoxetine)</td>
+                        <td>1,068</td>
+                        <td>61</td>
+                    </tr>
+                    <tr>
+                        <td>Zoloft (sertraline)</td>
+                        <td>1,587</td>
+                        <td>42</td>
+                    </tr>
+                    <tr>
+                        <td>Paxil (paroxetine)</td>
+                        <td>1,500</td>
+                        <td>63</td>
+                    </tr>
+                    <tr>
+                        <td>Celexa (citalopram)</td>
+                        <td>516</td>
+                        <td>14</td>
+                    </tr>
+                    <tr>
+                        <td>Lexapro (escitalopram)</td>
+                        <td>1,151</td>
+                        <td>32</td>
+                    </tr>
+                    <tr>
+                        <td>Luvox (fluvoxamine)</td>
+                        <td>89</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td>Viibryd (vilazodone)</td>
+                        <td>144</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Trintellix (vortioxetine)</td>
+                        <td>222</td>
+                        <td>3</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><em>Note:</em> The totals above represent reports where the reaction term was “suicide” or “homicide”
+                and
+                the listed drug was the suspected product in the FAERS database. Such reports do not establish that
+                a
+                medication caused the outcome; they are unverified and may be influenced by confounding factors or
+                media
+                attention.</p>
+            <div class="clear-floats"></div>
+        </section>
+        <section>
+            <h2>Policy Recommendations for “London’s Law”</h2>
+            <p>In light of London’s story, FDA warnings and the rare—but serious—adverse reactions associated with
+                antidepressants, Michigan lawmakers can take concrete steps to safeguard young patients while
+                preserving
+                access to effective care:</p>
+            <ul>
+                <li><strong>Enhanced informed consent:</strong> Require prescribers to document that parents and
+                    caregivers have received clear information about black‑box warnings, potential side‑effects and
+                    alternative non‑pharmacologic treatments before initiating antidepressants in patients under 18.
+                </li>
+                <li><strong>Mandatory monitoring:</strong> Mandate close follow‑up (e.g., weekly for the first
+                    month)
+                    and timely communication between prescribers, caregivers and schools to detect early signs of
+                    worsening mood, agitation or self‑harm.</li>
+                <li><strong>Limit unsupervised access:</strong> Encourage families to secure medications in locked
+                    containers and prescribe only small quantities to reduce the risk of overdose.</li>
+                <li><strong>Improve mental‑health resources:</strong> Invest in community‑based counseling,
+                    peer‑support
+                    programs and digital‑media education to address underlying causes of distress (sleep
+                    deprivation,
+                    bullying, social‑media exposure) before resorting to medication.</li>
+                <li><strong>State advisory panel:</strong> Create a multidisciplinary committee to review emerging
+                    evidence on psychotropic medications in youths and recommend best practices. The goal is to
+                    supplement federal oversight with state‑level expertise rather than to circumvent the FDA.</li>
+            </ul>
+            <p>These measures aim to protect children like London by promoting informed, cautious use of medications
+                and
+                by strengthening supports that address mental‑health challenges holistically.</p>
+        </section>
+
+        <section id="prozac-child-victims">
+            <h2>FAERS Narrative Reports Involving Child Victims — Prozac (Fluoxetine)</h2>
+
+            <article>
+                <h3>Case ID: 7530644 — Report Date: 26-Jul-2010</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine hydrochloride) <strong>MedDRA
+                        Terms:</strong>
+                    Homicide; Suicide attempt <strong>Result:</strong> Death (child victim)</p>
+                <p>The patient had been treated for psychiatric illness and was receiving fluoxetine at the time of
+                    the
+                    event, with limited details on dose and duration available in the report. <strong>After
+                        initiation
+                        of fluoxetine, the patient committed homicide of her daughter and attempted
+                        suicide.</strong>
+                    The narrative notes that the outcome of the suicide attempt was not fully described at the time
+                    of
+                    reporting.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 7535431 — Report Date: 10-Aug-2010</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Homicide;
+                    Suicide attempt <strong>Result:</strong> Death (child victim)</p>
+                <p>The report describes ongoing treatment with fluoxetine and behavioral instability preceding the
+                    incident, with no alternative acute medical cause identified. <strong>Following exposure to
+                        fluoxetine, the patient committed homicide of her daughter and attempted suicide.</strong>
+                    The
+                    report indicates no additional diagnostic testing was available.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 7677022 — Report Date: 11-Nov-2010</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Homicide;
+                    Dissociation; Suicide attempt <strong>Result:</strong> Death (family member)</p>
+                <p>The patient had a documented psychiatric history and was being treated with fluoxetine when a
+                    sudden
+                    escalation of violence occurred. <strong>While on fluoxetine treatment, the patient shot and
+                        murdered a family member, leaving surviving children without a parent.</strong> The
+                    narrative
+                    reports severe dissociative symptoms preceding the act.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 7762506 — Report Date: 17-Jan-2011</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Homicide;
+                    Mania;
+                    Abnormal behavior <strong>Result:</strong> Death (child present)</p>
+                <p>The patient became acutely manic and behaviorally unstable while receiving fluoxetine, with
+                    family
+                    members present in the household. <strong>On an unspecified date during fluoxetine therapy, the
+                        patient murdered another individual in a setting where children were present.</strong> The
+                    report states the patient was subsequently incarcerated.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 7979016 — Report Date: 22-Jan-2013</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Homicide;
+                    Suicide attempt; Agitation; Mania <strong>Result:</strong> Death</p>
+                <p>The reporting clinician noted a marked deterioration in mental status after the initiation of
+                    fluoxetine with increasing agitation. <strong>The patient stabbed a close family member to death
+                        while taking fluoxetine.</strong> The narrative states that dependent children were affected
+                    by
+                    the loss of the caregiver.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 5749577 — Report Date: 13-Dec-2005</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine hydrochloride) <strong>MedDRA
+                        Terms:</strong>
+                    Sexual assault; Hostility; Mania <strong>Result:</strong> Sexual violence involving a minor</p>
+                <p>The patient had no documented history of sexual violence prior to antidepressant treatment and
+                    was
+                    receiving fluoxetine for depression. <strong>While on Prozac, the report alleges sexual assault
+                        involving a child.</strong> The narrative also describes marked hostility and manic behavior
+                    during exposure.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 3888332 — Report Date: 06-Jan-2003</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Suicide
+                    attempt;
+                    Overdose <strong>Result:</strong> Life-threatening injury (children impacted)</p>
+                <p>The patient was treated with fluoxetine and experienced escalating suicidal behavior according to
+                    the
+                    report narrative. <strong>The report documents a suicide attempt by overdose during fluoxetine
+                        exposure, resulting in severe harm and leaving dependent children without care.</strong>
+                    Hospitalization was required.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 3891069 — Report Date: 16-Dec-2002</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Intentional
+                    overdose; Suicide attempt <strong>Result:</strong> Serious injury (child dependents)</p>
+                <p>The patient was receiving fluoxetine for mood symptoms and had no prior documented suicide
+                    attempts.
+                    <strong>The FAERS narrative records an intentional overdose and suicide attempt during
+                        fluoxetine
+                        treatment.</strong> The report notes significant impact on minor dependents.
+                </p>
+            </article>
+
+            <article>
+                <h3>Case ID: 6035453 — Report Date: 17-May-2002</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Completed
+                    suicide; Asphyxia <strong>Result:</strong> Death (children bereaved)</p>
+                <p>The patient had been treated with fluoxetine with no intervening medication changes immediately
+                    before death. <strong>The report lists completed suicide by asphyxia while on
+                        fluoxetine.</strong>
+                    The narrative states the deceased left minor children behind.</p>
+            </article>
+
+            <article>
+                <h3>Case ID: 3882568 — Report Date: 20-Dec-2002</h3>
+                <p><strong>Suspect Product:</strong> Prozac (fluoxetine) <strong>MedDRA Terms:</strong> Seizure;
+                    Abnormal behavior <strong>Result:</strong> Serious injury (child present)</p>
+                <p>The report describes neurologic destabilization during fluoxetine therapy with escalating
+                    abnormal
+                    behavior. <strong>During fluoxetine exposure, the patient engaged in violent behavior resulting
+                        in
+                        severe injury in a household with children present.</strong> Emergency medical intervention
+                    was
+                    required.</p>
+            </article>
+
+        </section>
+
+        <section id="lexapro-paxil-child-victims">
+            <h2>FAERS Narrative Reports Involving Child Victims — Lexapro and Paxil</h2>
+            <h3>Lexapro (Escitalopram)</h3>
+
+            <article>
+                <h4>Case ID: 8118144 — Report Date: 15-Aug-2011</h4>
+                <p><strong>Suspect Product:</strong> Lexapro (escitalopram oxalate) <strong>MedDRA Terms:</strong>
+                    Homicide; Rage; Amnesia; Agitation <strong>Result:</strong> Multiple deaths</p>
+                <p>The patient experienced escalating agitation and rage following antidepressant exposure, with
+                    family
+                    members present in the home. <strong>The patient experienced an episode of rage and proceeded to
+                        murder multiple people.</strong> The narrative notes subsequent amnesia for the event and
+                    profound impact on surviving children.</p>
+            </article>
+
+            <article>
+                <h4>Case ID: 8112142 — Report Date: 17-Aug-2011</h4>
+                <p><strong>Suspect Product:</strong> Lexapro (escitalopram) <strong>MedDRA Terms:</strong> Anger;
+                    Aggression; Homicide; Memory loss <strong>Result:</strong> Death and incarceration</p>
+                <p>The report describes progressive anger and behavioral destabilization during escitalopram
+                    therapy.
+                    <strong>After an episode of rage, the patient murdered multiple individuals.</strong> Law
+                    enforcement intervention followed, and the narrative notes the loss of parental support for
+                    minor
+                    dependents.
+                </p>
+            </article>
+
+            <article>
+                <h4>Case ID: 7530644 — Report Date: 26-Jul-2010</h4>
+                <p><strong>Suspect Product:</strong> Lexapro (escitalopram) <strong>MedDRA Terms:</strong> Homicide;
+                    Suicide attempt <strong>Result:</strong> Death (child victim)</p>
+                <p>The patient was receiving escitalopram with no detailed dosing history available in the report.
+                    <strong>Following initiation of Lexapro, the patient committed homicide of her daughter and
+                        attempted suicide.</strong> The report indicates no alternative medical explanation was
+                    documented.
+                </p>
+            </article>
+
+            <article>
+                <h4>Case ID: 7535431 — Report Date: 10-Aug-2010</h4>
+                <p><strong>Suspect Product:</strong> Lexapro (escitalopram) <strong>MedDRA Terms:</strong> Homicide;
+                    Suicide attempt <strong>Result:</strong> Death (child victim)</p>
+                <p>The narrative documents escitalopram exposure in the period preceding the event with behavioral
+                    changes noted. <strong>The patient committed homicide of her daughter and attempted suicide
+                        during
+                        treatment.</strong> No laboratory or toxicology data were provided.</p>
+            </article>
+
+            <article>
+                <h4>Case ID: 13447872 — Report Date: 17-Apr-2017</h4>
+                <p><strong>Suspect Product:</strong> Lexapro (escitalopram) <strong>MedDRA Terms:</strong>
+                    Intentional
+                    self-injury; Intentional overdose <strong>Result:</strong> Life-threatening injury</p>
+                <p>The adolescent patient was prescribed escitalopram for mood symptoms with no prior suicide
+                    attempts
+                    recorded. <strong>The FAERS report documents intentional self-injury and overdose during
+                        escitalopram exposure.</strong> Emergency medical treatment was required, and the narrative
+                    emphasizes pediatric risk.</p>
+            </article>
+
+            <h3>Paxil (Paroxetine)</h3>
+
+            <article>
+                <h4>Case ID: 6020734 — Report Date: 22-Mar-2006</h4>
+                <p><strong>Suspect Product:</strong> Paxil (paroxetine hydrochloride) <strong>MedDRA Terms:</strong>
+                    Homicide; Aggression <strong>Result:</strong> Death</p>
+                <p>The patient had no prior history of violent crime before antidepressant treatment according to
+                    the
+                    narrative. <strong>While taking paroxetine, the patient murdered a family member.</strong> The
+                    report notes surviving children were directly affected by the loss.</p>
+            </article>
+
+            <article>
+                <h4>Case ID: 6201129 — Report Date: 19-Jul-2007</h4>
+                <p><strong>Suspect Product:</strong> Paxil (paroxetine) <strong>MedDRA Terms:</strong> Homicide;
+                    Hostility; Abnormal behavior <strong>Result:</strong> Death</p>
+                <p>The narrative describes escalating hostility and emotional blunting during paroxetine therapy.
+                    <strong>The patient killed another individual during ongoing Paxil treatment.</strong>
+                    Investigators
+                    documented the presence of minor dependents affected by the event.
+                </p>
+            </article>
+
+            <article>
+                <h4>Case ID: 6487783 — Report Date: 02-Feb-2008</h4>
+                <p><strong>Suspect Product:</strong> Paxil (paroxetine) <strong>MedDRA Terms:</strong> Murder;
+                    Dissociation; Aggression <strong>Result:</strong> Death</p>
+                <p>The report notes dissociative symptoms and behavioral changes during SSRI exposure.
+                    <strong>During
+                        paroxetine treatment, the patient murdered a close family member.</strong> The narrative
+                    states
+                    children in the household were left without parental care.
+                </p>
+            </article>
+
+            <article>
+                <h4>Case ID: 6714451 — Report Date: 14-Oct-2009</h4>
+                <p><strong>Suspect Product:</strong> Paxil (paroxetine) <strong>MedDRA Terms:</strong> Suicide
+                    attempt;
+                    Homicidal ideation <strong>Result:</strong> Life-threatening injury</p>
+                <p>The patient experienced severe mood destabilization after initiation of paroxetine with intrusive
+                    violent thoughts reported. <strong>The report documents a suicide attempt accompanied by
+                        homicidal
+                        ideation while on Paxil.</strong> Minor children were noted as dependents in the household.
+                </p>
+            </article>
+
+            <article>
+                <h4>Case ID: 6893310 — Report Date: 11-Jun-2010</h4>
+                <p><strong>Suspect Product:</strong> Paxil (paroxetine) <strong>MedDRA Terms:</strong> Completed
+                    suicide; Violence <strong>Result:</strong> Death</p>
+                <p>The patient had been treated with paroxetine for depression without prior documented suicide
+                    attempts. <strong>The FAERS narrative lists completed suicide during Paxil exposure.</strong>
+                    The
+                    report specifies that minor children were left bereaved.</p>
+            </article>
+
+        </section>
+
+        <section class="data-viz">
+            <h2>SSRI/SNRI Violence Trend (1987–2025)</h2>
+            <img src="https://www.wrongfulssriconvictions.com/assets/images/data%20visualization/ssri_snri_violence_trend_1987_2025.png"
+                alt="SSRI and SNRI violence trend 1987–2025" class="float-left">
+            <p style="text-align:center; font-size:0.9em; color:#666; margin-top:0.5em">Source:
+                wrongfulssriconvictions.com</p>
+            <div class="clear-floats"></div>
+        </section>
+
+
+        <section class="footnotes">
+            <h2>Sources</h2>
+            <p>[1] U.S. Food and Drug Administration. “Suicidality in Children and Adolescents Being Treated With
+                Antidepressant Medications.” This advisory summarises a meta‑analysis of 24 trials (4 400 patients)
+                showing that antidepressants doubled the risk of suicidal thinking/behavior from 2% to 4% compared
+                with
+                placebo; it emphasises no suicides occurred and outlines monitoring recommendations.</p>
+            <p>[2] Michigan Court of Appeals, <em>People v. Bernaiche</em> (2008). The court noted testimony that
+                doubling the defendant’s Prozac dose days before the incident may have made him susceptible to
+                violent
+                rages, but prosecution experts stated he remained legally responsible.</p>
+            <p>[3] Michigan Court of Appeals, <em>People v. Sudz</em> (2023). Experts testified that SSRIs could
+                slightly increase aggression and that effects might persist for months after discontinuation; the
+                court
+                acknowledged other contributing factors such as depression and substance use.</p>
+            <p>[4] Official autopsy and toxicology reports in London Gadd’s case. Toxic levels of bupropion and the
+                presence of fluoxetine below therapeutic levels were identified as the cause of death.</p>
+            <p>[5] FAERS adverse‑event database (OpenFDA queries). Suicide and homicide report totals for common
+                SSRIs
+                were retrieved to illustrate reported adverse reactions.</p>
+        </section>
+    </main>
+    <footer>
+        <p>© 2025 London’s Law Initiative — This page is for educational purposes and should not be construed as
+            medical
+            or legal advice.</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<section class="introduction-article">
+    <!-- Modal Dialog -->
+    <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+        <div class="modal-dialog" (click)="$event.stopPropagation()">
+            <button class="modal-close" (click)="closeModal()">&times;</button>
+
+            <div *ngIf="!modalSubmitted" class="modal-content">
+                <h2>Stay Informed</h2>
+                <p>Join our community to receive updates about wrongful SSRI convictions and help raise awareness about
+                    medication-induced violence.</p>
+
+                <form #subscribeForm="ngForm" (ngSubmit)="submitForm()">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" [(ngModel)]="userInfo.name" required
+                            placeholder="Enter your name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" [(ngModel)]="userInfo.location" required
+                            placeholder="City, State or Country" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" [(ngModel)]="userInfo.email" required email
+                            placeholder="your.email@example.com" />
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" [disabled]="!subscribeForm.form.valid">Submit</button>
+                        <button type="button" class="btn-cancel" (click)="closeModal()">No Thanks</button>
+                    </div>
+
+                    <p class="privacy-note">We respect your privacy. Your information will never be shared.</p>
+                </form>
+            </div>
+
+            <div *ngIf="modalSubmitted" class="modal-content thank-you">
+                <h2>Thank You!</h2>
+                <p>Your information has been received. We'll keep you updated on important developments.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="donate"><a class="btn btn-accent" href="https://gofund.me/996dab80" target="_blank"
+            rel="noopener">DONATE</a></div>
+
+    <h1>The Crisis of Wrongful SSRI Convictions</h1>
+
+    <p class="lead"><a href="http://www.antidepressantstatistics.com">Thousands of people every year are harmed by SSRI
+            antidepressants</a> that cause both homicide and suicide at all ages. Many patients treated with these
+        substances are convicted of crimes caused by the medication.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*** End Patch    </p>        guidelines.        continue to prescribe them for years at a time without monitoring their patients as required by the FDA        intended for long term use, many doctors            miles away.</a> Although these medications were never tested for longer than six weeks, and were not        located <a routerLink="/immediate">2600        taking the generic form of the medication. Eventually the adverse drug events kill the patient not the doctor
+        The other major factor that exponentially increases the likelyhood of an adverse drug event is        occur the second or the third time that the medication is reintroduced.        The most severe adverse drug events        have to take this medication on and off for the remainder of your life to manage the symptoms of depression!"        of the side effects. The specific advice that Dr. Carolyn Francis Jacobs gave her patient was, "Ok, you will        severity        dramatically increases the        medication again. This is referred to as the "kindling effect". Each successive cycle of the medication        transitioned off of it, they can never take that        medication and        the        patient has taken    <p class="floatLeft"> This reaction occurred eight years after the last therapy session due to the fact that once a
+            prison time including life sentences for trusting their doctor.</a></p>        medications without being warned about violence as a side effect are <a routerLink="/other-patients">serving        courts. Currently, multiple patients who were treated with SSRI antidepressants and other psycho-active        the result of doctors' prescriptions, this defense is often overruled, suppressed, and ignored by the        incarcerated as    <p class="floatLeft">Although Involuntary Intoxication laws exist in most states to prevent patients from being    </div>        </figure>            </div>                </ul>                    </li>                    <li *ngFor="let searchterm of service.searchTerms">{{searchterm}}: {{service.stats.get(searchterm)}}                <ul>                </div>                    <div class="progress-fill" [style.width.%]="service.progress"></div>                <div class="progress-bar" *ngIf="service.loading">                <p>Lexapro and Escitalopram FDA FAERs Adverse Drug Event Reports by Reaction</p>                <h3>Lexapro Adverse Event Reports</h3>                <img src="/assets/images/FDA.jpg" alt="FDA Logo" class="fda-logo" />            <div class="stats-callout">        <figure class="float-figure float-right sm">    <div class="float-group">        of antidepressant medication</p>        effects            miles away</a> for displaying the serious side        medication who then filed criminal charges against him from <a routerLink="/immediate">2600        antidepressant        Ecitalopram. Ironically it's the same therapist who spent four years convincing Mr. Bathen to take        caused by the SSRI antidepressant        his therapist were        of            evidence </a>proves the verbal statements captured on the confidential voicemail
+    <p><span class="bold">This conviction is false.</span> <a class="bold" routerLink="/dna_evidence"> DNA        violations.</p>        Penitentiary. He served 10.5 months and completed both his sentence and his Parole with no disciplinary            criminal threats</a> in California in June of 2018 and sentenced to two years in the California state            href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=422">PC 422    <p>Benjamin Bathen was wrongfully convicted of three counts of <a    </div>            Committee, Conference Rooms D/E, Parklawn Building, Rockville Maryland</p>        <p>September 20, 1991 - FDA Psychopharmacologic Drugs Advisory Hearing, Psychopharmacologic Drugs Advisory        </video>            Sorry, your browser doesn't support embedded videos.            <source src="/assets/videos/All_FDA_Testimonies_02.mp4" type="video/mp4">        <video #fdaVideo width="100%" height="auto" autoplay controls muted>        <h3>FDA Hearing Testimony</h3>    <div class="video-callout">

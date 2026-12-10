@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-other-patients',
@@ -14,18 +15,49 @@ export class OtherPatientsComponent implements OnInit {
   danyshPath = "/assets/pdf/ThibaultDeclarations/KurtDanyshDeclaration.pdf";
   demenuikPath = "/assets/pdf/ThibaultDeclarations/LeslieDemenuikDeclaration.pdf";
   patient = 'joubran';
+  activeSection: string = 'joubran';
+  private observer?: IntersectionObserver;
+  showIntro = false;
 
-  constructor() { }
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
+    const ids = ['joubran','clancy','wenke','carmichael','pittman','danysh','demeniuk','richardson','ramos','crespi','lanza','lindsay','yates','jacobs', 'holmes', 'hoffman'];
+    // Initialize selected patient from URL fragment if present
+    this.route.fragment.subscribe(f => {
+      const frag = (f || '').toLowerCase();
+      if (frag && ids.includes(frag)) {
+        this.patient = frag;
+        this.activeSection = frag;
+        this.showIntro = false;
+      }
+    });
+    const options: IntersectionObserverInit = { root: null, rootMargin: '0px 0px -60% 0px', threshold: 0.1 };
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        if (entry.isIntersecting) {
+          this.activeSection = id;
+        }
+      });
+    }, options);
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) this.observer?.observe(el);
+    });
   }
 
+  // Anchor-only navigation; keep method in case of programmatic scroll needs
   displayVictim(victimName: string) {
-    this.patient = victimName.toLowerCase();
-    const element = document.getElementById(this.patient);
-    element?.scrollIntoView();
-    element?.scrollIntoView();
-    return this.patient;
+    const id = (victimName || '').toLowerCase();
+    this.patient = id;
+    this.activeSection = id;
+    this.showIntro = false;
+    return id;
+  }
+
+  scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
 }
