@@ -1,316 +1,719 @@
-$small: 600px
+$navy-deep: #0b2239
+$accent-blue: #0b5a8a
+$accent-hover: #08476e
+$accent-soft: #eef5fa
+$surface: #ffffff
+$surface-subtle: #f7f9fb
+$ink: #162636
+$ink-secondary: #2e4154
+$ink-muted: #52667a
+$hairline: #dce4ec
+$hairline-strong: #c5d2df
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
-p
-    margin: 0 auto
-    margin-top: 0
-    padding: 5px
-    font-size: large
-    line-height: 18pt
+.other-patients-article
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  color: $ink
+  background: $surface
+  padding: clamp(1.5rem, 3.8vw, 3rem) clamp(1.25rem, 4vw, 3.25rem)
+  border: 1px solid rgba(11, 34, 57, 0.08)
 
-.pdf
-    display: block
-    width: 100%
-    max-width: 100%
-    height: 800px
-    margin: 1rem auto
-    box-sizing: border-box
-    clear: both
-    border: 1px solid #e6e6e6
+  .num
+    font-variant-numeric: tabular-nums
+
+  // Editorial Case Header
+  .case-header
+    padding-bottom: 1.5rem
+    border-bottom: 1px solid $hairline
+    margin-bottom: 2rem
+
+  .header-top-row
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem 1.25rem
+    flex-wrap: wrap
+    margin-bottom: 1rem
+
+  .case-kicker
+    display: inline-flex
+    align-items: center
+    gap: 0.45rem
+    font-size: 0.8rem
+    font-weight: 600
+    letter-spacing: 0.04em
+    color: $ink-muted
+
+    .sep
+      color: $hairline-strong
+
+  .header-nav-controls
+    display: flex
+    align-items: center
+    gap: 0.4rem
+    flex-wrap: wrap
+
+  .nav-chip
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: 0.25rem
+    min-height: 36px
+    padding: 0 11px
     border-radius: 6px
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+    border: 1px solid $hairline-strong
+    background: $surface
+    color: $ink
+    font-family: inherit
+    font-size: 0.82rem
+    font-weight: 600
+    white-space: nowrap
+    cursor: pointer
+    transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
 
-// Constrain embedded PDF internals and prevent spill/overlap
-:host ::ng-deep .pdf .ng2-pdf-viewer-container
-    max-width: 100%
-    overflow: hidden
-    margin: 0 auto
-
-:host ::ng-deep .pdf canvas
-    max-width: 100% !important
-    height: auto !important
-
-
-.victim
-    // card container styled similar to London Gadd
-    --panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
-    width: 100%
-    margin: 0 auto
-    margin-top: 2vh
-    margin-bottom: 2vh
-    padding: 1.5rem
-    border: 1px solid #e6e6e6
-    background: linear-gradient(to bottom, #ffffff, #f9f9f9)
-    box-shadow: var(--panel-shadow)
-    border-radius: 10px
-    scroll-margin-top: 100px
-    transition: transform 180ms ease, box-shadow 180ms ease
+    mat-icon
+      font-size: 18px
+      width: 18px
+      height: 18px
+      line-height: 18px
 
     &:hover
-        transform: translateY(-2px)
+      background: $accent-soft
+      border-color: $accent-blue
+      color: $accent-blue
 
-.victim img
-    border-radius: 6px
-    box-shadow: 0 4px 16px rgba(0,0,0,0.25)
-    border: none
+    &.active
+      background: $accent-blue
+      border-color: $accent-blue
+      color: #ffffff
 
-.images
-    display: flex
-    margin: 0 auto
-    margin-top: 2vw
-    margin-bottom: 2vw
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
 
-/* Float image strip left/right on alternating cards so text wraps */
-.victim.left .images,
-.victim.right .images
-    display: block
-    width: 32%
-    max-width: 340px
-    min-width: 220px
-
-.victim.left .images
-    float: left
-    margin: 0 1.25rem 0.75rem 0
-
-.victim.right .images
-    float: right
-    margin: 0 0 0.75rem 1.25rem
-
-.images img
-    display: block
-    width: 25%
-    height: auto
-    margin: 0 auto
-    border: 4px solid black
-    box-shadow: 3px 5px 3px rgba(0, 0, 0, 0.5)
-    border-radius: 6px
-    background-color: transparent
-    vertical-align: middle
-
-/* When floated, stack images vertically */
-.victim.left .images img,
-.victim.right .images img
-    width: 100%
-    margin: 0 0 8px 0
-
-h1
-    text-align: center
-    font-weight: bolder
-    font-size: 2.6rem
-    margin: 2vw
-
-.center
-    display: block
-    margin: 0 auto
-    margin-top: 2vh
-    margin-bottom: 2vh
-    max-width: 100%
-    height: auto
-
-// Typography refinements inside cards
-.victim h2
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-    font-size: 1.65rem
-    color: #c0392b
-    margin-top: 1.25rem
-    margin-bottom: 0.75rem
-    padding-bottom: 0.25rem
-    border-bottom: 1px solid #f1f1f1
-    text-align: center
-
-.victim h3
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-    font-size: 1.35rem
-    color: #2c3e50
-    margin-top: 1rem
-    margin-bottom: 0.6rem
-    font-weight: 600
-    text-align: center
-
-.victim p
-    margin-bottom: 1rem
-    font-size: 1.075rem
-    color: #2b2b2b
-
-// Article content styling for detailed patient stories
-.article-title
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-    font-size: 1.8rem
-    font-weight: 700
-    color: #c0392b
-    text-align: center
-    margin: 2rem 0 1.5rem 0
-    padding-bottom: 0.5rem
-    border-bottom: 2px solid #e6e6e6
-
-.article-subtitle
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-    font-size: 1.4rem
-    font-weight: 600
-    color: #2c3e50
-    margin: 2rem 0 1rem 0
-    text-align: center
-    border-bottom: 1px solid #ddd
-    padding-bottom: 0.25rem
-
-.article-paragraph
+  // Collapsible Case Directory Grid
+  .case-directory
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr))
+    gap: 0.4rem
+    padding: 0.85rem
     margin-bottom: 1.25rem
-    font-size: 1.1rem
-    line-height: 1.6
-    color: #2b2b2b
-    text-align: justify
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface-subtle
 
-.article-list
-    margin: 1rem 0 1.5rem 2rem
-    font-size: 1.1rem
-    line-height: 1.6
-    color: #2b2b2b
+  .directory-item
+    display: flex
+    align-items: center
+    gap: 0.55rem
+    min-height: 38px
+    padding: 0.45rem 0.7rem
+    border-radius: 6px
+    border: 1px solid transparent
+    background: transparent
+    color: $ink
+    font-family: inherit
+    font-size: 0.85rem
+    font-weight: 500
+    text-align: left
+    cursor: pointer
+    transition: background-color 140ms $ease-out, color 140ms $ease-out, border-color 140ms $ease-out
 
-.article-list li
-    margin-bottom: 0.5rem
+    .dir-num
+      font-size: 0.75rem
+      font-weight: 600
+      color: $ink-muted
+      flex-shrink: 0
 
-.article-quote
-    font-style: italic
-    color: #555
-    border-left: 4px solid #c0392b
-    padding-left: 1rem
+    .dir-name
+      white-space: nowrap
+      overflow: hidden
+      text-overflow: ellipsis
+
+    &:hover
+      background: $surface
+      border-color: $hairline
+      color: $accent-blue
+
+    &.active
+      background: $accent-soft
+      border-color: rgba(11, 90, 138, 0.28)
+      color: $accent-blue
+      font-weight: 600
+
+      .dir-num
+        color: $accent-blue
+
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 1px
+
+  h1
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(2rem, 4vw, 2.75rem)
+    color: $navy-deep
+    letter-spacing: -0.015em
+    line-height: 1.15
+    text-align: left
+    text-wrap: balance
+    scroll-margin-top: 130px
+    margin: 0 0 0.65rem 0
+
+  .case-meta-line
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 0.35rem 0.55rem
+    font-size: 0.9rem
+    color: $ink-muted
+    line-height: 1.45
+
+    strong
+      color: $ink-secondary
+      font-weight: 600
+
+    .sep
+      color: $hairline-strong
+
+  // Case Content Flow
+  .case-body
+    display: flex
+    flex-direction: column
+    gap: 1.75rem
+
+  // Editorial Prose
+  .prose
+    max-width: 68ch
+
+    p
+      font-size: clamp(0.98rem, 1.5vw, 1.05rem)
+      line-height: 1.74
+      color: $ink-secondary
+      margin: 0 0 1.1rem 0
+      text-align: left
+
+      &:last-child
+        margin-bottom: 0
+
+    strong
+      color: $ink
+      font-weight: 600
+
+    h2
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+      font-weight: 700
+      font-size: clamp(1.35rem, 2.4vw, 1.65rem)
+      color: $navy-deep
+      line-height: 1.25
+      text-align: left
+      text-wrap: balance
+      margin: 2rem 0 0.9rem 0
+      padding-top: 1.25rem
+      border-top: 1px solid $hairline
+
+    h3
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+      font-weight: 700
+      font-size: clamp(1.12rem, 2vw, 1.3rem)
+      color: $navy-deep
+      line-height: 1.3
+      text-align: left
+      margin: 1.65rem 0 0.65rem 0
+
+  .muted-note
+    font-size: 0.9rem !important
+    color: $ink-muted !important
+
+  .editorial-list
+    margin: 0.6rem 0 1.25rem 0
+    padding-left: 1.35rem
+    color: $ink-secondary
+    font-size: 0.98rem
+    line-height: 1.65
+
+    li
+      margin-bottom: 0.45rem
+
+    &.compact-grid
+      display: grid
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr))
+      gap: 0.25rem 1.25rem
+
+  .editorial-quote
     margin: 1.5rem 0
-    background-color: #f9f9f9
-    padding: 1rem
-    border-radius: 4px
+    padding: 1.15rem 1.35rem
+    background: $surface-subtle
+    border-top: 1px solid $hairline-strong
+    border-bottom: 1px solid $hairline-strong
+    font-style: italic
 
-// Image figure styling akin to London Gadd
-.victim figure
-    margin: 0.75rem 0 1rem 0
+    p
+      font-size: 0.98rem
+      line-height: 1.68
+      color: $ink
+      margin: 0 0 0.7rem 0
+
+      &:last-child
+        margin-bottom: 0
+
+  // 911 Archival Transcript Box
+  .transcript-box
+    margin: 1.25rem 0 1.5rem 0
+    padding: 1.25rem 1.4rem
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface-subtle
+
+    p
+      font-size: 0.93rem
+      line-height: 1.58
+      margin: 0 0 0.5rem 0
+      color: $ink-secondary
+
+      &:last-child
+        margin-bottom: 0
+
+    strong
+      color: $navy-deep
+
+  // Framed Archival Exhibit Figure (Kevin Richardson transcript, Andrea Yates collage)
+  .exhibit-figure
+    margin: 0
+    width: 100%
+    max-width: 780px
+
+    &.medium
+      max-width: 640px
+
+    figcaption
+      margin-top: 0.65rem
+      font-size: 0.88rem
+      line-height: 1.5
+      color: $ink-muted
+      text-align: left
+
+  .exhibit-frame
+    position: relative
+    display: block
+    width: 100%
+    padding: 0.85rem
+    border-radius: 8px
+    border: 1px solid $hairline-strong
+    background: $surface-subtle
+    cursor: zoom-in
+    transition: border-color 150ms $ease-out, box-shadow 150ms $ease-out
+
+    img
+      display: block
+      width: 100%
+      height: auto
+      border-radius: 4px
+      background: #ffffff
+
+    .zoom-hint
+      display: inline-flex
+      align-items: center
+      gap: 0.35rem
+      margin-top: 0.65rem
+      font-family: inherit
+      font-size: 0.8rem
+      font-weight: 600
+      color: $accent-blue
+
+      mat-icon
+        font-size: 17px
+        width: 17px
+        height: 17px
+
+    &:hover
+      border-color: $accent-blue
+      box-shadow: 0 6px 20px rgba(11, 34, 57, 0.08)
+
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
+
+  // Balanced Lead Split (Text + Portrait Aside)
+  .lead-split
+    display: grid
+    grid-template-columns: minmax(0, 1fr) 240px
+    gap: 1.5rem 2.25rem
+    align-items: start
+
+  .portrait-aside
+    margin: 0
+    width: 100%
+
+    figcaption
+      margin-top: 0.5rem
+      font-size: 0.84rem
+      color: $ink-muted
+      text-align: center
+
+  // Multi-photo Gallery Strip
+  .photo-gallery
+    display: grid
+    gap: 0.9rem
+    width: 100%
+
+    &.cols-2
+      grid-template-columns: repeat(2, minmax(0, 290px))
+
+    &.cols-3
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+
+  .photo-card
+    display: block
+    width: 100%
+    padding: 0
+    border-radius: 8px
+    overflow: hidden
+    border: 1px solid $hairline
+    background: $surface-subtle
+    cursor: zoom-in
+    transition: border-color 150ms $ease-out, transform 150ms $ease-out
+
+    img
+      display: block
+      width: 100%
+      height: 210px
+      object-fit: cover
+      object-position: top center
+
+    &.portrait img
+      height: auto
+      max-height: 310px
+      object-fit: cover
+
+    &:hover
+      border-color: $accent-blue
+      transform: translateY(-1px)
+
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
+
+  // Document PDF Exhibit
+  .doc-exhibit
+    border: 1px solid $hairline
+    border-radius: 8px
+    overflow: hidden
+    background: $surface
+
+  .doc-exhibit-header
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem 1.25rem
+    flex-wrap: wrap
+    padding: 0.85rem 1.15rem
+    background: $surface-subtle
+    border-bottom: 1px solid $hairline
+
+  .doc-exhibit-title
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+    font-size: 0.9rem
+    font-weight: 600
+    color: $navy-deep
+
+    mat-icon
+      font-size: 19px
+      width: 19px
+      height: 19px
+      color: $accent-blue
+      flex-shrink: 0
+
+  .doc-link
+    display: inline-flex
+    align-items: center
+    gap: 0.35rem
+    min-height: 34px
+    padding: 0 12px
+    border-radius: 6px
+    border: 1px solid $hairline-strong
+    background: $surface
+    color: $ink
+    text-decoration: none
+    font-size: 0.82rem
+    font-weight: 600
+    white-space: nowrap
+    transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+
+    mat-icon
+      font-size: 16px
+      width: 16px
+      height: 16px
+
+    &:hover
+      background: $accent-soft
+      border-color: $accent-blue
+      color: $accent-blue
+      opacity: 1
+
+  .pdf
+    display: block
+    width: 100%
+    max-width: 100%
+    height: clamp(460px, 70vh, 760px)
+    margin: 0
+    border: 0
+    border-radius: 0
+    box-shadow: none
+    background: #eef2f6
+
+  // 16:9 Video Embed
+  .video-figure
+    margin: 0
+    text-align: left
+
+    figcaption
+      margin-top: 0.65rem
+      font-size: 0.88rem
+      color: $ink-muted
+
+  .video-frame
+    position: relative
+    width: 100%
+    aspect-ratio: 16 / 9
+    border-radius: 8px
+    overflow: hidden
+    border: 1px solid $hairline
+    background: #0b1622
+
+  .video-embed
+    position: absolute
+    inset: 0
+    width: 100%
+    height: 100%
+    border: 0
     display: block
 
-.victim figure img
-    width: 100%
-    height: auto
-    border-radius: 6px
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+  // Source Links Block
+  .source-links
+    padding-top: 1.15rem
+    border-top: 1px solid $hairline
 
-.victim figure figcaption
-    margin-top: 0.4rem
+    .source-label
+      display: block
+      font-size: 0.8rem
+      font-weight: 600
+      letter-spacing: 0.04em
+      color: $ink-muted
+      margin-bottom: 0.5rem
+
+    ul
+      margin: 0
+      padding-left: 1.25rem
+
+    li
+      margin-bottom: 0.35rem
+      font-size: 0.92rem
+
+    a
+      color: $accent-blue
+      text-decoration: underline
+      text-underline-offset: 3px
+
+      &:hover
+        color: $accent-hover
+
+  // Footer Case Navigation
+  .case-footer
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem
+    flex-wrap: wrap
+    margin-top: 2.5rem
+    padding-top: 1.4rem
+    border-top: 1px solid $hairline
+
+  .footer-nav-btn
+    display: inline-flex
+    align-items: center
+    gap: 0.6rem
+    min-height: 48px
+    padding: 0.5rem 0.9rem
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface
+    color: $ink
+    font-family: inherit
+    cursor: pointer
+    transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+
+    mat-icon
+      font-size: 18px
+      width: 18px
+      height: 18px
+      color: $ink-muted
+
+    &.prev
+      text-align: left
+
+    &.next
+      text-align: right
+
+    &:hover
+      background: $accent-soft
+      border-color: $accent-blue
+      color: $accent-blue
+
+      mat-icon
+        color: $accent-blue
+
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
+
+  .footer-nav-text
+    display: flex
+    flex-direction: column
+    gap: 0.1rem
+
+  .footer-nav-label
+    font-size: 0.74rem
+    font-weight: 600
+    color: $ink-muted
+
+  .footer-nav-name
     font-size: 0.9rem
-    color: #777
-    text-align: center
+    font-weight: 600
+    color: inherit
 
-.patientNav
-    display: none
+  .top-btn
+    display: inline-flex
+    align-items: center
+    gap: 0.3rem
+    min-height: 40px
+    padding: 0 12px
+    border-radius: 6px
+    border: 1px solid transparent
+    background: transparent
+    color: $ink-muted
+    font-family: inherit
+    font-size: 0.84rem
+    font-weight: 600
+    cursor: pointer
+    transition: background-color 140ms $ease-out, color 140ms $ease-out
 
-.patientNav *
-    display: none
+    mat-icon
+      font-size: 17px
+      width: 17px
+      height: 17px
 
-.background
-    float: none
-    width: 100%
-    max-width: 1200px
-    margin: 0 auto
-    padding: 10px 16px 0
-    @media screen and (max-width: $small)
-        max-width: 100%
-        width: 100%
+    &:hover
+      background: $surface-subtle
+      color: $accent-blue
 
-/* keep victim cards fully visible and centered under the content area */
-.victim
-    max-width: 980px
-    margin-left: auto
-    margin-right: auto
-    margin-top: 10px
-    overflow: hidden
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
 
-/* Responsive: drop floats on small & tablet screens */
-@media screen and (max-width: 768px)
-    .background
-        padding: 8px 10px 0
+// Accessible Image Lightbox
+.lightbox-backdrop
+  position: fixed
+  inset: 0
+  z-index: 2000
+  background: rgba(11, 22, 34, 0.86)
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: clamp(1rem, 3vw, 2rem)
 
-    h1
-        font-size: clamp(1.45rem, 5.5vw, 2rem)
-        margin: 0.75rem 0
+.lightbox-dialog
+  position: relative
+  max-width: min(1060px, 95vw)
+  max-height: 92vh
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 0.75rem
 
-    .victim
-        padding: 1rem 0.9rem
-        margin-top: 0.75rem
-        margin-bottom: 0.75rem
-        &:hover
-            transform: none
-
-    .victim h2
-        font-size: 1.35rem
-
-    .victim h3
-        font-size: 1.15rem
-
-    .victim p,
-    .article-paragraph,
-    .article-list
-        font-size: 1rem
-        line-height: 1.6
-        text-align: left
-
-    .article-list
-        margin: 0.75rem 0 1rem 1.25rem
-
-    .victim.left .images,
-    .victim.right .images
-        float: none
-        width: 100%
-        min-width: 0
-        max-width: 100%
-        margin: 0 0 1rem 0
-
-    .victim.left .images img,
-    .victim.right .images img
-        width: 100%
-        margin-bottom: 8px
-
-    .patient-img,
-    #ramos .patient-img,
-    .float-left,
-    .float-right
-        float: none !important
-        max-width: 100% !important
-        width: auto
-        margin: 0 auto 1rem auto !important
-
-    .pdf
-        height: clamp(400px, 70vh, 640px)
-
-/* Ensure single images like Adam Lanza stay centered and within card */
-#lanza img,
-#richardson img,
-#ramos img,
-#lindsay img,
-#yates img,
-#jacobs img
+  img
     display: block
     max-width: 100%
+    max-height: 82vh
+    width: auto
     height: auto
-    margin: 0 auto
+    border-radius: 6px
+    background: #ffffff
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45)
 
-.patient-img
-  box-shadow: 0 4px 16px rgba(0,0,0,0.25)
-  border: none
-  border-radius: 6px
-  max-width: 260px
-  margin: 0 20px 20px 0
-  display: block
+.lightbox-close
+  position: absolute
+  top: -14px
+  right: -14px
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 40px
+  height: 40px
+  border-radius: 50%
+  border: 1px solid rgba(255, 255, 255, 0.25)
+  background: $navy-deep
+  color: #ffffff
+  cursor: pointer
+  transition: background-color 140ms $ease-out
 
-#ramos .patient-img
-  max-width: 160px
+  &:hover
+    background: $accent-blue
 
-.float-left
-  float: left
-  margin-right: 20px
+  &:focus-visible
+    outline: 2px solid #93c5fd
+    outline-offset: 2px
 
-.float-right
-  float: right
-  margin-left: 20px
+.lightbox-caption
+  margin: 0
+  font-size: 0.9rem
+  color: #e2e8f0
+  text-align: center
 
-.victim:after
-  content: ""
-  display: table
-  clear: both
+@media (max-width: 768px)
+  .other-patients-article
+    padding: 1.25rem 1rem
 
+    .lead-split
+      grid-template-columns: 1fr
+      gap: 1.25rem
 
+    .portrait-aside
+      order: -1
+      max-width: 280px
 
+    .photo-gallery.cols-2,
+    .photo-gallery.cols-3
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))
+
+    .photo-card img
+      height: 175px
+
+    .nav-chip,
+    .directory-item,
+    .doc-link,
+    .top-btn
+      min-height: 44px
+
+    .case-footer
+      flex-direction: column
+      align-items: stretch
+
+    .footer-nav-btn
+      justify-content: space-between
+
+    .top-btn
+      justify-content: center
+
+@media (prefers-reduced-motion: reduce)
+  .other-patients-article
+    .nav-chip,
+    .directory-item,
+    .exhibit-frame,
+    .photo-card,
+    .doc-link,
+    .footer-nav-btn,
+    .top-btn
+      transition: none
