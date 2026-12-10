@@ -518,22 +518,88 @@ p
 
   // Responsive tweaks
   @media (min-width: 900px)
-    .introduction-article
-      padding: 3rem
+    padding: 3rem
 
     h1
-      font-size: 2.8rem
+      font-size: 2.6rem
 
-  @media (max-width: 720px)
-    figure.float-figure
-      float: none !important
+  @media (max-width: 768px)
+    width: calc(100% - 1.25rem)
+    margin: 1rem auto
+    padding: 1.25rem 1rem
+    border-radius: 8px
+
+    &:hover
+      transform: none
+
+    h1
+      font-size: clamp(1.45rem, 5.5vw, 2rem)
+
+    p, p.lead
+      margin-left: 0
+      margin-right: 0
+      font-size: 1rem
+      line-height: 1.65
+
+    .stats-callout
+      max-width: 100%
       width: 100%
-      margin: 0.75rem 0
 
-  @media (max-width: 520px)
-    .introduction-article
-      margin: 1rem
-      padding: 1.25rem
+    figure.float-figure,
+    figure.float-figure.sm,
+    figure.float-figure.blood-large
+      float: none !important
+      width: 100% !important
+      max-width: 100% !important
+      margin: 0.85rem 0 !important
 
-    h1
-      font-size: 1.6rem
+    .center,
+    .audio-figure,
+    .detailedReport
+      max-width: 100%
+
+    .detailedReport:hover
+      transform: none
+
+@media (max-width: 768px)
+  .grid-container
+    grid-template-columns: 1fr
+    padding: 0.75rem
+
+  .center,
+  .audio-figure,
+  .detailedReport
+    max-width: 100%
+
+  .detailedReport:hover
+    transform: none
+
+  .yassa
+    display: block
+    width: 100%
+    max-width: 360px
+    margin: 1rem auto
+
+  .floatLeft
+    float: none
+    display: block
+    margin: 0.75rem auto
+
+  p
+    margin-left: 0
+    margin-right: 0
+
+  .modal-content
+    padding: 28px 18px 20px
+    h2
+      font-size: 1.35rem
+
+  .form-actions
+    flex-direction: column
+
+@media (max-width: 520px)
+  .introduction-article
+    width: calc(100% - 0.75rem)
+    margin: 0.75rem auto
+    padding: 1rem 0.85rem
+

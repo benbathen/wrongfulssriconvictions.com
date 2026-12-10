@@ -1,4 +1,5 @@
-$small: 500px
+$small: 600px
+$tablet: 768px
 $midGrey: #333
 
 // Shared Introduction Article styles — import this into page-level component SASS
@@ -11,35 +12,38 @@ $midGrey: #333
   font-family: Arial, sans-serif
   line-height: 1.75
   color: #222
+  width: min(calc(100% - 2rem), 980px)
   max-width: 980px
-  margin: 2.5rem auto
-  padding: 2.25rem
+  margin: 2rem auto
+  padding: clamp(1.1rem, 3.5vw, 2.25rem)
   background: linear-gradient(to bottom, var(--bg), #f9f9f9)
   box-shadow: var(--panel-shadow)
   border-radius: 10px
+  overflow-wrap: break-word
 
   h1
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
     font-weight: 700
-    font-size: 2.2rem
+    font-size: clamp(1.45rem, 4vw, 2.2rem)
     color: #111
     margin: 0 0 0.75rem 0
-    line-height: 1.15
+    line-height: 1.18
     text-align: center
 
   h2
     font-weight: 700
-    font-size: 1.4rem
+    font-size: clamp(1.2rem, 3vw, 1.45rem)
     margin: 1.25rem 0 0.75rem 0
     text-align: center
 
   h3
     font-weight: 700
-    font-size: 1.1rem
+    font-size: clamp(1.02rem, 2.4vw, 1.15rem)
     margin: 0.9rem 0 0.5rem 0
     text-align: center
+
   p.lead
-    font-size: 1.05rem
+    font-size: clamp(0.98rem, 2vw, 1.08rem)
     color: #444
     border-left: 5px solid var(--accent)
     padding-left: 1rem
@@ -48,7 +52,7 @@ $midGrey: #333
 
   p
     margin-bottom: 1rem
-    font-size: 1rem
+    font-size: clamp(0.96rem, 1.8vw, 1.04rem)
     color: #2b2b2b
 
   .donate
@@ -63,10 +67,11 @@ $midGrey: #333
     border-radius: 5px
     background-color: green
     color: white
-    width: 200px
+    width: min(200px, 100%)
 
   .float-figure
     width: clamp(160px, 28%, 320px)
+    max-width: 100%
     img
       display: block
       width: 100%
@@ -85,9 +90,30 @@ $midGrey: #333
 
   .gif-row
     display: flex
+    flex-wrap: wrap
     gap: 12px
     justify-content: center
     align-items: center
     img
-      max-width: 320px
+      max-width: min(320px, 100%)
+      width: 100%
       height: auto
+
+  @media (max-width: $tablet)
+    width: calc(100% - 1.25rem)
+    margin: 1rem auto
+    border-radius: 8px
+
+    .float-figure,
+    figure.float-figure,
+    .float-left,
+    .float-right
+      float: none !important
+      width: 100% !important
+      max-width: 100% !important
+      margin: 0.85rem auto !important
+
+  @media (max-width: $small)
+    width: calc(100% - 0.75rem)
+    margin: 0.75rem auto
+    padding: 1rem 0.9rem

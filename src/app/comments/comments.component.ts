@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommentsService, Comment } from '../comments.service';
 
 @Component({
   selector: 'app-comments',
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './comments.component.html',
   styleUrls: ['./comments.component.sass']
 })
@@ -15,7 +17,8 @@ export class CommentsComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private commentsService: CommentsService
+    private commentsService: CommentsService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -31,7 +34,10 @@ export class CommentsComponent implements OnInit {
 
   loadComments(): void {
     this.commentsService.getComments().subscribe({
-      next: (items) => (this.comments = items),
+      next: (items) => {
+        this.comments = items;
+        this.cdr.markForCheck();
+      },
       error: (err) => console.error('Failed to load comments', err),
     });
   }
@@ -49,12 +55,14 @@ export class CommentsComponent implements OnInit {
         this.message = 'Thank you for your comment!';
         this.formGroup.reset();
         this.submitting = false;
+        this.cdr.markForCheck();
         this.loadComments();
       },
       error: (err) => {
         console.error(err);
         this.message = 'There was an error submitting your comment.';
         this.submitting = false;
+        this.cdr.markForCheck();
       },
     });
   }

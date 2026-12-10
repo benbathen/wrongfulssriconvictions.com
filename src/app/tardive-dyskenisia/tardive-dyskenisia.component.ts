@@ -1,8 +1,10 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FaersServiceService } from '../faers-service.service';
 
 @Component({
   selector: 'app-tardive-dyskenisia',
+  imports: [CommonModule],
   templateUrl: './tardive-dyskenisia.component.html',
   styleUrls: ['./tardive-dyskenisia.component.sass']
 })
@@ -13,7 +15,7 @@ export class TardiveDyskenisiaComponent implements OnInit, AfterViewInit {
   ingrezzaTop: Array<{ term: string, count: number }> = [];
   hasThousands: boolean = false;
 
-  constructor(private faers: FaersServiceService) { }
+  constructor(private faers: FaersServiceService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.faers.getTdCountsForVmatInhibitors().subscribe({
@@ -25,17 +27,24 @@ export class TardiveDyskenisiaComponent implements OnInit, AfterViewInit {
         const a = this.austedoTD ?? 0;
         const i = this.ingrezzaTD ?? 0;
         this.hasThousands = (a >= 1000) || (i >= 1000) || (a + i >= 1000);
+        this.cdr.markForCheck();
       },
       error: (err) => console.error('Failed to load TD counts for VMAT inhibitors', err)
     });
 
     // Load top reactions for each VMAT inhibitor
     this.faers.getTopReactionsForDrug('deutetrabenazine', 12).subscribe({
-      next: (arr) => this.austedoTop = arr,
+      next: (arr) => {
+        this.austedoTop = arr;
+        this.cdr.markForCheck();
+      },
       error: (err) => console.error('Failed to load top reactions for Austedo', err)
     });
     this.faers.getTopReactionsForDrug('valbenazine', 12).subscribe({
-      next: (arr) => this.ingrezzaTop = arr,
+      next: (arr) => {
+        this.ingrezzaTop = arr;
+        this.cdr.markForCheck();
+      },
       error: (err) => console.error('Failed to load top reactions for Ingrezza', err)
     });
   }

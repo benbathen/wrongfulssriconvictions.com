@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { PdfViewerComponent } from 'ng2-pdf-viewer';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-frim',
+  imports: [RouterModule],
   templateUrl: './frim.component.html',
   styleUrls: ['./frim.component.sass']
 })

@@ -1,106 +1,143 @@
-<div class="topnav">
+<header class="topnav">
     <div class="banner">
-        <a class="logo" routerLink="/">
+        <a class="logo" routerLink="/" (click)="closeAllMenus()">
             <img src="../../assets/images/Icons/ssri_logo.png" alt="SSRI logo" />
             <span class="site-name">wrongfulssriconvictions.com</span>
         </a>
-        <div class="share">
-            <div class="topnav-centered">
-                <div class="topMenu">
-                    <span class="menu-title">Litigation</span>
-                    <div class="submenu">
-                        <a class="link" routerLink="/introduction">Introduction</a>
-                        <a class="link" routerLink="/ssris-illegal">SSRIs Illegal</a>
-                        <a class="link" routerLink="/law">Law</a>
-                        <a class="link" routerLink="/immediate">Immediate</a>
-                        <a class="link" routerLink="/transcript">Trial Transcript</a>
-                        <a class="link" routerLink="/state-habeas-petition">State Habeas Petition</a>
-                        <a class="link" routerLink="/results">Results</a>
-                        <a class="link" routerLink="/judicial-analysis">Judicial Analysis</a>
-                    </div>
-                </div>
 
-                <div class="topMenu">
-                    <span class="menu-title">Evidence of Innocence</span>
-                    <div class="submenu">
-                        <a class="link" routerLink="/web-poll">Web Poll</a>
-                        <a class="link" routerLink="/dna_evidence">DNA Evidence</a>
-                        <a class="link" routerLink="/timeline">Timeline</a>
-                        <a class="link" routerLink="/false_testimony">False Testimony</a>
-                        <a class="link" routerLink="/frim">FRIM</a>
-                        <a class="link" routerLink="/judicial-misconduct">Judicial Misconduct</a>
-                    </div>
-                </div>
+        <div class="banner-actions">
+            <button type="button" class="fb-share share-button" aria-label="Share on Facebook" (click)="openShare()">
+                <img src="../../assets/images/Icons/sharing-icon.svg" alt="Share" />
+            </button>
 
-                <div class="topMenu">
-                    <span class="menu-title">Involuntary Movements</span>
-                    <div class="submenu">
-                        <a class="link" routerLink="/akathisia">akathisia</a>
-                        <a class="link" routerLink="/tardive-dyskenisia">tardive dyskenisia</a>
-                        <a class="link" routerLink="/medically_induced_tremor">medically induced tremor</a>
-                    </div>
-                </div>
-
-                <div class="topMenu">
-                    <span class="menu-title">FDA</span>
-                    <div class="submenu">
-                        <a class="link" routerLink="/fda-statistics">FDA Statistics</a>
-                        <a class="link" routerLink="/fda-hearing-transcript">FDA hearing transcript</a>
-                        <a class="link" routerLink="/fda-detailed-reports">FDA detailed reports</a>
-                        <a class="link" routerLink="/fda-hearing-videos">FDA hearing videos</a>
-                    </div>
-                </div>
-
-                <div class="topMenu">
-                    <span class="menu-title">Patients</span>
-                    <div class="submenu">
-                        <a class="link" routerLink="/katinka-blackford-newman">Katinka Blackford Newman</a>
-                        <a class="link" routerLink="/marci_webber">Marci Webber</a>
-                        <a class="link" routerLink="/london-gadd">London Gadd</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'joubran'">Elias Joubran</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'clancy'">Shane Clancy</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'wenke'">Laura Wenke</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'carmichael'">David Carmichael</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'pittman'">Christopher Pittman</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'danysh'">Kurt Danysh</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'demeniuk'">Leslie Demeniuk</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'richardson'">Kevin Richardson</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'ramos'">Jonathan Ramos</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'crespi'">David Crespi</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'lanza'">Adam Lanza</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'lindsay'">Lindsay Clancy</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'yates'">Andrea Yates</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'jacobs'">Carolyn Jacobs</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'holmes'">James Holmes</a>
-                        <a class="link" routerLink="/other-patients" [fragment]="'hoffman'">Jason Hoffman</a>
-                    </div>
-                </div>
-
-                <div class="topMenu">
-                    <span class="menu-title">Documentaries</span>
-                    <div class="submenu">
-                        <a class="link" routerLink="/medicating_normal">Medicating Normal</a>
-                        <a class="link" routerLink="/prescription_for_murder">Prescription For Murder</a>
-                        <a class="link" routerLink="/interview">Interview</a>
-                    </div>
-                </div>
-                <div class="topMenu">
-                    <span class="menu-title">Other Topics</span>
-                    <div class="submenu">
-                        <a class="link" routerLink="/scientific-research">Scientific Research</a>
-                        <a class="link" routerLink="/links">Links</a>
-                        <a class="link" routerLink="/gofundme">Gofundme</a>
-                        <a class="link" routerLink="/contact">Contact</a>
-                        <a class="link" routerLink="/forrest">Forrest</a>
-                        <a class="link" routerLink="/rob-bonta">Rob Bonta</a>
-                        <a class="link" routerLink="/stories">Stories</a>
-                        <a class="link" routerLink="/comments">Leave a comment</a>
-                    </div>
-                </div>
-            </div>
-            <img class="fb-share share-button" tabindex="0" aria-label="Share on Facebook"
-                (click)="openShare()" (keydown.enter)="openShare()" src="../../assets/images/Icons/sharing-icon.svg" alt=""/>
+            <button
+                type="button"
+                class="menu-toggle"
+                [attr.aria-expanded]="mobileMenuOpen"
+                aria-controls="main-nav-menu"
+                aria-label="Toggle navigation menu"
+                (click)="toggleMobileMenu()">
+                <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+                <span class="menu-toggle-label">{{ mobileMenuOpen ? 'Close' : 'Menu' }}</span>
+            </button>
         </div>
     </div>
-    <div>{{service.getGoogleAnalyticsData()}}</div>
-</div>
+
+    <nav id="main-nav-menu" class="nav-bar" [class.mobile-open]="mobileMenuOpen" aria-label="Primary navigation">
+        <div class="topnav-centered">
+            <div class="topMenu" [class.open]="openMenuKey === 'litigation'">
+                <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'litigation'" (click)="toggleMenu('litigation', $event)">
+                    <span>Litigation</span>
+                    <mat-icon class="chevron">expand_more</mat-icon>
+                </button>
+                <div class="submenu">
+                    <a class="link" routerLink="/introduction" (click)="closeAllMenus()">Introduction</a>
+                    <a class="link" routerLink="/ssris-illegal" (click)="closeAllMenus()">SSRIs Illegal</a>
+                    <a class="link" routerLink="/law" (click)="closeAllMenus()">Law</a>
+                    <a class="link" routerLink="/immediate" (click)="closeAllMenus()">Immediate</a>
+                    <a class="link" routerLink="/transcript" (click)="closeAllMenus()">Trial Transcript</a>
+                    <a class="link" routerLink="/state-habeas-petition" (click)="closeAllMenus()">State Habeas Petition</a>
+                    <a class="link" routerLink="/results" (click)="closeAllMenus()">Results</a>
+                    <a class="link" routerLink="/judicial-analysis" (click)="closeAllMenus()">Judicial Analysis</a>
+                </div>
+            </div>
+
+            <div class="topMenu" [class.open]="openMenuKey === 'evidence'">
+                <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'evidence'" (click)="toggleMenu('evidence', $event)">
+                    <span>Evidence of Innocence</span>
+                    <mat-icon class="chevron">expand_more</mat-icon>
+                </button>
+                <div class="submenu">
+                    <a class="link" routerLink="/web-poll" (click)="closeAllMenus()">Web Poll</a>
+                    <a class="link" routerLink="/dna_evidence" (click)="closeAllMenus()">DNA Evidence</a>
+                    <a class="link" routerLink="/timeline" (click)="closeAllMenus()">Timeline</a>
+                    <a class="link" routerLink="/false_testimony" (click)="closeAllMenus()">False Testimony</a>
+                    <a class="link" routerLink="/frim" (click)="closeAllMenus()">FRIM</a>
+                    <a class="link" routerLink="/judicial-misconduct" (click)="closeAllMenus()">Judicial Misconduct</a>
+                </div>
+            </div>
+
+            <div class="topMenu" [class.open]="openMenuKey === 'movements'">
+                <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'movements'" (click)="toggleMenu('movements', $event)">
+                    <span>Involuntary Movements</span>
+                    <mat-icon class="chevron">expand_more</mat-icon>
+                </button>
+                <div class="submenu">
+                    <a class="link" routerLink="/akathisia" (click)="closeAllMenus()">Akathisia</a>
+                    <a class="link" routerLink="/tardive-dyskenisia" (click)="closeAllMenus()">Tardive Dyskinesia</a>
+                    <a class="link" routerLink="/medically_induced_tremor" (click)="closeAllMenus()">Medically Induced Tremor</a>
+                </div>
+            </div>
+
+            <div class="topMenu" [class.open]="openMenuKey === 'fda'">
+                <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'fda'" (click)="toggleMenu('fda', $event)">
+                    <span>FDA</span>
+                    <mat-icon class="chevron">expand_more</mat-icon>
+                </button>
+                <div class="submenu">
+                    <a class="link" routerLink="/fda-statistics" (click)="closeAllMenus()">FDA Statistics</a>
+                    <a class="link" routerLink="/fda-hearing-transcript" (click)="closeAllMenus()">FDA Hearing Transcript</a>
+                    <a class="link" routerLink="/fda-detailed-reports" (click)="closeAllMenus()">FDA Detailed Reports</a>
+                    <a class="link" routerLink="/fda-hearing-videos" (click)="closeAllMenus()">FDA Hearing Videos</a>
+                </div>
+            </div>
+
+            <div class="topMenu" [class.open]="openMenuKey === 'patients'">
+                <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'patients'" (click)="toggleMenu('patients', $event)">
+                    <span>Patients</span>
+                    <mat-icon class="chevron">expand_more</mat-icon>
+                </button>
+                <div class="submenu">
+                    <a class="link" routerLink="/katinka-blackford-newman" (click)="closeAllMenus()">Katinka Blackford Newman</a>
+                    <a class="link" routerLink="/marci_webber" (click)="closeAllMenus()">Marci Webber</a>
+                    <a class="link" routerLink="/london-gadd" (click)="closeAllMenus()">London Gadd</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'joubran'" (click)="closeAllMenus()">Elias Joubran</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'clancy'" (click)="closeAllMenus()">Shane Clancy</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'wenke'" (click)="closeAllMenus()">Laura Wenke</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'carmichael'" (click)="closeAllMenus()">David Carmichael</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'pittman'" (click)="closeAllMenus()">Christopher Pittman</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'danysh'" (click)="closeAllMenus()">Kurt Danysh</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'demeniuk'" (click)="closeAllMenus()">Leslie Demeniuk</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'richardson'" (click)="closeAllMenus()">Kevin Richardson</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'ramos'" (click)="closeAllMenus()">Jonathan Ramos</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'crespi'" (click)="closeAllMenus()">David Crespi</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'lanza'" (click)="closeAllMenus()">Adam Lanza</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'lindsay'" (click)="closeAllMenus()">Lindsay Clancy</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'yates'" (click)="closeAllMenus()">Andrea Yates</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'jacobs'" (click)="closeAllMenus()">Carolyn Jacobs</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'holmes'" (click)="closeAllMenus()">James Holmes</a>
+                    <a class="link" routerLink="/other-patients" [fragment]="'hoffman'" (click)="closeAllMenus()">Jason Hoffman</a>
+                </div>
+            </div>
+
+            <div class="topMenu align-right" [class.open]="openMenuKey === 'documentaries'">
+                <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'documentaries'" (click)="toggleMenu('documentaries', $event)">
+                    <span>Documentaries</span>
+                    <mat-icon class="chevron">expand_more</mat-icon>
+                </button>
+                <div class="submenu">
+                    <a class="link" routerLink="/medicating_normal" (click)="closeAllMenus()">Medicating Normal</a>
+                    <a class="link" routerLink="/prescription_for_murder" (click)="closeAllMenus()">Prescription For Murder</a>
+                    <a class="link" routerLink="/interview" (click)="closeAllMenus()">Interview</a>
+                </div>
+            </div>
+
+            <div class="topMenu align-right" [class.open]="openMenuKey === 'other'">
+                <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'other'" (click)="toggleMenu('other', $event)">
+                    <span>Other Topics</span>
+                    <mat-icon class="chevron">expand_more</mat-icon>
+                </button>
+                <div class="submenu">
+                    <a class="link" routerLink="/scientific-research" (click)="closeAllMenus()">Scientific Research</a>
+                    <a class="link" routerLink="/links" (click)="closeAllMenus()">Links</a>
+                    <a class="link" routerLink="/gofundme" (click)="closeAllMenus()">Gofundme</a>
+                    <a class="link" routerLink="/contact" (click)="closeAllMenus()">Contact</a>
+                    <a class="link" routerLink="/forrest" (click)="closeAllMenus()">Forrest</a>
+                    <a class="link" routerLink="/rob-bonta" (click)="closeAllMenus()">Rob Bonta</a>
+                    <a class="link" routerLink="/stories" (click)="closeAllMenus()">Stories</a>
+                    <a class="link" routerLink="/comments" (click)="closeAllMenus()">Leave a comment</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

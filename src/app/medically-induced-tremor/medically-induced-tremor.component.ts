@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-medically-induced-tremor',
+  imports: [MatTooltipModule],
   templateUrl: './medically-induced-tremor.component.html',
   styleUrls: ['./medically-induced-tremor.component.sass']
 })

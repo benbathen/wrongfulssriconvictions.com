@@ -1,12 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { Route, Router } from '@angular/router';
-import { Event, NavigationStart, NavigationEnd, NavigationError } from '@angular/router';
+import { ChangeDetectorRef, Component, ElementRef, OnInit } from '@angular/core';
+import { Route, Router, RouterModule, NavigationStart, NavigationEnd, NavigationError } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { FaersServiceService } from '../faers-service.service';
 
 @Component({
   selector: 'app-navigation-panel',
+  imports: [RouterModule, MatIconModule],
   templateUrl: './navigation-panel.component.html',
-  styleUrls: ['./navigation-panel.component.sass']
+  styleUrls: ['./navigation-panel.component.sass'],
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'onEscapeKey()'
+  }
 })
 export class NavigationPanelComponent implements OnInit {
 
@@ -15,8 +20,15 @@ export class NavigationPanelComponent implements OnInit {
   public subtitle = "Every year thousand of people commit suicide, homicide and other acts of violence after being prescribed antidepressants. This site is dedicated to those that are still alive, and the courts mishandling of their cases.";
   public subtitleArray: string[];
   public cell = false;
+  public mobileMenuOpen = false;
+  public openMenuKey: string | null = null;
 
-  constructor(private router: Router, public service: FaersServiceService) {
+  constructor(
+    private router: Router,
+    public service: FaersServiceService,
+    private elRef: ElementRef,
+    private cdr: ChangeDetectorRef
+  ) {
     this.subtitleArray = [
       'Getting Patients Addicted To An Amphetimine Like Stimulant That Causes Mania, Acute Psychosis, Homicidal Ideation, Aggression And Hostility, And Imprisonment Or Death Wont Cheer Anybody Up',
       'Second Operator:  Police department.  Crespi:  Yeah.  I just killed my two daughters.  Operator:  You just what? Crespi:  I just killed my two daughters. -David Crespi 911 Phone Call Transcript',
@@ -40,18 +52,50 @@ export class NavigationPanelComponent implements OnInit {
     this.storePath('', this.router.config);
 
     for (let str of this.routes) {
-      this.displayRoutes.push(str.replaceAll("/", "").replaceAll("_", " ").replaceAll("-", " "));
+      this.displayRoutes.push(str.replace(/\//g, '').replace(/_/g, ' ').replace(/-/g, ' '));
     }
 
-
     this.router.events.subscribe((event) => {
-      if (event instanceof NavigationStart || NavigationEnd || NavigationError) {
-        let index = Math.floor(Math.random() * (this.subtitleArray.length + 1));
+      if (event instanceof NavigationStart) {
+        this.closeAllMenus();
+      }
+      if (event instanceof NavigationStart || event instanceof NavigationEnd || event instanceof NavigationError) {
+        const index = Math.floor(Math.random() * this.subtitleArray.length);
         this.subtitle = this.subtitleArray[index];
+        this.cdr.markForCheck();
       }
     });
 
-    this.displayRoutes = this.displayRoutes.map((sentence) => { return this.capitalization(sentence); });
+    this.displayRoutes = this.displayRoutes.map((sentence) => this.capitalization(sentence));
+  }
+
+  onDocumentClick(event: MouseEvent) {
+    if (!this.elRef.nativeElement.contains(event.target)) {
+      this.closeAllMenus();
+    }
+  }
+
+  onEscapeKey() {
+    this.closeAllMenus();
+  }
+
+  toggleMobileMenu() {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
+    if (!this.mobileMenuOpen) {
+      this.openMenuKey = null;
+    }
+  }
+
+  toggleMenu(key: string, event?: Event) {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.openMenuKey = this.openMenuKey === key ? null : key;
+  }
+
+  closeAllMenus() {
+    this.mobileMenuOpen = false;
+    this.openMenuKey = null;
   }
 
   openDonate() {
@@ -72,16 +116,14 @@ export class NavigationPanelComponent implements OnInit {
   }
 
   capitalization(sentence: string) {
-    const words = sentence.split(" ");
-    return words.map((word) => {
-      return word[0].toUpperCase() + word.substring(1);
-    }).join(" ");
+    const words = sentence.split(' ').filter(Boolean);
+    return words.map((word) => word[0].toUpperCase() + word.substring(1)).join(' ');
   }
 
-  storePath(parent: String, config: Route[]) {
+  storePath(parent: string, config: Route[]) {
     for (let i = 0; i < config.length; i++) {
       const route = config[i];
-      if (!route.path?.includes("**")) {
+      if (!route.path?.includes('**')) {
         this.routes.add(parent + '/' + route.path);
         if (route.children) {
           const currentPath = route.path ? parent + '/' + route.path : parent;

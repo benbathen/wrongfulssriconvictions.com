@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FaersServiceService } from '../faers-service.service';
 import { forkJoin } from 'rxjs';
 
@@ -27,6 +28,7 @@ interface ContentSection {
  */
 @Component({
   selector: 'app-judicial-analysis',
+  imports: [CommonModule],
   templateUrl: './judicial-analysis.component.html',
   styleUrls: ['./judicial-analysis.component.sass'],
 })
@@ -161,7 +163,7 @@ export class JudicialAnalysisComponent implements OnInit {
     },
   ];
 
-  constructor(private faers: FaersServiceService) {}
+  constructor(private faers: FaersServiceService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.loadFaersPostRulingCounts();
@@ -186,18 +188,21 @@ export class JudicialAnalysisComponent implements OnInit {
       const summed = this.sumCounts(arr, reactions);
       this.countsAfter.superior.homicide = summed['Homicide'] || 0;
       this.countsAfter.superior.suicide = summed['Completed suicide'] || 0;
+      this.cdr.markForCheck();
     });
 
     aggregateCounts(this.rulingDates.appeal).subscribe(arr => {
       const summed = this.sumCounts(arr, reactions);
       this.countsAfter.appeal.homicide = summed['Homicide'] || 0;
       this.countsAfter.appeal.suicide = summed['Completed suicide'] || 0;
+      this.cdr.markForCheck();
     });
 
     aggregateCounts(this.rulingDates.federal).subscribe(arr => {
       const summed = this.sumCounts(arr, reactions);
       this.countsAfter.federal.homicide = summed['Homicide'] || 0;
       this.countsAfter.federal.suicide = summed['Completed suicide'] || 0;
+      this.cdr.markForCheck();
     });
   }
 

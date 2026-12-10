@@ -44,7 +44,7 @@ $small: 500px
             // Make medium float figures larger for this article
             .float-figure.md
                 img
-                    width: 420px
+                    width: min(420px, 100%)
                     max-width: 100%
                 margin: .25rem 0 .75rem 0
     text-align: center
@@ -52,13 +52,13 @@ $small: 500px
 .violence-stats
     max-width: 1000px
     margin: 20px auto
-    padding: 16px
+    padding: clamp(10px, 2.5vw, 16px)
     .description
         font-size: clamp(1rem, 1.3vw, 1.1rem)
         margin-bottom: 12px
     .drug-grid
         display: grid
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+        grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))
         gap: 12px
     .drug-card
         padding: 12px

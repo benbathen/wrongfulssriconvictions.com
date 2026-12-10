@@ -1,18 +1,18 @@
 /* Global styles and shared utilities */
 :root
-    --font-sans: 'Roboto, "Helvetica Neue", Arial, sans-serif'
-    --font-display: 'Impact, "Arial Black", sans-serif'
-    --color-warn: '#c62828'
-    --color-primary: '#04537b'
-    --color-accent: '#1899dc'
-    --color-text: '#0e2b38'
-    --color-muted: '#6b6b6b'
-    --color-bg: '#ffffff'
-    --color-card-bg: '#f7fafc'
-    --container-max: '1200px'
-    --card-radius: '6px'
-    --shadow-1: '0 5px 12px rgba(0,0,0,0.12)'
-    --shadow-2: '0 8px 20px rgba(0,0,0,0.16)'
+    --font-sans: Roboto, "Helvetica Neue", Arial, sans-serif
+    --font-display: Impact, "Arial Black", sans-serif
+    --color-warn: #c62828
+    --color-primary: #04537b
+    --color-accent: #1899dc
+    --color-text: #0e2b38
+    --color-muted: #6b6b6b
+    --color-bg: #ffffff
+    --color-card-bg: #f7fafc
+    --container-max: 1200px
+    --card-radius: 6px
+    --shadow-1: 0 5px 12px rgba(0, 0, 0, 0.12)
+    --shadow-2: 0 8px 20px rgba(0, 0, 0, 0.16)
 
 $sm: 600px
 $md: 900px
@@ -21,7 +21,18 @@ $white: rgba(250, 250, 255, 0.25)
 
 @import 'app/shared/introduction-article.sass'
 
+html
+    margin: 0
+    padding: 0
+    max-width: 100%
+    overflow-x: clip
+    -webkit-text-size-adjust: 100%
+
 body
+    margin: 0
+    padding: 0
+    max-width: 100%
+    overflow-x: clip
     font-family: var(--font-sans)
     font-size: 18px
     line-height: 1.6
@@ -54,14 +65,17 @@ body::before
 
     body::before
         display: block
- 
+
 @media screen and (max-width: $sm)
     body
         font-size: 16px
         line-height: 1.55
 
-body *
+*, *::before, *::after
     box-sizing: border-box
+
+p, li, td, th, a, blockquote, figcaption
+    overflow-wrap: break-word
 
 a
     text-decoration: underline
@@ -72,14 +86,56 @@ a
         color: var(--color-accent)
         opacity: .9
 
-
+/* Responsive PDF viewers */
 .pdf
     display: block
-    margin: 0 auto
-    width: 80vw
-    height: 100vw
-    box-shadow: 3px 3px 2px rgba(0, 0, 0, 0.25)
-    border: 1px solid black
+    margin: 1rem auto
+    width: min(100%, 960px)
+    max-width: 100%
+    height: clamp(420px, 75vh, 880px)
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2)
+    border: 1px solid #d0d7de
+    border-radius: 6px
+    background: #fff
+    overflow: hidden
+
+pdf-viewer
+    display: block
+    max-width: 100%
+    overflow: hidden
+    .ng2-pdf-viewer-container
+        max-width: 100%
+        overflow-x: auto
+    canvas
+        max-width: 100% !important
+        height: auto !important
+
+/* Responsive iframes and video embeds */
+iframe
+    max-width: 100%
+
+iframe.responsive-video,
+iframe.pdf
+    display: block
+    width: min(100%, 960px)
+    max-width: 100%
+    aspect-ratio: 16 / 9
+    height: auto
+    margin: 1.25rem auto
+    border: 0
+    border-radius: 8px
+
+/* Responsive tables across all pages */
+table
+    max-width: 100%
+    border-collapse: collapse
+
+@media screen and (max-width: 768px)
+    table
+        display: block
+        width: 100%
+        overflow-x: auto
+        -webkit-overflow-scrolling: touch
 
 .container
     width: 100%
@@ -93,25 +149,29 @@ a
 
 .background
     width: 100%
-    margin: 0 auto
+    max-width: var(--container-max)
+    margin: 1rem auto
     height: auto
     background: linear-gradient(to bottom, var(--color-card-bg), #f0f4f8)
     padding: clamp(12px, 3vw, 24px)
     border-radius: var(--card-radius)
     box-shadow: var(--shadow-1)
+    @media screen and (max-width: $sm)
+        margin: 0.75rem auto
+        border-radius: 4px
 
 .title
     display: block
     font-weight: 800
     font-style: italic
-    font-size: clamp(24px, 4.2vw, 40px)
+    font-size: clamp(22px, 4.2vw, 40px)
     line-height: 1.2
-    margin: clamp(12px, 2.5vw, 24px)
+    margin: clamp(10px, 2.5vw, 24px) auto
     color: var(--color-warn)
     text-align: center
     -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.05)
     text-shadow: 2px 5px 5px rgba(0, 0, 0, 0.35)
-    padding: 1vh
+    padding: 0.5rem 0.75rem
 
 .card
     background: #fff
@@ -145,12 +205,13 @@ a
         transform: translateY(-1px)
 
 ul, ol
-    padding-left: 1.2rem
+    padding-left: 1.25rem
     li
         margin: 6px 0
 
 figure
     margin: clamp(8px, 2vw, 16px) auto
+    max-width: 100%
     text-align: center
     figcaption
         font-size: 0.9rem
@@ -168,15 +229,27 @@ section
     margin-right: auto
     max-width: 100%
 
-    /* Headings global */
-    h1, h2, h3
-        color: var(--color-text)
-        margin: 0.85rem 0
-        line-height: 1.25
+/* Headings global */
+h1, h2, h3
+    color: var(--color-text)
+    margin: 0.85rem 0
+    line-height: 1.25
+
+h1
+    font-size: clamp(1.5rem, 3.6vw, 2.2rem)
+    font-weight: 700
+
+h2
+    font-size: clamp(1.25rem, 3.1vw, 1.8rem)
+    font-weight: 700
+
+h3
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem)
+    font-weight: 600
 
 code
     font-family: 'Courier New', monospace
-    background: rgba(0,0,0,0.04)
+    background: rgba(0, 0, 0, 0.04)
     padding: 0.125rem 0.25rem
     border-radius: 3px
     color: var(--color-text)
@@ -185,20 +258,9 @@ sup
     font-size: 0.85rem
     vertical-align: super
     margin-left: 0.15rem
-    h1
-        font-size: clamp(1.6rem, 3.6vw, 2.2rem)
-        font-weight: 700
-
-    h2
-        font-size: clamp(1.3rem, 3.1vw, 1.8rem)
-        font-weight: 700
-
-    h3
-        font-size: clamp(1.05rem, 2.4vw, 1.25rem)
-        font-weight: 600
 
 /* Fluid media */
-img, video
+img, video, canvas, svg
     max-width: 100%
     height: auto
 
@@ -211,6 +273,3 @@ img, video
         grid-template-columns: repeat(8, 1fr)
     @media screen and (max-width: $sm)
         grid-template-columns: repeat(4, 1fr)
-
-
-

@@ -1,10 +1,13 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { forkJoin } from 'rxjs';
 import { FaersServiceService } from '../faers-service.service';
 declare const google: any;
 
 
 @Component({
   selector: 'app-fda-statistics',
+  imports: [CommonModule],
   templateUrl: './fda-statistics.component.html',
   styleUrls: ['./fda-statistics.component.sass']
 })
@@ -32,7 +35,7 @@ export class FdaStatisticsComponent implements OnInit, AfterViewInit {
     'venlafaxine'
   ];
 
-  constructor(public service: FaersServiceService) {
+  constructor(public service: FaersServiceService, private cdr: ChangeDetectorRef) {
 
   }
 
@@ -72,20 +75,18 @@ export class FdaStatisticsComponent implements OnInit, AfterViewInit {
     const suicide$ = this.service.getYearlyCountsForTermAcrossDrugs('Completed Suicide', this.violentDrugs);
     const homicide$ = this.service.getYearlyCountsForTermAcrossDrugs('Homicide', this.violentDrugs);
 
-    import('rxjs').then(rx => {
-      const { forkJoin } = rx;
-      forkJoin([
-        violence$, suicide$, homicide$,
-        this.service.getViolenceAndSuicideCountsByDrug(this.violentDrugs),
-        this.loadDailyViolenceByDrug()
-      ]).subscribe({
-        next: ([violenceByYear, suicideByYear, homicideByYear, totalsByDrug, dailyByDrug]) => {
-          this.drawBarChart(totalsByDrug as Array<{ drug: string, violence: number, suicide: number }>);
-          this.drawChart(violenceByYear as Record<string, number>, suicideByYear as Record<string, number>, homicideByYear as Record<string, number>);
-          this.drawScatterChartByDrug(dailyByDrug as Array<{ drug: string, points: Array<{ date: Date, count: number }> }>);
-        },
-        error: (err) => console.error('Error loading yearly chart data', err)
-      });
+    forkJoin([
+      violence$, suicide$, homicide$,
+      this.service.getViolenceAndSuicideCountsByDrug(this.violentDrugs),
+      this.loadDailyViolenceByDrug()
+    ]).subscribe({
+      next: ([violenceByYear, suicideByYear, homicideByYear, totalsByDrug, dailyByDrug]) => {
+        this.drawBarChart(totalsByDrug as Array<{ drug: string, violence: number, suicide: number }>);
+        this.drawChart(violenceByYear as Record<string, number>, suicideByYear as Record<string, number>, homicideByYear as Record<string, number>);
+        this.drawScatterChartByDrug(dailyByDrug as Array<{ drug: string, points: Array<{ date: Date, count: number }> }>);
+        this.cdr.markForCheck();
+      },
+      error: (err) => console.error('Error loading yearly chart data', err)
     });
   }
 
@@ -214,17 +215,14 @@ export class FdaStatisticsComponent implements OnInit, AfterViewInit {
       return pts;
     };
 
-    return import('rxjs').then(rx => {
-      const { forkJoin } = rx;
-      const streams = this.violentDrugs.map(drug => this.service.getDailyCountsSumForTerms(drug, this.violentTerms));
-      return new Promise<Array<{ drug: string, points: Array<{ date: Date, count: number }> }>>((resolve) => {
-        forkJoin(streams).subscribe({
-          next: (arr) => {
-            const out = this.violentDrugs.map((drug, idx) => ({ drug, points: buildPoints(arr[idx] as Record<string, number>) }));
-            resolve(out);
-          },
-          error: () => resolve([])
-        });
+    const streams = this.violentDrugs.map(drug => this.service.getDailyCountsSumForTerms(drug, this.violentTerms));
+    return new Promise<Array<{ drug: string, points: Array<{ date: Date, count: number }> }>>((resolve) => {
+      forkJoin(streams).subscribe({
+        next: (arr) => {
+          const out = this.violentDrugs.map((drug, idx) => ({ drug, points: buildPoints(arr[idx] as Record<string, number>) }));
+          resolve(out);
+        },
+        error: () => resolve([])
       });
     });
   }

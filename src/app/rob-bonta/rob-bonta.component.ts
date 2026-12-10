@@ -1,9 +1,12 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { FaersServiceService } from 'src/app/faers-service.service';
+import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { forkJoin } from 'rxjs';
+import { FaersServiceService } from '../faers-service.service';
 declare const google: any;
 
 @Component({
   selector: 'app-rob-bonta',
+  imports: [CommonModule],
   templateUrl: './rob-bonta.component.html',
   styleUrls: ['./rob-bonta.component.sass']
 })
@@ -48,7 +51,7 @@ export class RobBontaComponent implements OnInit, AfterViewInit {
     venlafaxine: 'Effexor'
   };
 
-  constructor(public faersService: FaersServiceService) { }
+  constructor(public faersService: FaersServiceService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.computeDelta();
@@ -97,10 +100,12 @@ export class RobBontaComponent implements OnInit, AfterViewInit {
           });
           return { drug: item.drug, counts, total };
         });
+        this.cdr.markForCheck();
       },
       error: (err: any) => {
         console.error('Failed loading FAERS violent counts', err);
         this.violentSummary = [];
+        this.cdr.markForCheck();
       }
     });
   }
@@ -140,15 +145,13 @@ export class RobBontaComponent implements OnInit, AfterViewInit {
     const homicide$ = this.faersService.getYearlyCountsForTermAcrossDrugs('Homicide', drugs);
 
     // Combine and draw
-    import('rxjs').then(rx => {
-      const { forkJoin } = rx;
-      forkJoin([violence$, suicide$, homicide$]).subscribe({
-        next: (res: unknown) => {
-          const [vMap, sMap, hMap] = res as [Record<string, number>, Record<string, number>, Record<string, number>];
-          this.drawChart(vMap, sMap, hMap);
-        },
-        error: (err: any) => console.error('Error loading yearly chart data', err)
-      });
+    forkJoin([violence$, suicide$, homicide$]).subscribe({
+      next: (res: unknown) => {
+        const [vMap, sMap, hMap] = res as [Record<string, number>, Record<string, number>, Record<string, number>];
+        this.drawChart(vMap, sMap, hMap);
+        this.cdr.markForCheck();
+      },
+      error: (err: any) => console.error('Error loading yearly chart data', err)
     });
   }
 

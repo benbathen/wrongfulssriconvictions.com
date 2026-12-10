@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-judicial-misconduct',
@@ -14,7 +14,7 @@ export class JudicialMisconductComponent implements OnInit {
   mailtoShare = '';
   copied = false;
 
-  constructor() { }
+  constructor(private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.pageUrl = window.location.href;
@@ -26,15 +26,18 @@ export class JudicialMisconductComponent implements OnInit {
   }
 
   copyLink(): void {
-    if (navigator && (navigator as any).clipboard && (navigator as any).clipboard.writeText) {
-      (navigator as any).clipboard.writeText(this.pageUrl).then(() => {
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(this.pageUrl).then(() => {
         this.copied = true;
-        setTimeout(() => (this.copied = false), 1800);
+        this.cdr.markForCheck();
+        setTimeout(() => {
+          this.copied = false;
+          this.cdr.markForCheck();
+        }, 1800);
       }).catch(() => {
-        alert('Could not copy link to clipboard.');
+        console.warn('Could not copy link to clipboard.');
       });
     } else {
-      // fallback
       try {
         const dummy = document.createElement('input');
         document.body.appendChild(dummy);
@@ -43,9 +46,13 @@ export class JudicialMisconductComponent implements OnInit {
         document.execCommand('copy');
         document.body.removeChild(dummy);
         this.copied = true;
-        setTimeout(() => (this.copied = false), 1800);
-      } catch (e) {
-        alert('Copy not supported in this browser.');
+        this.cdr.markForCheck();
+        setTimeout(() => {
+          this.copied = false;
+          this.cdr.markForCheck();
+        }, 1800);
+      } catch {
+        console.warn('Copy not supported in this browser.');
       }
     }
   }

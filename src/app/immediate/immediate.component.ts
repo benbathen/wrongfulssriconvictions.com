@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-immediate',
+  imports: [RouterModule],
   templateUrl: './immediate.component.html',
   styleUrls: ['./immediate.component.sass']
 })

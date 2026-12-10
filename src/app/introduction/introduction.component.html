@@ -9,27 +9,27 @@
                 <p>Join our community to receive updates about wrongful SSRI convictions and help raise awareness about
                     medication-induced violence.</p>
 
-                <form #subscribeForm="ngForm" (ngSubmit)="submitForm()">
+                <form [formGroup]="subscribeForm" (ngSubmit)="submitForm()">
                     <div class="form-group">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" [(ngModel)]="userInfo.name" required
+                        <input type="text" id="name" formControlName="name"
                             placeholder="Enter your name" />
                     </div>
 
                     <div class="form-group">
                         <label for="location">Location</label>
-                        <input type="text" id="location" name="location" [(ngModel)]="userInfo.location" required
+                        <input type="text" id="location" formControlName="location"
                             placeholder="City, State or Country" />
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" [(ngModel)]="userInfo.email" required email
+                        <input type="email" id="email" formControlName="email"
                             placeholder="your.email@example.com" />
                     </div>
 
                     <div class="form-actions">
-                        <button type="submit" class="btn-submit" [disabled]="!subscribeForm.form.valid">Submit</button>
+                        <button type="submit" class="btn-submit" [disabled]="subscribeForm.invalid">Submit</button>
                         <button type="button" class="btn-cancel" (click)="closeModal()">No Thanks</button>
                     </div>
 
@@ -225,7 +225,7 @@
 
     <div class="grid-container center">
         <img class="grid-item" src="/assets/images/CallYourHealthcarePractitionerRightAway_small.jpg"
-            tooltip="The FDA approved medication guide specifically instructs patients to call their healthcare practitioner right away, that means the healthcare practitioner who told you to take the antidepressant, not the guy who squeezes your nuts on an annual basis" />
+            matTooltip="The FDA approved medication guide specifically instructs patients to call their healthcare practitioner right away, that means the healthcare practitioner who told you to take the antidepressant, not the guy who squeezes your nuts on an annual basis" />
         <object data="/assets/pdf/Lexapro_Medication_Guide.pdf" type="application/pdf" class="grid-item pdf"
             style="width:100%; height:100%"></object>
     </div>

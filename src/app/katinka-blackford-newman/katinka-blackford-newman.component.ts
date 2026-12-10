@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { PdfViewerComponent } from 'ng2-pdf-viewer';
 import { FaersServiceService } from '../faers-service.service';
 
 @Component({
   selector: 'app-katinka-blackford-newman',
+  imports: [PdfViewerComponent],
   templateUrl: './katinka-blackford-newman.component.html',
   styleUrls: ['./katinka-blackford-newman.component.sass']
 })

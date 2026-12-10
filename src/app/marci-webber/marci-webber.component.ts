@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FaersServiceService } from '../faers-service.service';
 import { RegulatorStatsService, RegulatorCountsRecord } from '../regulator-stats.service';
 import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-marci-webber',
+  imports: [CommonModule],
   templateUrl: './marci-webber.component.html',
   styleUrls: ['./marci-webber.component.sass']
 })

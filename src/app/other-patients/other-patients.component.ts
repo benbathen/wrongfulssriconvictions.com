@@ -1,8 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { PdfViewerComponent } from 'ng2-pdf-viewer';
 
 @Component({
   selector: 'app-other-patients',
+  imports: [CommonModule, MatTooltipModule, PdfViewerComponent],
   templateUrl: './other-patients.component.html',
   styleUrls: ['./other-patients.component.sass']
 })
@@ -19,7 +23,7 @@ export class OtherPatientsComponent implements OnInit {
   private observer?: IntersectionObserver;
   showIntro = false;
 
-  constructor(private route: ActivatedRoute) { }
+  constructor(private route: ActivatedRoute, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     const ids = ['joubran','clancy','wenke','carmichael','pittman','danysh','demeniuk','richardson','ramos','crespi','lanza','lindsay','yates','jacobs', 'holmes', 'hoffman'];
@@ -30,6 +34,7 @@ export class OtherPatientsComponent implements OnInit {
         this.patient = frag;
         this.activeSection = frag;
         this.showIntro = false;
+        this.cdr.markForCheck();
       }
     });
     const options: IntersectionObserverInit = { root: null, rootMargin: '0px 0px -60% 0px', threshold: 0.1 };
@@ -38,6 +43,7 @@ export class OtherPatientsComponent implements OnInit {
         const id = entry.target.id;
         if (entry.isIntersecting) {
           this.activeSection = id;
+          this.cdr.markForCheck();
         }
       });
     }, options);

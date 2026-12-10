@@ -189,16 +189,33 @@ img
     margin: 12px 0
 
 @media screen and (max-width: $small)
+    .faers-article.container
+        width: calc(100% - 1rem)
+        padding: 1rem 0.85rem
+        margin: 0.75rem auto
+
+    .stats-callout
+        max-width: 100%
+        width: 100%
+
+    .chart-section .chart-container
+        height: clamp(260px, 60vw, 380px)
+
     .faers-content
         flex-direction: column
         gap: 12px
+        padding: 8px
 
     .lexapro-statistics
         flex: 0 0 auto
         width: 100% !important
         font-size: 16px
 
+    .faers-description
+        font-size: 16px
+
     .text
-        font-size: 18px
+        font-size: 16px
         line-height: 1.6
+
 

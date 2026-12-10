@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PdfViewerComponent } from 'ng2-pdf-viewer';
 
 @Component({
   selector: 'app-fda-detailed-reports',
+  imports: [CommonModule, PdfViewerComponent],
   templateUrl: './fda-detailed-reports.component.html',
   styleUrls: ['./fda-detailed-reports.component.sass']
 })

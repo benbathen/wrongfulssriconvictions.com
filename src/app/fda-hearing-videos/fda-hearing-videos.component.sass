@@ -120,15 +120,45 @@ li
 // Reduce embedded video size when floated
 video.float-left,
 video.float-right
-    width: 320px
+    width: min(320px, 100%)
+    max-width: 100%
     height: auto
 
 .ssri-chart-container
   width: 100%
-  min-width: 320px
-  height: 220px
-  min-height: 220px
+  min-width: 0
+  height: clamp(200px, 45vw, 260px)
+  min-height: 200px
   margin-top: 10px
   background: #fff
   border: 1px solid #eee
+
+@media (max-width: 768px)
+  .fda-hearing-videos-article
+    width: calc(100% - 1.25rem)
+    margin: 1rem auto
+    padding: 1.25rem 1rem
+    border-radius: 10px
+    font-size: 1rem
+    line-height: 1.65
+
+    h1
+      font-size: clamp(1.4rem, 5.2vw, 1.9rem)
+      margin-bottom: 1.25rem
+
+    h2
+      font-size: clamp(1.15rem, 4vw, 1.3rem)
+      margin: 1.5rem 0 0.75rem
+
+  video,
+  .video-float-left,
+  .video-float-right,
+  video.float-left,
+  video.float-right
+    float: none !important
+    width: 100% !important
+    max-width: 100% !important
+    margin: 1rem auto !important
+    display: block
+
 
