@@ -1,57 +1,358 @@
 <section class="introduction-article scientific-research-article">
+  <header class="page-header">
+    <div class="header-top-row">
+      <div class="page-kicker">
+        <span>Peer-Reviewed Archive</span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <span class="num">{{ totalStudyCount }} Studies &amp; Reports</span>
+      </div>
 
-    <div class="donate"><a class="btn btn-accent" href="https://gofund.me/996dab80" target="_blank" rel="noopener">DONATE</a></div>
+      <a
+        class="donate-cta"
+        href="https://gofund.me/996dab80"
+        target="_blank"
+        rel="noopener noreferrer">
+        <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+        <span>Donate</span>
+      </a>
+    </div>
 
     <h1>Scientific Research</h1>
+    <p class="deck">
+      Key peer-reviewed studies, pharmacovigilance analyses, and forensic reviews documenting
+      antidepressant-related adverse events, akathisia, and medication-induced violence.
+    </p>
+  </header>
 
-    <p class="lead">Key peer-reviewed studies and reports about antidepressant-related adverse events, akathisia, and medication-induced violence.</p>
-
-    <div class="video-row">
-        <iframe width="1280" height="720" class="video" src="https://www.youtube.com/embed/Us5zdXQ1JOM"
-                title="YouTube video player" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
+  <!-- Featured Video Testimony -->
+  <section class="research-section video-section" aria-labelledby="testimony-heading">
+    <div class="section-heading-row">
+      <h2 id="testimony-heading">Featured Expert Testimony</h2>
+      <span class="section-meta">Video Evidence &middot; Dr. Joseph Glenmullen</span>
     </div>
 
-    <div class="paper-list">
-        <div class="headline"><a
-                        href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0015337">Prescription Drugs
-                        Associated with Reports of Violence Towards Others — Thomas J. Moore, Joseph Glenmullen, Curt D. Furberg</a></div>
-        <p>On December 15, 2010, Dr. Joseph Glenmullen and colleagues published an analysis using FAERS data to identify drugs associated with reports of violence.</p>
-        <object data="/assets/pdf/scientific_research_studies/GlenmullenPlosOneReport.PDF" type="application/pdf" class="pdf"></object>
+    <figure class="video-figure">
+      <div class="video-frame">
+        <iframe
+          class="video-embed"
+          src="https://www.youtube.com/embed/Us5zdXQ1JOM"
+          title="Dr. Joseph Glenmullen Antidepressant Testimony"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <figcaption>
+        Dr. Joseph Glenmullen, psychiatrist and co-author of the 2010 PLOS ONE FAERS violence study,
+        discusses antidepressant-induced adverse behavioral reactions.
+      </figcaption>
+    </figure>
+  </section>
 
-        <div class="headline"><a href="https://breggin.com/intoxication-anosognosia-medication-spellbinding/">Medication Spellbinding — Peter Breggin</a></div>
-        <p>Dr. Peter Breggin explains why patients often cannot recognize medication-induced changes in their own behavior.</p>
-        <object data="/assets/pdf/scientific_research_studies/Breggin_Medication_Spellbinding.pdf" type="application/pdf" class="pdf"></object>
+  <!-- Landmark Featured Studies -->
+  <section class="research-section landmark-section" aria-labelledby="landmark-heading">
+    <div class="section-heading-row">
+      <h2 id="landmark-heading">Landmark Publications</h2>
+      <span class="section-meta">3 Foundational Studies</span>
+    </div>
 
-        <div class="headline"><a href="https://pubmed.ncbi.nlm.nih.gov/11235925/">Praeda 2001 — Antidepressant-associated psychosis</a></div>
-        <p>Somewhere between 8% and 11% of patients admitted to psychiatric hospitals are admitted due to antidepressant-associated mania and acute psychosis.</p>
-        <object data="/assets/pdf/scientific_research_studies/Preda-2001-antidepres-assoc-mania-psychosis.pdf" type="application/pdf" class="pdf"></object>
+    <div class="landmark-list">
+      @for (study of featuredStudies; track study.id; let idx = $index) {
+        <article class="landmark-item" [class.is-active]="selectedStudy().id === study.id">
+          <div class="landmark-index num" aria-hidden="true">0{{ idx + 1 }}</div>
 
-        <!-- Additional papers -->
-        <div class="multiple-papers">
-            <pdf-viewer class="pdf" src="/assets/pdf/scientific_research_studies/antidepressant-induced-akathisia.pdf"></pdf-viewer>
-            <pdf-viewer class="pdf" src="/assets/pdf/scientific_research_studies/Artikel Lareb.pdf"></pdf-viewer>
-            <object data="/assets/pdf/scientific_research_studies/bmj.i65.full.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Corporate-crime-long-version.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/CYP450_Akathisia_UniversityOfDenver.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/FrenchPharmacovigilenceStudy.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Gesellschaft.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Healy1998.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/JohnMarshallReview.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/JournalOfForensicMedicine.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Lovheim2011.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Max-Planck-Gesellschaft.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/medicallyInducedTremor.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Murder_Minors_Selective_Serotonin_Reuptake_Inhibitors.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/NordicChraneStudyAntidepressantViolence.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Prozac_And_Crime_Who_Is_The_Victim.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/raising questions about antidepressants .pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/S.EikelenboomCYP450.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/suicidality_and_aggression_during_antidepressant_treatment.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/TorrentsLosartanManufacturingPlantHadNumerousIssues.pdf" type="application/pdf" class="pdf"></object>
-            <object data="/assets/pdf/scientific_research_studies/Yassa.pdf" type="application/pdf" class="pdf"></object>
+          <div class="landmark-body">
+            <div class="study-meta">
+              <span>{{ study.source }}</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span class="num">{{ study.year }}</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span class="num">{{ study.pages }} pages</span>
+            </div>
+
+            <h3 class="study-title">
+              @if (study.externalUrl) {
+                <a [href]="study.externalUrl" target="_blank" rel="noopener noreferrer">
+                  {{ study.title }}
+                </a>
+              } @else {
+                <span>{{ study.title }}</span>
+              }
+            </h3>
+
+            <p class="study-authors">{{ study.authors }}</p>
+            <p class="study-summary">{{ study.summary }}</p>
+
+            <div class="study-actions">
+              <button
+                type="button"
+                class="action-btn action-primary"
+                (click)="selectStudy(study, true)">
+                <mat-icon aria-hidden="true">menu_book</mat-icon>
+                <span>{{ selectedStudy().id === study.id ? 'Viewing Below' : 'Read PDF' }}</span>
+              </button>
+
+              @if (study.externalUrl) {
+                <a
+                  class="action-btn action-secondary"
+                  [href]="study.externalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <mat-icon aria-hidden="true">open_in_new</mat-icon>
+                  <span>{{ study.externalLabel || 'Publisher' }}</span>
+                </a>
+              }
+
+              <a
+                class="action-btn action-ghost"
+                [href]="encodePdfUrl(study.pdfPath)"
+                target="_blank"
+                rel="noopener noreferrer">
+                <mat-icon aria-hidden="true">download</mat-icon>
+                <span>Open File</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Unified On-Page Document Reader -->
+  <section
+    #documentReader
+    class="research-section reader-section"
+    aria-labelledby="reader-heading">
+    <div class="section-heading-row">
+      <h2 id="reader-heading">Document Reader</h2>
+      <span class="section-meta">Select any study below to read in place</span>
+    </div>
+
+    <div class="reader-shell">
+      <div class="reader-header">
+        <div class="reader-doc-info">
+          <div class="study-meta">
+            <span>{{ selectedStudy().categoryLabel }}</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span>{{ selectedStudy().source }}</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span class="num">{{ selectedStudy().year }}</span>
+          </div>
+          <h3 class="reader-title">{{ selectedStudy().title }}</h3>
+          <p class="reader-authors">{{ selectedStudy().authors }}</p>
         </div>
+
+        <div class="reader-external-actions">
+          <a
+            class="action-btn action-secondary"
+            [href]="selectedPdfSrc()"
+            target="_blank"
+            rel="noopener noreferrer">
+            <mat-icon aria-hidden="true">open_in_new</mat-icon>
+            <span>Full Screen</span>
+          </a>
+          <a
+            class="action-btn action-ghost"
+            [href]="selectedPdfSrc()"
+            download>
+            <mat-icon aria-hidden="true">download</mat-icon>
+            <span>Download</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reader-toolbar" role="toolbar" aria-label="PDF document controls">
+        <div class="toolbar-group">
+          <button
+            type="button"
+            class="icon-btn"
+            aria-label="Previous page"
+            [disabled]="currentPage() <= 1"
+            (click)="prevPage()">
+            <mat-icon aria-hidden="true">chevron_left</mat-icon>
+          </button>
+
+          <span class="page-indicator num">
+            Page {{ currentPage() }} of {{ totalPages() }}
+          </span>
+
+          <button
+            type="button"
+            class="icon-btn"
+            aria-label="Next page"
+            [disabled]="currentPage() >= totalPages()"
+            (click)="nextPage()">
+            <mat-icon aria-hidden="true">chevron_right</mat-icon>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button
+            type="button"
+            class="icon-btn"
+            aria-label="Zoom out"
+            [disabled]="zoom() <= 0.6"
+            (click)="zoomOut()">
+            <mat-icon aria-hidden="true">remove</mat-icon>
+          </button>
+
+          <button
+            type="button"
+            class="zoom-reset num"
+            aria-label="Reset zoom to 100 percent"
+            (click)="resetZoom()">
+            {{ zoomPercent() }}%
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            aria-label="Zoom in"
+            [disabled]="zoom() >= 1.75"
+            (click)="zoomIn()">
+            <mat-icon aria-hidden="true">add</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-stage">
+        @if (pdfLoading()) {
+          <div class="reader-status" role="status">
+            <mat-icon class="spin" aria-hidden="true">autorenew</mat-icon>
+            <span>Loading PDF document...</span>
+          </div>
+        }
+
+        @if (pdfError()) {
+          <div class="reader-status reader-error" role="alert">
+            <mat-icon aria-hidden="true">error_outline</mat-icon>
+            <p>Unable to render this PDF inline. Open the document directly instead.</p>
+            <a
+              class="action-btn action-primary"
+              [href]="selectedPdfSrc()"
+              target="_blank"
+              rel="noopener noreferrer">
+              <mat-icon aria-hidden="true">open_in_new</mat-icon>
+              <span>Open PDF Document</span>
+            </a>
+          </div>
+        } @else {
+          <pdf-viewer
+            class="reader-pdf"
+            [src]="selectedPdfSrc()"
+            [page]="currentPage()"
+            [zoom]="zoom()"
+            [original-size]="false"
+            [fit-to-page]="true"
+            [show-all]="false"
+            [render-text]="true"
+            [autoresize]="true"
+            (after-load-complete)="onPdfLoaded($event)"
+            (error)="onPdfError()"
+            (pageChange)="onPageChange($event)">
+          </pdf-viewer>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Filterable Research Archive -->
+  <section class="research-section archive-section" aria-labelledby="archive-heading">
+    <div class="section-heading-row">
+      <h2 id="archive-heading">Complete Research Archive</h2>
+      <span class="section-meta num">
+        Showing {{ filteredStudies().length }} of {{ totalStudyCount }} documents
+      </span>
     </div>
 
+    <div class="archive-controls">
+      <div class="category-tabs" role="tablist" aria-label="Filter studies by topic">
+        @for (cat of categories; track cat.key) {
+          <button
+            type="button"
+            role="tab"
+            class="category-tab"
+            [class.active]="selectedCategory() === cat.key"
+            [attr.aria-selected]="selectedCategory() === cat.key"
+            (click)="setCategory(cat.key)">
+            <span>{{ cat.label }}</span>
+            <span class="tab-count num">{{ cat.count }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="search-field">
+        <mat-icon class="search-icon" aria-hidden="true">search</mat-icon>
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search title, author, or journal..."
+          aria-label="Search research archive"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)" />
+        @if (searchQuery()) {
+          <button
+            type="button"
+            class="search-clear"
+            aria-label="Clear search"
+            (click)="clearFilters()">
+            <mat-icon aria-hidden="true">close</mat-icon>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (filteredStudies().length === 0) {
+      <div class="empty-state">
+        <p>No studies matched "{{ searchQuery() }}" in this category.</p>
+        <button type="button" class="action-btn action-secondary" (click)="clearFilters()">
+          <mat-icon aria-hidden="true">refresh</mat-icon>
+          <span>Reset Filters</span>
+        </button>
+      </div>
+    } @else {
+      <div class="archive-list">
+        @for (study of filteredStudies(); track study.id) {
+          <article class="archive-row" [class.is-active]="selectedStudy().id === study.id">
+            <div class="archive-row-main">
+              <div class="study-meta">
+                <span>{{ study.categoryLabel }}</span>
+                <span class="sep" aria-hidden="true">&middot;</span>
+                <span>{{ study.source }}</span>
+                <span class="sep" aria-hidden="true">&middot;</span>
+                <span class="num">{{ study.year }}</span>
+                <span class="sep" aria-hidden="true">&middot;</span>
+                <span class="num">{{ study.pages }} pp.</span>
+              </div>
+
+              <h3 class="archive-title">{{ study.title }}</h3>
+              <p class="archive-authors">{{ study.authors }}</p>
+              <p class="archive-summary">{{ study.summary }}</p>
+            </div>
+
+            <div class="archive-row-actions">
+              <button
+                type="button"
+                class="action-btn"
+                [class.action-primary]="selectedStudy().id !== study.id"
+                [class.action-active]="selectedStudy().id === study.id"
+                (click)="selectStudy(study, true)">
+                <mat-icon aria-hidden="true">menu_book</mat-icon>
+                <span>{{ selectedStudy().id === study.id ? 'Reading' : 'Read PDF' }}</span>
+              </button>
+
+              <a
+                class="action-btn action-ghost"
+                [href]="encodePdfUrl(study.pdfPath)"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'Open ' + study.title + ' in new tab'">
+                <mat-icon aria-hidden="true">open_in_new</mat-icon>
+                <span>Open</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
 </section>

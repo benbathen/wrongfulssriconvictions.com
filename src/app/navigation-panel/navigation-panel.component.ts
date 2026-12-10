@@ -1,13 +1,69 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit } from '@angular/core';
 import { Route, Router, RouterModule, NavigationStart, NavigationEnd, NavigationError } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { FaersServiceService } from '../faers-service.service';
+
+const MENU_ROUTE_GROUPS: Record<string, string[]> = {
+  litigation: [
+    '/introduction',
+    '/wrongful_convictions',
+    '/ssris-illegal',
+    '/law',
+    '/immediate',
+    '/transcript',
+    '/state-habeas-petition',
+    '/results',
+    '/judicial-analysis'
+  ],
+  evidence: [
+    '/web-poll',
+    '/dna_evidence',
+    '/timeline',
+    '/false_testimony',
+    '/frim',
+    '/judicial-misconduct'
+  ],
+  movements: [
+    '/akathisia',
+    '/tardive-dyskenisia',
+    '/medically_induced_tremor'
+  ],
+  fda: [
+    '/fda-statistics',
+    '/fda-hearing-transcript',
+    '/fda-detailed-reports',
+    '/fda-hearing-videos'
+  ],
+  patients: [
+    '/katinka-blackford-newman',
+    '/marci_webber',
+    '/london-gadd',
+    '/other-patients'
+  ],
+  documentaries: [
+    '/medicating_normal',
+    '/prescription_for_murder',
+    '/interview'
+  ],
+  other: [
+    '/scientific-research',
+    '/links',
+    '/gofundme',
+    '/contact',
+    '/forrest',
+    '/rob-bonta',
+    '/stories',
+    '/comments',
+    '/usvsforest'
+  ]
+};
 
 @Component({
   selector: 'app-navigation-panel',
   imports: [RouterModule, MatIconModule],
   templateUrl: './navigation-panel.component.html',
   styleUrls: ['./navigation-panel.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:click)': 'onDocumentClick($event)',
     '(document:keydown.escape)': 'onEscapeKey()'
@@ -22,6 +78,10 @@ export class NavigationPanelComponent implements OnInit {
   public cell = false;
   public mobileMenuOpen = false;
   public openMenuKey: string | null = null;
+  public activeMenuKey: string | null = 'litigation';
+  public readonly facebookShareUrl =
+    'https://www.facebook.com/sharer/sharer.php?u=' +
+    encodeURIComponent('https://www.wrongfulssriconvictions.com');
 
   constructor(
     private router: Router,
@@ -55,9 +115,14 @@ export class NavigationPanelComponent implements OnInit {
       this.displayRoutes.push(str.replace(/\//g, '').replace(/_/g, ' ').replace(/-/g, ' '));
     }
 
+    this.updateActiveMenu(this.router.url);
+
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.closeAllMenus();
+      }
+      if (event instanceof NavigationEnd) {
+        this.updateActiveMenu(event.urlAfterRedirects);
       }
       if (event instanceof NavigationStart || event instanceof NavigationEnd || event instanceof NavigationError) {
         const index = Math.floor(Math.random() * this.subtitleArray.length);
@@ -67,6 +132,17 @@ export class NavigationPanelComponent implements OnInit {
     });
 
     this.displayRoutes = this.displayRoutes.map((sentence) => this.capitalization(sentence));
+  }
+
+  private updateActiveMenu(url: string) {
+    const cleanPath = (url || '').split('#')[0].split('?')[0] || '/introduction';
+    for (const [key, paths] of Object.entries(MENU_ROUTE_GROUPS)) {
+      if (paths.some((p) => cleanPath === p || cleanPath.startsWith(p + '/'))) {
+        this.activeMenuKey = key;
+        return;
+      }
+    }
+    this.activeMenuKey = null;
   }
 
   onDocumentClick(event: MouseEvent) {
@@ -84,6 +160,7 @@ export class NavigationPanelComponent implements OnInit {
     if (!this.mobileMenuOpen) {
       this.openMenuKey = null;
     }
+    this.cdr.markForCheck();
   }
 
   toggleMenu(key: string, event?: Event) {
@@ -91,28 +168,13 @@ export class NavigationPanelComponent implements OnInit {
       event.stopPropagation();
     }
     this.openMenuKey = this.openMenuKey === key ? null : key;
+    this.cdr.markForCheck();
   }
 
   closeAllMenus() {
     this.mobileMenuOpen = false;
     this.openMenuKey = null;
-  }
-
-  openDonate() {
-    try {
-      window.open('https://gofund.me/7b1c611c', '_blank');
-    } catch (e) {
-      console.error('Failed to open donate link', e);
-    }
-  }
-
-  openShare() {
-    try {
-      const url = encodeURIComponent('http://www.wrongfulssriconvictions.com');
-      window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'width=600,height=400');
-    } catch (e) {
-      console.error('Failed to open share dialog', e);
-    }
+    this.cdr.markForCheck();
   }
 
   capitalization(sentence: string) {

@@ -1,96 +1,106 @@
 <header class="topnav">
     <div class="banner">
-        <a class="logo" routerLink="/" (click)="closeAllMenus()">
-            <img src="../../assets/images/Icons/ssri_logo.png" alt="SSRI logo" />
-            <span class="site-name">wrongfulssriconvictions.com</span>
-        </a>
+        <div class="banner-inner">
+            <a class="logo" routerLink="/introduction" (click)="closeAllMenus()">
+                <span class="logo-mark">
+                    <img src="/assets/images/Icons/ssri_logo.png" alt="Wrongful SSRI Convictions emblem" referrerpolicy="no-referrer" />
+                </span>
+                <span class="site-name">Wrongful SSRI Convictions</span>
+            </a>
 
-        <div class="banner-actions">
-            <button type="button" class="fb-share share-button" aria-label="Share on Facebook" (click)="openShare()">
-                <img src="../../assets/images/Icons/sharing-icon.svg" alt="Share" />
-            </button>
+            <div class="banner-actions">
+                <a
+                    class="share-button"
+                    [href]="facebookShareUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on Facebook">
+                    <mat-icon aria-hidden="true">share</mat-icon>
+                    <span class="share-label">Share</span>
+                </a>
 
-            <button
-                type="button"
-                class="menu-toggle"
-                [attr.aria-expanded]="mobileMenuOpen"
-                aria-controls="main-nav-menu"
-                aria-label="Toggle navigation menu"
-                (click)="toggleMobileMenu()">
-                <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
-                <span class="menu-toggle-label">{{ mobileMenuOpen ? 'Close' : 'Menu' }}</span>
-            </button>
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    [attr.aria-expanded]="mobileMenuOpen"
+                    aria-controls="main-nav-menu"
+                    aria-label="Toggle navigation menu"
+                    (click)="toggleMobileMenu()">
+                    <mat-icon aria-hidden="true">{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+                    <span class="menu-toggle-label">{{ mobileMenuOpen ? 'Close' : 'Menu' }}</span>
+                </button>
+            </div>
         </div>
     </div>
 
     <nav id="main-nav-menu" class="nav-bar" [class.mobile-open]="mobileMenuOpen" aria-label="Primary navigation">
         <div class="topnav-centered">
-            <div class="topMenu" [class.open]="openMenuKey === 'litigation'">
+            <div class="topMenu" [class.open]="openMenuKey === 'litigation'" [class.active-group]="activeMenuKey === 'litigation'">
                 <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'litigation'" (click)="toggleMenu('litigation', $event)">
                     <span>Litigation</span>
-                    <mat-icon class="chevron">expand_more</mat-icon>
+                    <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/introduction" (click)="closeAllMenus()">Introduction</a>
-                    <a class="link" routerLink="/ssris-illegal" (click)="closeAllMenus()">SSRIs Illegal</a>
-                    <a class="link" routerLink="/law" (click)="closeAllMenus()">Law</a>
-                    <a class="link" routerLink="/immediate" (click)="closeAllMenus()">Immediate</a>
-                    <a class="link" routerLink="/transcript" (click)="closeAllMenus()">Trial Transcript</a>
-                    <a class="link" routerLink="/state-habeas-petition" (click)="closeAllMenus()">State Habeas Petition</a>
-                    <a class="link" routerLink="/results" (click)="closeAllMenus()">Results</a>
-                    <a class="link" routerLink="/judicial-analysis" (click)="closeAllMenus()">Judicial Analysis</a>
+                    <a class="link" routerLink="/introduction" routerLinkActive="active-link" (click)="closeAllMenus()">Introduction</a>
+                    <a class="link" routerLink="/ssris-illegal" routerLinkActive="active-link" (click)="closeAllMenus()">SSRIs Illegal</a>
+                    <a class="link" routerLink="/law" routerLinkActive="active-link" (click)="closeAllMenus()">Law</a>
+                    <a class="link" routerLink="/immediate" routerLinkActive="active-link" (click)="closeAllMenus()">Immediate</a>
+                    <a class="link" routerLink="/transcript" routerLinkActive="active-link" (click)="closeAllMenus()">Trial Transcript</a>
+                    <a class="link" routerLink="/state-habeas-petition" routerLinkActive="active-link" (click)="closeAllMenus()">State Habeas Petition</a>
+                    <a class="link" routerLink="/results" routerLinkActive="active-link" (click)="closeAllMenus()">Results</a>
+                    <a class="link" routerLink="/judicial-analysis" routerLinkActive="active-link" (click)="closeAllMenus()">Judicial Analysis</a>
                 </div>
             </div>
 
-            <div class="topMenu" [class.open]="openMenuKey === 'evidence'">
+            <div class="topMenu" [class.open]="openMenuKey === 'evidence'" [class.active-group]="activeMenuKey === 'evidence'">
                 <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'evidence'" (click)="toggleMenu('evidence', $event)">
                     <span>Evidence of Innocence</span>
-                    <mat-icon class="chevron">expand_more</mat-icon>
+                    <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/web-poll" (click)="closeAllMenus()">Web Poll</a>
-                    <a class="link" routerLink="/dna_evidence" (click)="closeAllMenus()">DNA Evidence</a>
-                    <a class="link" routerLink="/timeline" (click)="closeAllMenus()">Timeline</a>
-                    <a class="link" routerLink="/false_testimony" (click)="closeAllMenus()">False Testimony</a>
-                    <a class="link" routerLink="/frim" (click)="closeAllMenus()">FRIM</a>
-                    <a class="link" routerLink="/judicial-misconduct" (click)="closeAllMenus()">Judicial Misconduct</a>
+                    <a class="link" routerLink="/web-poll" routerLinkActive="active-link" (click)="closeAllMenus()">Web Poll</a>
+                    <a class="link" routerLink="/dna_evidence" routerLinkActive="active-link" (click)="closeAllMenus()">DNA Evidence</a>
+                    <a class="link" routerLink="/timeline" routerLinkActive="active-link" (click)="closeAllMenus()">Timeline</a>
+                    <a class="link" routerLink="/false_testimony" routerLinkActive="active-link" (click)="closeAllMenus()">False Testimony</a>
+                    <a class="link" routerLink="/frim" routerLinkActive="active-link" (click)="closeAllMenus()">FRIM</a>
+                    <a class="link" routerLink="/judicial-misconduct" routerLinkActive="active-link" (click)="closeAllMenus()">Judicial Misconduct</a>
                 </div>
             </div>
 
-            <div class="topMenu" [class.open]="openMenuKey === 'movements'">
+            <div class="topMenu" [class.open]="openMenuKey === 'movements'" [class.active-group]="activeMenuKey === 'movements'">
                 <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'movements'" (click)="toggleMenu('movements', $event)">
                     <span>Involuntary Movements</span>
-                    <mat-icon class="chevron">expand_more</mat-icon>
+                    <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/akathisia" (click)="closeAllMenus()">Akathisia</a>
-                    <a class="link" routerLink="/tardive-dyskenisia" (click)="closeAllMenus()">Tardive Dyskinesia</a>
-                    <a class="link" routerLink="/medically_induced_tremor" (click)="closeAllMenus()">Medically Induced Tremor</a>
+                    <a class="link" routerLink="/akathisia" routerLinkActive="active-link" (click)="closeAllMenus()">Akathisia</a>
+                    <a class="link" routerLink="/tardive-dyskenisia" routerLinkActive="active-link" (click)="closeAllMenus()">Tardive Dyskinesia</a>
+                    <a class="link" routerLink="/medically_induced_tremor" routerLinkActive="active-link" (click)="closeAllMenus()">Medically Induced Tremor</a>
                 </div>
             </div>
 
-            <div class="topMenu" [class.open]="openMenuKey === 'fda'">
+            <div class="topMenu" [class.open]="openMenuKey === 'fda'" [class.active-group]="activeMenuKey === 'fda'">
                 <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'fda'" (click)="toggleMenu('fda', $event)">
                     <span>FDA</span>
-                    <mat-icon class="chevron">expand_more</mat-icon>
+                    <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/fda-statistics" (click)="closeAllMenus()">FDA Statistics</a>
-                    <a class="link" routerLink="/fda-hearing-transcript" (click)="closeAllMenus()">FDA Hearing Transcript</a>
-                    <a class="link" routerLink="/fda-detailed-reports" (click)="closeAllMenus()">FDA Detailed Reports</a>
-                    <a class="link" routerLink="/fda-hearing-videos" (click)="closeAllMenus()">FDA Hearing Videos</a>
+                    <a class="link" routerLink="/fda-statistics" routerLinkActive="active-link" (click)="closeAllMenus()">FDA Statistics</a>
+                    <a class="link" routerLink="/fda-hearing-transcript" routerLinkActive="active-link" (click)="closeAllMenus()">FDA Hearing Transcript</a>
+                    <a class="link" routerLink="/fda-detailed-reports" routerLinkActive="active-link" (click)="closeAllMenus()">FDA Detailed Reports</a>
+                    <a class="link" routerLink="/fda-hearing-videos" routerLinkActive="active-link" (click)="closeAllMenus()">FDA Hearing Videos</a>
                 </div>
             </div>
 
-            <div class="topMenu" [class.open]="openMenuKey === 'patients'">
+            <div class="topMenu" [class.open]="openMenuKey === 'patients'" [class.active-group]="activeMenuKey === 'patients'">
                 <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'patients'" (click)="toggleMenu('patients', $event)">
                     <span>Patients</span>
-                    <mat-icon class="chevron">expand_more</mat-icon>
+                    <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
-                <div class="submenu">
-                    <a class="link" routerLink="/katinka-blackford-newman" (click)="closeAllMenus()">Katinka Blackford Newman</a>
-                    <a class="link" routerLink="/marci_webber" (click)="closeAllMenus()">Marci Webber</a>
-                    <a class="link" routerLink="/london-gadd" (click)="closeAllMenus()">London Gadd</a>
+                <div class="submenu submenu-wide">
+                    <a class="link" routerLink="/katinka-blackford-newman" routerLinkActive="active-link" (click)="closeAllMenus()">Katinka Blackford Newman</a>
+                    <a class="link" routerLink="/marci_webber" routerLinkActive="active-link" (click)="closeAllMenus()">Marci Webber</a>
+                    <a class="link" routerLink="/london-gadd" routerLinkActive="active-link" (click)="closeAllMenus()">London Gadd</a>
                     <a class="link" routerLink="/other-patients" [fragment]="'joubran'" (click)="closeAllMenus()">Elias Joubran</a>
                     <a class="link" routerLink="/other-patients" [fragment]="'clancy'" (click)="closeAllMenus()">Shane Clancy</a>
                     <a class="link" routerLink="/other-patients" [fragment]="'wenke'" (click)="closeAllMenus()">Laura Wenke</a>
@@ -110,32 +120,32 @@
                 </div>
             </div>
 
-            <div class="topMenu align-right" [class.open]="openMenuKey === 'documentaries'">
+            <div class="topMenu align-right" [class.open]="openMenuKey === 'documentaries'" [class.active-group]="activeMenuKey === 'documentaries'">
                 <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'documentaries'" (click)="toggleMenu('documentaries', $event)">
                     <span>Documentaries</span>
-                    <mat-icon class="chevron">expand_more</mat-icon>
+                    <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/medicating_normal" (click)="closeAllMenus()">Medicating Normal</a>
-                    <a class="link" routerLink="/prescription_for_murder" (click)="closeAllMenus()">Prescription For Murder</a>
-                    <a class="link" routerLink="/interview" (click)="closeAllMenus()">Interview</a>
+                    <a class="link" routerLink="/medicating_normal" routerLinkActive="active-link" (click)="closeAllMenus()">Medicating Normal</a>
+                    <a class="link" routerLink="/prescription_for_murder" routerLinkActive="active-link" (click)="closeAllMenus()">Prescription For Murder</a>
+                    <a class="link" routerLink="/interview" routerLinkActive="active-link" (click)="closeAllMenus()">Interview</a>
                 </div>
             </div>
 
-            <div class="topMenu align-right" [class.open]="openMenuKey === 'other'">
+            <div class="topMenu align-right" [class.open]="openMenuKey === 'other'" [class.active-group]="activeMenuKey === 'other'">
                 <button type="button" class="menu-title" [attr.aria-expanded]="openMenuKey === 'other'" (click)="toggleMenu('other', $event)">
                     <span>Other Topics</span>
-                    <mat-icon class="chevron">expand_more</mat-icon>
+                    <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/scientific-research" (click)="closeAllMenus()">Scientific Research</a>
-                    <a class="link" routerLink="/links" (click)="closeAllMenus()">Links</a>
-                    <a class="link" routerLink="/gofundme" (click)="closeAllMenus()">Gofundme</a>
-                    <a class="link" routerLink="/contact" (click)="closeAllMenus()">Contact</a>
-                    <a class="link" routerLink="/forrest" (click)="closeAllMenus()">Forrest</a>
-                    <a class="link" routerLink="/rob-bonta" (click)="closeAllMenus()">Rob Bonta</a>
-                    <a class="link" routerLink="/stories" (click)="closeAllMenus()">Stories</a>
-                    <a class="link" routerLink="/comments" (click)="closeAllMenus()">Leave a comment</a>
+                    <a class="link" routerLink="/scientific-research" routerLinkActive="active-link" (click)="closeAllMenus()">Scientific Research</a>
+                    <a class="link" routerLink="/gofundme" routerLinkActive="active-link" (click)="closeAllMenus()">GoFundMe</a>
+                    <a class="link" routerLink="/contact" routerLinkActive="active-link" (click)="closeAllMenus()">Contact</a>
+                    <a class="link" routerLink="/forrest" routerLinkActive="active-link" (click)="closeAllMenus()">Forrest</a>
+                    <a class="link" routerLink="/rob-bonta" routerLinkActive="active-link" (click)="closeAllMenus()">Rob Bonta</a>
+                    <a class="link" routerLink="/stories" routerLinkActive="active-link" (click)="closeAllMenus()">Stories</a>
+                    <a class="link" routerLink="/usvsforest" routerLinkActive="active-link" (click)="closeAllMenus()">U.S. v. Forest</a>
+                    <a class="link" routerLink="/comments" routerLinkActive="active-link" (click)="closeAllMenus()">Leave a Comment</a>
                 </div>
             </div>
         </div>
