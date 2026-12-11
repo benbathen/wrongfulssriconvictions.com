@@ -33,7 +33,10 @@
             "inlineStyleLanguage": "sass",
             "assets": [
               "src/assets/favicon.png",
-              "src/assets"
+              "src/assets",
+              "src/robots.txt",
+              "src/sitemap.xml",
+              "src/.htaccess"
             ],
             "styles": [
               "src/custom-theme.scss",

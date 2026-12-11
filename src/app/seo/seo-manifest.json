@@ -1,0 +1,537 @@
+{
+  "siteUrl": "https://www.wrongfulssriconvictions.com",
+  "siteName": "Wrongful SSRI Convictions",
+  "defaultImage": "https://www.wrongfulssriconvictions.com/assets/images/Icons/ssri_logo.png",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Wrongful SSRI Convictions | Antidepressant Violence & Legal Evidence",
+      "description": "Investigating wrongful convictions linked to SSRI antidepressant-induced akathisia, psychosis, and violence—with FDA FAERS data, CYP450 DNA evidence, and peer-reviewed research.",
+      "section": "Litigation",
+      "type": "website",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "summary": "Wrongful SSRI Convictions documents criminal cases, FDA adverse event reports (FAERS), CYP450 pharmacogenetic DNA evidence, and peer-reviewed medical literature examining SSRI antidepressant-induced akathisia, mania, psychosis, and involuntary violence."
+    },
+    {
+      "path": "/ssris-illegal",
+      "title": "Why SSRIs Raise Legal & Safety Questions | Wrongful SSRI Convictions",
+      "description": "Examining clinical trial data, FDA warnings, expert testimony from Dr. David Healy, Dr. Peter Breggin, and Dr. Peter Gøtzsche, and the legal implications of SSRI-induced violence.",
+      "section": "Litigation",
+      "type": "article",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "summary": "Comprehensive analysis of SSRI safety, clinical trial suppression, expert psychiatric perspectives, and legal accountability surrounding antidepressant-induced aggression and suicidality."
+    },
+    {
+      "path": "/law",
+      "title": "California Law & Involuntary Intoxication | Wrongful SSRI Convictions",
+      "description": "Legal analysis of jurisdiction, Penal Code 422, involuntary intoxication, and constitutional due process in prescription SSRI adverse-reaction criminal cases.",
+      "section": "Litigation",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Examination of statutory requirements, territorial jurisdiction, and prescription drug adverse-reaction defenses under California and federal criminal law."
+    },
+    {
+      "path": "/immediate",
+      "title": "The Immediacy Requirement Under PC 422 | Wrongful SSRI Convictions",
+      "description": "Examining the statutory immediacy element of California Penal Code 422 and geographic distance evidence disproving any immediate threat.",
+      "section": "Litigation",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Analysis of the statutory requirement of immediate prospect of execution under California Penal Code 422, supported by travel distance records and contemporaneous emails."
+    },
+    {
+      "path": "/transcript",
+      "title": "Trial Transcript Excerpts & Analysis | Wrongful SSRI Convictions",
+      "description": "Review official court trial transcript excerpts documenting testimony, medical evidence rulings, and key exchanges in the San Diego Superior Court proceedings.",
+      "section": "Litigation",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Official trial transcript records and primary-source court excerpts detailing witness testimony and evidentiary rulings."
+    },
+    {
+      "path": "/state-habeas-petition",
+      "title": "State Habeas Corpus Petition | Wrongful SSRI Convictions",
+      "description": "Read the California state habeas corpus petition detailing Sixth Amendment ineffective assistance of counsel, suppressed CYP450 DNA evidence, and SSRI toxicity.",
+      "section": "Litigation",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Full overview and supporting documentation of the State Habeas Corpus Petition challenging conviction based on Sixth Amendment rights and unpresented pharmacogenetic evidence."
+    },
+    {
+      "path": "/results",
+      "title": "Case Outcomes & Post-Conviction Results | Wrongful SSRI Convictions",
+      "description": "Summary of litigation outcomes, appellate rulings, and the ongoing consequences of judicial refusal to consider SSRI pharmacogenetic evidence.",
+      "section": "Litigation",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Overview of trial, appellate, and habeas proceedings and their practical impact on the case."
+    },
+    {
+      "path": "/judicial-analysis",
+      "title": "Judicial Analysis of Appellate & Trial Rulings | Wrongful SSRI Convictions",
+      "description": "A structured legal review of trial, appellate, and federal habeas rulings concerning antidepressant toxicity, DNA testing, and due process.",
+      "section": "Litigation",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Detailed legal analysis of the decisions issued by the San Diego Superior Court, California Court of Appeal, and U.S. District Court."
+    },
+    {
+      "path": "/web-poll",
+      "title": "Prosecutorial Duties & Public Evidence Review | Wrongful SSRI Convictions",
+      "description": "Review the special ethical duties of prosecutors, primary documentary exhibits, and peer-reviewed antidepressant clinical trial citations.",
+      "section": "Evidence of Innocence",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Examination of prosecutorial obligations to seek justice alongside primary documentary records and medical literature."
+    },
+    {
+      "path": "/dna-evidence",
+      "title": "Exculpatory CYP450 DNA Evidence | Wrongful SSRI Convictions",
+      "description": "Forensic CYP450 pharmacogenetic DNA testing by Dr. Selma Eikelenboom demonstrating impaired SSRI metabolism and heightened toxicity risk.",
+      "section": "Evidence of Innocence",
+      "type": "scholarly",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "summary": "Pharmacogenetic CYP450 DNA evidence showing genetic poor-metabolizer variants that cause toxic SSRI accumulation, akathisia, and severe neuropsychiatric adverse events."
+    },
+    {
+      "path": "/timeline",
+      "title": "Case Chronology & Documentary Timeline | Wrongful SSRI Convictions",
+      "description": "A verified chronological timeline cross-referencing employment records, relocation dates, prescription history, emails, and trial testimony.",
+      "section": "Evidence of Innocence",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Step-by-step documentary chronology of events from 2008 onward, backed by HR letters, phone records, and court transcript citations."
+    },
+    {
+      "path": "/false-testimony",
+      "title": "False Testimony & Impeachment Exhibits | Wrongful SSRI Convictions",
+      "description": "Side-by-side comparison of sworn courtroom testimony against contemporaneous emails, phone records, employment verification, and licensing rules.",
+      "section": "Evidence of Innocence",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Documentary impeachment record comparing trial testimony with primary email correspondence, employment verification, and state telehealth policies."
+    },
+    {
+      "path": "/frim",
+      "title": "FRIM Cell-Tower Map Exhibit Analysis | Wrongful SSRI Convictions",
+      "description": "Examining the disputed cell-tower map exhibit presented at trial alongside conflicting DNA and geographic evidence.",
+      "section": "Evidence of Innocence",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Forensic review of the cell-tower mapping exhibit introduced in San Diego Superior Court."
+    },
+    {
+      "path": "/judicial-misconduct",
+      "title": "Judicial Misconduct Documentation | Wrongful SSRI Convictions",
+      "description": "Primary-source review of courtroom rulings, evidentiary exclusions, and due process concerns documented across trial and post-conviction filings.",
+      "section": "Evidence of Innocence",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Documentation of judicial rulings and procedural issues raised during trial and post-conviction review."
+    },
+    {
+      "path": "/akathisia",
+      "title": "SSRI-Induced Akathisia: Symptoms, Science & Violence Risk",
+      "description": "What is akathisia? Medical evidence, witness statements, and peer-reviewed research on SSRI-induced inner restlessness linked to suicide and violence.",
+      "section": "Involuntary Movements",
+      "type": "scholarly",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "summary": "Medical overview of medication-induced akathisia caused by SSRIs and antipsychotics, including clinical signs, witness documentation, and its established link to violence and suicide."
+    },
+    {
+      "path": "/tardive-dyskinesia",
+      "title": "SSRI-Induced Tardive Dyskinesia | Wrongful SSRI Convictions",
+      "description": "Clinical documentation and peer-reviewed studies examining SSRI antidepressant-induced tardive dyskinesia and extrapyramidal movement disorders.",
+      "section": "Involuntary Movements",
+      "type": "scholarly",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Evidence and medical literature detailing tardive dyskinesia and involuntary movement disorders triggered by selective serotonin reuptake inhibitors."
+    },
+    {
+      "path": "/medically-induced-tremor",
+      "title": "Medically Induced Tremor & SSRI Side Effects | Wrongful SSRI Convictions",
+      "description": "Medical documentation of antidepressant-induced tremor, emotional blunting research, and primary exhibits from court records.",
+      "section": "Involuntary Movements",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Documentation of SSRI-induced tremor, emotional blunting studies, and related primary exhibits."
+    },
+    {
+      "path": "/fda-statistics",
+      "title": "FDA FAERS Antidepressant Adverse Event Statistics",
+      "description": "Interactive FDA FAERS database statistics tracking homicidal ideation, aggression, akathisia, mania, and suicide reports linked to Lexapro and other SSRIs.",
+      "section": "FDA",
+      "type": "scholarly",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "summary": "Live FDA Adverse Event Reporting System (FAERS) queries and statistics showing reported aggression, homicide, akathisia, mania, and suicide cases for SSRI antidepressants."
+    },
+    {
+      "path": "/fda-hearing-transcript",
+      "title": "FDA Antidepressant Safety Hearing Transcripts (1991–2006)",
+      "description": "Read official U.S. FDA Psychopharmacologic Drugs Advisory Committee hearing transcripts from 1991, 2004, and 2006 on SSRI safety, violence, and suicide.",
+      "section": "FDA",
+      "type": "scholarly",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "summary": "Archive of official U.S. Food and Drug Administration public hearing transcripts examining SSRI antidepressant safety, violence, and suicidality."
+    },
+    {
+      "path": "/fda-detailed-reports",
+      "title": "FDA FAERS Detailed Lexapro & SSRI Case Reports",
+      "description": "Browse FOIA-obtained FDA Adverse Event Reporting System (FAERS) detailed narrative reports documenting severe neuropsychiatric reactions to escitalopram and SSRIs.",
+      "section": "FDA",
+      "type": "scholarly",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "summary": "FOIA-released FDA FAERS detailed adverse event narratives documenting severe behavioral, suicidal, and violent reactions to Lexapro and other SSRIs."
+    },
+    {
+      "path": "/fda-hearing-videos",
+      "title": "FDA SSRI Safety Hearing Testimony Videos",
+      "description": "Watch public testimony videos from U.S. FDA advisory committee hearings where families and physicians testified on SSRI-induced violence and suicide.",
+      "section": "FDA",
+      "type": "video",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Video archive of sworn family and expert testimonies presented at U.S. FDA hearings on the safety of SSRI antidepressants."
+    },
+    {
+      "path": "/katinka-blackford-newman",
+      "title": "Katinka Blackford Newman | SSRI-Induced Psychosis Case Study",
+      "description": "The documented case of Katinka Blackford Newman and her recovery after severe escitalopram-induced psychosis and akathisia.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case profile of Katinka Blackford Newman detailing SSRI-induced psychosis, akathisia, and subsequent advocacy documented in The Pill That Steals Lives."
+    },
+    {
+      "path": "/marci-webber",
+      "title": "Marci Webber | SSRI Adverse Reaction Case Study",
+      "description": "Case documentation examining Marci Webber's psychiatric medication history, SSRI-induced psychosis, and legal proceedings.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Detailed case file on Marci Webber examining antidepressant neurotoxicity and criminal justice outcomes."
+    },
+    {
+      "path": "/london-gadd",
+      "title": "London Gadd | SSRI Antidepressant Tragedy Case Study",
+      "description": "Documenting the case of London Gadd and the severe psychiatric adverse effects associated with antidepressant treatment.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case record examining London Gadd and antidepressant-associated neuropsychiatric harm."
+    },
+    {
+      "path": "/other-patients",
+      "title": "SSRI Patient Case Studies Directory | Wrongful SSRI Convictions",
+      "description": "Explore 16 documented cases of SSRI antidepressant-induced akathisia, psychosis, and violence—including court records, declarations, and FDA testimony.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "summary": "Directory of 16 documented patient cases involving Prozac, Paxil, Zoloft, Celexa, Lexapro, and Effexor adverse neuropsychiatric reactions."
+    },
+    {
+      "path": "/patients/elias-joubran",
+      "title": "Elias Joubran — Lexapro SSRI Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of Elias Joubran (Jacksonville, Alabama, December 2015) involving generic Lexapro (escitalopram) adverse neuropsychiatric effects.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Documented case profile of Elias Joubran involving generic escitalopram (Lexapro) in Jacksonville, Alabama, December 2015."
+    },
+    {
+      "path": "/patients/shane-clancy",
+      "title": "Shane Clancy — Celexa / Citalopram Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of Shane Clancy (Bray, Ireland, August 2009) following a prescription for Celexa/Cipramil (citalopram) and subsequent inquest testimony.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case record of Shane Clancy in Bray, Ireland (August 2009) examining acute behavioral toxicity after starting citalopram."
+    },
+    {
+      "path": "/patients/laura-wenke",
+      "title": "Laura Wenke — Psychiatric Medication Case Study | Wrongful SSRI Convictions",
+      "description": "Case summary of Laura Wenke (California, September 2011) documenting psychiatric medication adverse effects and legal proceedings.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Documented California case file of Laura Wenke (September 2011) involving psychiatric medication adverse effects."
+    },
+    {
+      "path": "/patients/david-carmichael",
+      "title": "David Carmichael — Paxil (Paroxetine) Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of David Carmichael (Ontario, Canada, July 2004), acquitted as not criminally responsible due to Paxil-induced psychosis and akathisia.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case profile of David Carmichael in Ontario, Canada (July 2004), examining Paxil (paroxetine)-induced psychosis and the court's findings."
+    },
+    {
+      "path": "/patients/christopher-pittman",
+      "title": "Christopher Pittman — Paxil & Zoloft Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of 12-year-old Christopher Pittman (South Carolina, November 2001) prescribed Paxil and Zoloft, including akathisia and involuntary intoxication evidence.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Landmark case file on Christopher Pittman (Chester County, South Carolina, November 2001) after switching from Paxil to Zoloft."
+    },
+    {
+      "path": "/patients/kurt-danysh",
+      "title": "Kurt Danysh — Prozac Sworn Declaration | Wrongful SSRI Convictions",
+      "description": "Read Kurt Danysh's sworn federal court declaration describing severe Prozac (fluoxetine)-induced akathisia, depersonalization, and impulsive violence.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Primary-source sworn declaration of Kurt Danysh detailing his acute adverse neuropsychiatric reaction to Prozac (fluoxetine)."
+    },
+    {
+      "path": "/patients/leslie-demeniuk",
+      "title": "Leslie Demeniuk — Zoloft & Paxil Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of Leslie Demeniuk (Ponte Vedra Beach, Florida, March 2001) involving Zoloft and Paxil antidepressant toxicity and appellate rulings.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Case profile of Leslie Demeniuk (Florida, March 2001) examining SSRI polypharmacy with Zoloft and Paxil."
+    },
+    {
+      "path": "/patients/kevin-richardson",
+      "title": "Kevin Richardson — Prozac FDA Transcript & Case Study",
+      "description": "Archival FDA hearing transcript excerpt and case summary of Kevin Richardson following unwarned Prozac (fluoxetine) treatment.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Archival FDA hearing transcript exhibit and case summary documenting Kevin Richardson's acute adverse reaction to Prozac (fluoxetine)."
+    },
+    {
+      "path": "/patients/jonathan-ramos",
+      "title": "Jonathan Ramos — SSRI Post-Conviction Case Study | Wrongful SSRI Convictions",
+      "description": "Case profile and post-conviction petition record for Jonathan Ramos examining SSRI antidepressant adverse effects in California.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Post-conviction case documentation for Jonathan Ramos in California involving SSRI antidepressant treatment."
+    },
+    {
+      "path": "/patients/david-crespi",
+      "title": "David Crespi — Prozac Adverse Reaction Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of David Crespi (North Carolina, January 2006) documenting Prozac (fluoxetine) and sleep-medication adverse effects and expert evaluation.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case profile of David Crespi (North Carolina, January 2006) involving Prozac (fluoxetine) and sedative-hypnotic medications."
+    },
+    {
+      "path": "/patients/adam-lanza",
+      "title": "Adam Lanza — Medication & Psychiatry Records | Wrongful SSRI Convictions",
+      "description": "Review of reported Celexa/Lexapro prescribing history and psychiatric records in the Adam Lanza (Newtown, Connecticut, 2012) case.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Case summary reviewing reported psychiatric medication history and records in Newtown, Connecticut (December 2012)."
+    },
+    {
+      "path": "/patients/lindsay-clancy",
+      "title": "Lindsay Clancy — SSRI Polypharmacy Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of Lindsay Clancy (Duxbury, Massachusetts, January 2023) involving Prozac, Zoloft, and intensive psychiatric polypharmacy.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case profile of Lindsay Clancy (Duxbury, Massachusetts, January 2023) examining SSRI and multi-drug psychiatric polypharmacy."
+    },
+    {
+      "path": "/patients/andrea-yates",
+      "title": "Andrea Yates — Effexor & Prozac Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of Andrea Yates (Houston, Texas, June 2001) examining high-dose Effexor (venlafaxine) and antidepressant withdrawal/toxicity.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case study of Andrea Yates (Houston, Texas, June 2001) reviewing Effexor and Prozac prescribing history and appellate reversal."
+    },
+    {
+      "path": "/patients/carolyn-jacobs",
+      "title": "Carolyn Jacobs — SSRI Case Summary | Wrongful SSRI Convictions",
+      "description": "Case summary and documentation examining adverse neuropsychiatric reaction records in the Carolyn Jacobs profile.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Case summary documenting neuropsychiatric adverse reaction records and related correspondence."
+    },
+    {
+      "path": "/patients/james-holmes",
+      "title": "James Holmes — Zoloft & Klonopin Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of James Holmes (Aurora, Colorado, July 2012) reviewing Zoloft (sertraline) dose escalation and Klonopin prescribing records.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Case review of James Holmes (Aurora, Colorado, July 2012) examining rapid Zoloft (sertraline) escalation and clinical records."
+    },
+    {
+      "path": "/patients/jason-hoffman",
+      "title": "Jason Hoffman — Celexa & Effexor Case Study | Wrongful SSRI Convictions",
+      "description": "Case study of Jason Hoffman (El Cajon, California, March 2001) examining Celexa (citalopram) and Effexor (venlafaxine) prescribing history.",
+      "section": "Patients",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Case summary of Jason Hoffman (El Cajon, California, March 2001) involving Celexa and Effexor prescriptions."
+    },
+    {
+      "path": "/medicating-normal",
+      "title": "Medicating Normal Documentary | Wrongful SSRI Convictions",
+      "description": "Overview and resources for the documentary Medicating Normal, exploring psychiatric over-prescribing, antidepressant dependence, and withdrawal harm.",
+      "section": "Documentaries",
+      "type": "video",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Documentary resource highlighting Medicating Normal and patient accounts of psychiatric drug injury and withdrawal."
+    },
+    {
+      "path": "/prescription-for-murder",
+      "title": "BBC Panorama: A Prescription for Murder | Wrongful SSRI Convictions",
+      "description": "Watch BBC Panorama's investigative documentary 'A Prescription for Murder' examining SSRI antidepressants, akathisia, and violence.",
+      "section": "Documentaries",
+      "type": "video",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "BBC Panorama investigative documentary 'A Prescription for Murder' examining clinical evidence linking SSRIs to violence and homicide."
+    },
+    {
+      "path": "/interview",
+      "title": "Recorded Interviews & Commentary | Wrongful SSRI Convictions",
+      "description": "Watch recorded interviews discussing SSRI-induced adverse reactions, pharmacogenetic DNA evidence, and wrongful convictions.",
+      "section": "Documentaries",
+      "type": "video",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Video interviews covering antidepressant safety, legal defense challenges, and DNA pharmacogenetic findings."
+    },
+    {
+      "path": "/scientific-research",
+      "title": "Scientific Research on SSRIs, Akathisia & Violence (20 Studies)",
+      "description": "Searchable library of 20 peer-reviewed medical studies from BMJ, PLOS Medicine, and pharmacogenetics journals linking SSRI antidepressants to akathisia, aggression, and suicide.",
+      "section": "Other Topics",
+      "type": "scholarly",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "summary": "Peer-reviewed archive of 20 scientific studies, including Dr. Joseph Glenmullen's testimony, BMJ meta-analyses, PLOS Medicine violence studies, and CYP450 pharmacogenetic homicide research."
+    },
+    {
+      "path": "/gofundme",
+      "title": "Support the Legal Defense Fund | Wrongful SSRI Convictions",
+      "description": "Support ongoing legal advocacy and public education efforts addressing wrongful convictions tied to SSRI antidepressant adverse reactions.",
+      "section": "Other Topics",
+      "type": "article",
+      "priority": "0.5",
+      "changefreq": "monthly",
+      "summary": "Information on supporting legal defense and awareness efforts for wrongful SSRI convictions."
+    },
+    {
+      "path": "/contact",
+      "title": "Contact & Case Inquiry | Wrongful SSRI Convictions",
+      "description": "Contact Wrongful SSRI Convictions regarding federal habeas proceedings, press inquiries, medical research, or related SSRI legal cases.",
+      "section": "Other Topics",
+      "type": "article",
+      "priority": "0.6",
+      "changefreq": "monthly",
+      "summary": "Contact information and background on federal habeas review and ongoing advocacy for wrongful SSRI convictions."
+    },
+    {
+      "path": "/forrest",
+      "title": "Forest Pharmaceuticals Criminal Plea & Lexapro Settlement",
+      "description": "U.S. Department of Justice criminal plea agreement with Forest Pharmaceuticals regarding obstruction of justice and off-label marketing of Celexa and Lexapro.",
+      "section": "Other Topics",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Summary of the DOJ criminal guilty plea and civil settlement involving Forest Pharmaceuticals, Celexa, and Lexapro."
+    },
+    {
+      "path": "/rob-bonta",
+      "title": "Open Letter to California Attorney General Rob Bonta",
+      "description": "Public appeal to California Attorney General Rob Bonta regarding SSRI drug safety, pharmacogenetic evidence, and federal habeas candor.",
+      "section": "Other Topics",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Open letter and primary legal documentation directed to the California Attorney General's Office regarding SSRI adverse reactions."
+    },
+    {
+      "path": "/stories",
+      "title": "Patient Stories & First-Hand Accounts | Wrongful SSRI Convictions",
+      "description": "Read first-hand accounts from patients and families affected by SSRI-induced akathisia, psychosis, and unwarned psychiatric drug reactions.",
+      "section": "Other Topics",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "Collection of patient and family stories documenting severe adverse reactions to SSRI antidepressants."
+    },
+    {
+      "path": "/us-vs-forest",
+      "title": "United States v. Forest Pharmaceuticals Analysis | Wrongful SSRI Convictions",
+      "description": "Primary-source legal analysis of United States v. Forest Pharmaceuticals, examining pediatric Celexa/Lexapro clinical data, FOIA records, and DOJ findings.",
+      "section": "Other Topics",
+      "type": "scholarly",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "summary": "In-depth legal and documentary analysis of United States v. Forest Pharmaceuticals, including court filings, DOJ plea exhibits, and FDA adverse event records."
+    },
+    {
+      "path": "/comments",
+      "title": "Leave a Comment or Share Your Story | Wrongful SSRI Convictions",
+      "description": "Submit feedback, questions, or personal experiences related to SSRI antidepressant adverse reactions and wrongful convictions.",
+      "section": "Other Topics",
+      "type": "article",
+      "priority": "0.5",
+      "changefreq": "monthly",
+      "summary": "Reader comment and feedback form for sharing questions or experiences regarding SSRI adverse events."
+    },
+    {
+      "path": "/carolyn-jacobs",
+      "title": "Carolyn Francis Jacobs, Psy.D. — Documentary Record",
+      "description": "Primary-source review of court testimony, correspondence, and licensing documentation concerning Dr. Carolyn Francis Jacobs, Psy.D.",
+      "section": "Evidence of Innocence",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "summary": "Documentary review of court records, correspondence, and professional conduct exhibits."
+    }
+  ]
+}

@@ -1,80 +1,237 @@
 import { Routes } from '@angular/router';
-import { AkathisiaComponent } from './akathisia/akathisia.component';
-import { DnaEvidenceComponent } from './dna-evidence/dna-evidence.component';
-import { FdaDetailedReportsComponent } from './fda-detailed-reports/fda-detailed-reports.component';
-import { FdaHearingTranscriptsComponent } from './fda-hearing-transcripts/fda-hearing-transcripts.component';
-import { FdaHearingVideosComponent } from './fda-hearing-videos/fda-hearing-videos.component';
-import { FdaStatisticsComponent } from './fda-statistics/fda-statistics.component';
-import { GofundmeComponent } from './gofundme/gofundme.component';
-import { IntroductionComponent } from './introduction/introduction.component';
-import { KatinkaBlackfordNewmanComponent } from './katinka-blackford-newman/katinka-blackford-newman.component';
-import { MedicatingNormalComponent } from './medicating-normal/medicating-normal.component';
-import { PrescriptionForMurderComponent } from './prescription-for-murder/prescription-for-murder.component';
-import { StateHabeasPetitionComponent } from './state-habeas-petition/state-habeas-petition.component';
-import { TranscriptComponent } from './transcript/transcript.component';
-import { ScientificResearchComponent } from './scientific-research/scientific-research.component';
-import { FalseTestimonyComponent } from './false-testimony/false-testimony.component';
-import { SsrisIllegalComponent } from './ssris-illegal/ssris-illegal.component';
-import { FrimComponent } from './frim/frim.component';
-import { OtherPatientsComponent } from './other-patients/other-patients.component';
-import { ContactComponent } from './contact/contact.component';
-import { MarciWebberComponent } from './marci-webber/marci-webber.component';
-import { MedicallyInducedTremorComponent } from './medically-induced-tremor/medically-induced-tremor.component';
-import { LawComponent } from './law/law.component';
-import { ImmediateComponent } from './immediate/immediate.component';
-import { ForrestComponent } from './forrest/forrest.component';
-import { RobBontaComponent } from './rob-bonta/rob-bonta.component';
-import { InterviewComponent } from './interview/interview.component';
-import { ResultsComponent } from './results/results.component';
-import { StoriesComponent } from './stories/stories.component';
-import { TardiveDyskenisiaComponent } from './tardive-dyskenisia/tardive-dyskenisia.component';
-import { WebPollComponent } from './web-poll/web-poll.component';
-import { CommentsComponent } from './comments/comments.component';
-import { LondonGaddComponent } from './london-gadd/london-gadd.component';
-import { TimelineComponent } from './timeline/timeline.component';
-import { CarolynJacobsComponent } from './carolyn-jacobs/carolyn-jacobs.component';
-import { JudicialAnalysisComponent } from './judicial-analysis/judicial-analysis.component';
-import { JudicialMisconductComponent } from './judicial-misconduct/judicial-misconduct.component';
-import { UsVsForestComponent } from './us-vs-forest/us-vs-forest.component';
 
 export const routes: Routes = [
-  { path: 'wrongful_convictions', component: IntroductionComponent },
-  { path: 'introduction', component: IntroductionComponent },
-  { path: 'state-habeas-petition', component: StateHabeasPetitionComponent },
-  { path: 'dna_evidence', component: DnaEvidenceComponent },
-  { path: 'false_testimony', component: FalseTestimonyComponent },
-  { path: 'timeline', component: TimelineComponent },
-  { path: 'frim', component: FrimComponent },
-  { path: 'transcript', component: TranscriptComponent },
-  { path: 'fda-hearing-transcript', component: FdaHearingTranscriptsComponent },
-  { path: 'fda-detailed-reports', component: FdaDetailedReportsComponent },
-  { path: 'akathisia', component: AkathisiaComponent },
-  { path: 'tardive-dyskenisia', component: TardiveDyskenisiaComponent },
-  { path: 'fda-statistics', component: FdaStatisticsComponent },
-  { path: 'other-patients', component: OtherPatientsComponent },
-  { path: 'scientific-research', component: ScientificResearchComponent },
-  { path: 'fda-hearing-videos', component: FdaHearingVideosComponent },
-  { path: 'medically_induced_tremor', component: MedicallyInducedTremorComponent },
-  { path: 'katinka-blackford-newman', component: KatinkaBlackfordNewmanComponent },
-  { path: 'medicating_normal', component: MedicatingNormalComponent },
-  { path: 'marci_webber', component: MarciWebberComponent },
-  { path: 'london-gadd', component: LondonGaddComponent },
-  { path: 'prescription_for_murder', component: PrescriptionForMurderComponent },
-  { path: 'law', component: LawComponent },
-  { path: 'gofundme', component: GofundmeComponent },
-  { path: 'contact', component: ContactComponent },
-  { path: 'immediate', component: ImmediateComponent },
-  { path: 'forrest', component: ForrestComponent },
-  { path: 'rob-bonta', component: RobBontaComponent },
-  { path: 'interview', component: InterviewComponent },
-  { path: 'results', component: ResultsComponent },
-  { path: 'stories', component: StoriesComponent },
-  { path: 'ssris-illegal', component: SsrisIllegalComponent },
-  { path: 'web-poll', component: WebPollComponent },
-  { path: 'carolyn-jacobs', component: CarolynJacobsComponent },
-  { path: 'comments', component: CommentsComponent },
-  { path: 'judicial-analysis', component: JudicialAnalysisComponent },
-  { path: 'judicial-misconduct', component: JudicialMisconductComponent },
-  { path: 'usvsforest', component: UsVsForestComponent },
-  { path: '**', redirectTo: 'introduction' }
+  // Canonical homepage
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () =>
+      import('./introduction/introduction.component').then((m) => m.IntroductionComponent)
+  },
+
+  // Litigation
+  {
+    path: 'ssris-illegal',
+    loadComponent: () =>
+      import('./ssris-illegal/ssris-illegal.component').then((m) => m.SsrisIllegalComponent)
+  },
+  {
+    path: 'law',
+    loadComponent: () => import('./law/law.component').then((m) => m.LawComponent)
+  },
+  {
+    path: 'immediate',
+    loadComponent: () =>
+      import('./immediate/immediate.component').then((m) => m.ImmediateComponent)
+  },
+  {
+    path: 'transcript',
+    loadComponent: () =>
+      import('./transcript/transcript.component').then((m) => m.TranscriptComponent)
+  },
+  {
+    path: 'state-habeas-petition',
+    loadComponent: () =>
+      import('./state-habeas-petition/state-habeas-petition.component').then(
+        (m) => m.StateHabeasPetitionComponent
+      )
+  },
+  {
+    path: 'results',
+    loadComponent: () => import('./results/results.component').then((m) => m.ResultsComponent)
+  },
+  {
+    path: 'judicial-analysis',
+    loadComponent: () =>
+      import('./judicial-analysis/judicial-analysis.component').then(
+        (m) => m.JudicialAnalysisComponent
+      )
+  },
+
+  // Evidence of Innocence
+  {
+    path: 'web-poll',
+    loadComponent: () => import('./web-poll/web-poll.component').then((m) => m.WebPollComponent)
+  },
+  {
+    path: 'dna-evidence',
+    loadComponent: () =>
+      import('./dna-evidence/dna-evidence.component').then((m) => m.DnaEvidenceComponent)
+  },
+  {
+    path: 'timeline',
+    loadComponent: () => import('./timeline/timeline.component').then((m) => m.TimelineComponent)
+  },
+  {
+    path: 'false-testimony',
+    loadComponent: () =>
+      import('./false-testimony/false-testimony.component').then((m) => m.FalseTestimonyComponent)
+  },
+  {
+    path: 'frim',
+    loadComponent: () => import('./frim/frim.component').then((m) => m.FrimComponent)
+  },
+  {
+    path: 'judicial-misconduct',
+    loadComponent: () =>
+      import('./judicial-misconduct/judicial-misconduct.component').then(
+        (m) => m.JudicialMisconductComponent
+      )
+  },
+  {
+    path: 'carolyn-jacobs',
+    loadComponent: () =>
+      import('./carolyn-jacobs/carolyn-jacobs.component').then((m) => m.CarolynJacobsComponent)
+  },
+
+  // Involuntary Movements
+  {
+    path: 'akathisia',
+    loadComponent: () =>
+      import('./akathisia/akathisia.component').then((m) => m.AkathisiaComponent)
+  },
+  {
+    path: 'tardive-dyskinesia',
+    loadComponent: () =>
+      import('./tardive-dyskenisia/tardive-dyskenisia.component').then(
+        (m) => m.TardiveDyskenisiaComponent
+      )
+  },
+  {
+    path: 'medically-induced-tremor',
+    loadComponent: () =>
+      import('./medically-induced-tremor/medically-induced-tremor.component').then(
+        (m) => m.MedicallyInducedTremorComponent
+      )
+  },
+
+  // FDA
+  {
+    path: 'fda-statistics',
+    loadComponent: () =>
+      import('./fda-statistics/fda-statistics.component').then((m) => m.FdaStatisticsComponent)
+  },
+  {
+    path: 'fda-hearing-transcript',
+    loadComponent: () =>
+      import('./fda-hearing-transcripts/fda-hearing-transcripts.component').then(
+        (m) => m.FdaHearingTranscriptsComponent
+      )
+  },
+  {
+    path: 'fda-detailed-reports',
+    loadComponent: () =>
+      import('./fda-detailed-reports/fda-detailed-reports.component').then(
+        (m) => m.FdaDetailedReportsComponent
+      )
+  },
+  {
+    path: 'fda-hearing-videos',
+    loadComponent: () =>
+      import('./fda-hearing-videos/fda-hearing-videos.component').then(
+        (m) => m.FdaHearingVideosComponent
+      )
+  },
+
+  // Patients (dedicated indexable routes for every individual case study)
+  {
+    path: 'katinka-blackford-newman',
+    loadComponent: () =>
+      import('./katinka-blackford-newman/katinka-blackford-newman.component').then(
+        (m) => m.KatinkaBlackfordNewmanComponent
+      )
+  },
+  {
+    path: 'marci-webber',
+    loadComponent: () =>
+      import('./marci-webber/marci-webber.component').then((m) => m.MarciWebberComponent)
+  },
+  {
+    path: 'london-gadd',
+    loadComponent: () =>
+      import('./london-gadd/london-gadd.component').then((m) => m.LondonGaddComponent)
+  },
+  {
+    path: 'patients/:slug',
+    loadComponent: () =>
+      import('./other-patients/other-patients.component').then((m) => m.OtherPatientsComponent)
+  },
+  {
+    path: 'other-patients',
+    loadComponent: () =>
+      import('./other-patients/other-patients.component').then((m) => m.OtherPatientsComponent)
+  },
+
+  // Documentaries
+  {
+    path: 'medicating-normal',
+    loadComponent: () =>
+      import('./medicating-normal/medicating-normal.component').then(
+        (m) => m.MedicatingNormalComponent
+      )
+  },
+  {
+    path: 'prescription-for-murder',
+    loadComponent: () =>
+      import('./prescription-for-murder/prescription-for-murder.component').then(
+        (m) => m.PrescriptionForMurderComponent
+      )
+  },
+  {
+    path: 'interview',
+    loadComponent: () =>
+      import('./interview/interview.component').then((m) => m.InterviewComponent)
+  },
+
+  // Other Topics
+  {
+    path: 'scientific-research',
+    loadComponent: () =>
+      import('./scientific-research/scientific-research.component').then(
+        (m) => m.ScientificResearchComponent
+      )
+  },
+  {
+    path: 'gofundme',
+    loadComponent: () => import('./gofundme/gofundme.component').then((m) => m.GofundmeComponent)
+  },
+  {
+    path: 'contact',
+    loadComponent: () => import('./contact/contact.component').then((m) => m.ContactComponent)
+  },
+  {
+    path: 'forrest',
+    loadComponent: () => import('./forrest/forrest.component').then((m) => m.ForrestComponent)
+  },
+  {
+    path: 'rob-bonta',
+    loadComponent: () => import('./rob-bonta/rob-bonta.component').then((m) => m.RobBontaComponent)
+  },
+  {
+    path: 'stories',
+    loadComponent: () => import('./stories/stories.component').then((m) => m.StoriesComponent)
+  },
+  {
+    path: 'us-vs-forest',
+    loadComponent: () =>
+      import('./us-vs-forest/us-vs-forest.component').then((m) => m.UsVsForestComponent)
+  },
+  {
+    path: 'comments',
+    loadComponent: () => import('./comments/comments.component').then((m) => m.CommentsComponent)
+  },
+
+  // Backward-compatible redirects for legacy underscore, misspelled, and duplicate URLs
+  { path: 'introduction', redirectTo: '', pathMatch: 'full' },
+  { path: 'wrongful_convictions', redirectTo: '', pathMatch: 'full' },
+  { path: 'dna_evidence', redirectTo: 'dna-evidence', pathMatch: 'full' },
+  { path: 'false_testimony', redirectTo: 'false-testimony', pathMatch: 'full' },
+  { path: 'tardive-dyskenisia', redirectTo: 'tardive-dyskinesia', pathMatch: 'full' },
+  { path: 'medically_induced_tremor', redirectTo: 'medically-induced-tremor', pathMatch: 'full' },
+  { path: 'medicating_normal', redirectTo: 'medicating-normal', pathMatch: 'full' },
+  { path: 'marci_webber', redirectTo: 'marci-webber', pathMatch: 'full' },
+  { path: 'prescription_for_murder', redirectTo: 'prescription-for-murder', pathMatch: 'full' },
+  { path: 'usvsforest', redirectTo: 'us-vs-forest', pathMatch: 'full' },
+
+  { path: '**', redirectTo: '' }
 ];

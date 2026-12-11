@@ -1,9 +1,9 @@
 <header class="topnav">
     <div class="banner">
         <div class="banner-inner">
-            <a class="logo" routerLink="/introduction" (click)="closeAllMenus()">
+            <a class="logo" routerLink="/" (click)="closeAllMenus()">
                 <span class="logo-mark">
-                    <img src="/assets/images/Icons/ssri_logo.png" alt="Wrongful SSRI Convictions emblem" referrerpolicy="no-referrer" />
+                    <img src="/assets/images/Icons/ssri_logo.png" alt="Wrongful SSRI Convictions emblem" width="40" height="40" referrerpolicy="no-referrer" />
                 </span>
                 <span class="site-name">Wrongful SSRI Convictions</span>
             </a>
@@ -14,7 +14,7 @@
                     [href]="facebookShareUrl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Share on Facebook">
+                    aria-label="Share current page on Facebook">
                     <mat-icon aria-hidden="true">share</mat-icon>
                     <span class="share-label">Share</span>
                 </a>
@@ -41,7 +41,7 @@
                     <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/introduction" routerLinkActive="active-link" (click)="closeAllMenus()">Introduction</a>
+                    <a class="link" routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" (click)="closeAllMenus()">Introduction</a>
                     <a class="link" routerLink="/ssris-illegal" routerLinkActive="active-link" (click)="closeAllMenus()">SSRIs Illegal</a>
                     <a class="link" routerLink="/law" routerLinkActive="active-link" (click)="closeAllMenus()">Law</a>
                     <a class="link" routerLink="/immediate" routerLinkActive="active-link" (click)="closeAllMenus()">Immediate</a>
@@ -59,9 +59,9 @@
                 </button>
                 <div class="submenu">
                     <a class="link" routerLink="/web-poll" routerLinkActive="active-link" (click)="closeAllMenus()">Web Poll</a>
-                    <a class="link" routerLink="/dna_evidence" routerLinkActive="active-link" (click)="closeAllMenus()">DNA Evidence</a>
+                    <a class="link" routerLink="/dna-evidence" routerLinkActive="active-link" (click)="closeAllMenus()">DNA Evidence</a>
                     <a class="link" routerLink="/timeline" routerLinkActive="active-link" (click)="closeAllMenus()">Timeline</a>
-                    <a class="link" routerLink="/false_testimony" routerLinkActive="active-link" (click)="closeAllMenus()">False Testimony</a>
+                    <a class="link" routerLink="/false-testimony" routerLinkActive="active-link" (click)="closeAllMenus()">False Testimony</a>
                     <a class="link" routerLink="/frim" routerLinkActive="active-link" (click)="closeAllMenus()">FRIM</a>
                     <a class="link" routerLink="/judicial-misconduct" routerLinkActive="active-link" (click)="closeAllMenus()">Judicial Misconduct</a>
                 </div>
@@ -74,8 +74,8 @@
                 </button>
                 <div class="submenu">
                     <a class="link" routerLink="/akathisia" routerLinkActive="active-link" (click)="closeAllMenus()">Akathisia</a>
-                    <a class="link" routerLink="/tardive-dyskenisia" routerLinkActive="active-link" (click)="closeAllMenus()">Tardive Dyskinesia</a>
-                    <a class="link" routerLink="/medically_induced_tremor" routerLinkActive="active-link" (click)="closeAllMenus()">Medically Induced Tremor</a>
+                    <a class="link" routerLink="/tardive-dyskinesia" routerLinkActive="active-link" (click)="closeAllMenus()">Tardive Dyskinesia</a>
+                    <a class="link" routerLink="/medically-induced-tremor" routerLinkActive="active-link" (click)="closeAllMenus()">Medically Induced Tremor</a>
                 </div>
             </div>
 
@@ -99,24 +99,24 @@
                 </button>
                 <div class="submenu submenu-wide">
                     <a class="link" routerLink="/katinka-blackford-newman" routerLinkActive="active-link" (click)="closeAllMenus()">Katinka Blackford Newman</a>
-                    <a class="link" routerLink="/marci_webber" routerLinkActive="active-link" (click)="closeAllMenus()">Marci Webber</a>
+                    <a class="link" routerLink="/marci-webber" routerLinkActive="active-link" (click)="closeAllMenus()">Marci Webber</a>
                     <a class="link" routerLink="/london-gadd" routerLinkActive="active-link" (click)="closeAllMenus()">London Gadd</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'joubran'" (click)="closeAllMenus()">Elias Joubran</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'clancy'" (click)="closeAllMenus()">Shane Clancy</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'wenke'" (click)="closeAllMenus()">Laura Wenke</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'carmichael'" (click)="closeAllMenus()">David Carmichael</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'pittman'" (click)="closeAllMenus()">Christopher Pittman</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'danysh'" (click)="closeAllMenus()">Kurt Danysh</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'demeniuk'" (click)="closeAllMenus()">Leslie Demeniuk</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'richardson'" (click)="closeAllMenus()">Kevin Richardson</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'ramos'" (click)="closeAllMenus()">Jonathan Ramos</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'crespi'" (click)="closeAllMenus()">David Crespi</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'lanza'" (click)="closeAllMenus()">Adam Lanza</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'lindsay'" (click)="closeAllMenus()">Lindsay Clancy</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'yates'" (click)="closeAllMenus()">Andrea Yates</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'jacobs'" (click)="closeAllMenus()">Carolyn Jacobs</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'holmes'" (click)="closeAllMenus()">James Holmes</a>
-                    <a class="link" routerLink="/other-patients" [fragment]="'hoffman'" (click)="closeAllMenus()">Jason Hoffman</a>
+                    <a class="link" routerLink="/patients/elias-joubran" routerLinkActive="active-link" (click)="closeAllMenus()">Elias Joubran</a>
+                    <a class="link" routerLink="/patients/shane-clancy" routerLinkActive="active-link" (click)="closeAllMenus()">Shane Clancy</a>
+                    <a class="link" routerLink="/patients/laura-wenke" routerLinkActive="active-link" (click)="closeAllMenus()">Laura Wenke</a>
+                    <a class="link" routerLink="/patients/david-carmichael" routerLinkActive="active-link" (click)="closeAllMenus()">David Carmichael</a>
+                    <a class="link" routerLink="/patients/christopher-pittman" routerLinkActive="active-link" (click)="closeAllMenus()">Christopher Pittman</a>
+                    <a class="link" routerLink="/patients/kurt-danysh" routerLinkActive="active-link" (click)="closeAllMenus()">Kurt Danysh</a>
+                    <a class="link" routerLink="/patients/leslie-demeniuk" routerLinkActive="active-link" (click)="closeAllMenus()">Leslie Demeniuk</a>
+                    <a class="link" routerLink="/patients/kevin-richardson" routerLinkActive="active-link" (click)="closeAllMenus()">Kevin Richardson</a>
+                    <a class="link" routerLink="/patients/jonathan-ramos" routerLinkActive="active-link" (click)="closeAllMenus()">Jonathan Ramos</a>
+                    <a class="link" routerLink="/patients/david-crespi" routerLinkActive="active-link" (click)="closeAllMenus()">David Crespi</a>
+                    <a class="link" routerLink="/patients/adam-lanza" routerLinkActive="active-link" (click)="closeAllMenus()">Adam Lanza</a>
+                    <a class="link" routerLink="/patients/lindsay-clancy" routerLinkActive="active-link" (click)="closeAllMenus()">Lindsay Clancy</a>
+                    <a class="link" routerLink="/patients/andrea-yates" routerLinkActive="active-link" (click)="closeAllMenus()">Andrea Yates</a>
+                    <a class="link" routerLink="/patients/carolyn-jacobs" routerLinkActive="active-link" (click)="closeAllMenus()">Carolyn Jacobs</a>
+                    <a class="link" routerLink="/patients/james-holmes" routerLinkActive="active-link" (click)="closeAllMenus()">James Holmes</a>
+                    <a class="link" routerLink="/patients/jason-hoffman" routerLinkActive="active-link" (click)="closeAllMenus()">Jason Hoffman</a>
                 </div>
             </div>
 
@@ -126,8 +126,8 @@
                     <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
                 </button>
                 <div class="submenu">
-                    <a class="link" routerLink="/medicating_normal" routerLinkActive="active-link" (click)="closeAllMenus()">Medicating Normal</a>
-                    <a class="link" routerLink="/prescription_for_murder" routerLinkActive="active-link" (click)="closeAllMenus()">Prescription For Murder</a>
+                    <a class="link" routerLink="/medicating-normal" routerLinkActive="active-link" (click)="closeAllMenus()">Medicating Normal</a>
+                    <a class="link" routerLink="/prescription-for-murder" routerLinkActive="active-link" (click)="closeAllMenus()">Prescription For Murder</a>
                     <a class="link" routerLink="/interview" routerLinkActive="active-link" (click)="closeAllMenus()">Interview</a>
                 </div>
             </div>
@@ -144,7 +144,7 @@
                     <a class="link" routerLink="/forrest" routerLinkActive="active-link" (click)="closeAllMenus()">Forrest</a>
                     <a class="link" routerLink="/rob-bonta" routerLinkActive="active-link" (click)="closeAllMenus()">Rob Bonta</a>
                     <a class="link" routerLink="/stories" routerLinkActive="active-link" (click)="closeAllMenus()">Stories</a>
-                    <a class="link" routerLink="/usvsforest" routerLinkActive="active-link" (click)="closeAllMenus()">U.S. v. Forest</a>
+                    <a class="link" routerLink="/us-vs-forest" routerLinkActive="active-link" (click)="closeAllMenus()">U.S. v. Forest</a>
                     <a class="link" routerLink="/comments" routerLinkActive="active-link" (click)="closeAllMenus()">Leave a Comment</a>
                 </div>
             </div>

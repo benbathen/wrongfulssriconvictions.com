@@ -3,8 +3,11 @@ import { Route, Router, RouterModule, NavigationStart, NavigationEnd, Navigation
 import { MatIconModule } from '@angular/material/icon';
 import { FaersServiceService } from '../faers-service.service';
 
+const SITE_URL = 'https://www.wrongfulssriconvictions.com';
+
 const MENU_ROUTE_GROUPS: Record<string, string[]> = {
   litigation: [
+    '/',
     '/introduction',
     '/wrongful_convictions',
     '/ssris-illegal',
@@ -17,15 +20,20 @@ const MENU_ROUTE_GROUPS: Record<string, string[]> = {
   ],
   evidence: [
     '/web-poll',
+    '/dna-evidence',
     '/dna_evidence',
     '/timeline',
+    '/false-testimony',
     '/false_testimony',
     '/frim',
-    '/judicial-misconduct'
+    '/judicial-misconduct',
+    '/carolyn-jacobs'
   ],
   movements: [
     '/akathisia',
+    '/tardive-dyskinesia',
     '/tardive-dyskenisia',
+    '/medically-induced-tremor',
     '/medically_induced_tremor'
   ],
   fda: [
@@ -36,12 +44,16 @@ const MENU_ROUTE_GROUPS: Record<string, string[]> = {
   ],
   patients: [
     '/katinka-blackford-newman',
+    '/marci-webber',
     '/marci_webber',
     '/london-gadd',
-    '/other-patients'
+    '/other-patients',
+    '/patients'
   ],
   documentaries: [
+    '/medicating-normal',
     '/medicating_normal',
+    '/prescription-for-murder',
     '/prescription_for_murder',
     '/interview'
   ],
@@ -54,6 +66,7 @@ const MENU_ROUTE_GROUPS: Record<string, string[]> = {
     '/rob-bonta',
     '/stories',
     '/comments',
+    '/us-vs-forest',
     '/usvsforest'
   ]
 };
@@ -79,9 +92,8 @@ export class NavigationPanelComponent implements OnInit {
   public mobileMenuOpen = false;
   public openMenuKey: string | null = null;
   public activeMenuKey: string | null = 'litigation';
-  public readonly facebookShareUrl =
-    'https://www.facebook.com/sharer/sharer.php?u=' +
-    encodeURIComponent('https://www.wrongfulssriconvictions.com');
+  public facebookShareUrl =
+    'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(`${SITE_URL}/`);
 
   constructor(
     private router: Router,
@@ -103,7 +115,7 @@ export class NavigationPanelComponent implements OnInit {
       'Please Share This Link On Facebook.'
     ];
 
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent)) {
+    if (typeof navigator !== 'undefined' && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent)) {
       this.cell = true;
     }
   }
@@ -115,14 +127,14 @@ export class NavigationPanelComponent implements OnInit {
       this.displayRoutes.push(str.replace(/\//g, '').replace(/_/g, ' ').replace(/-/g, ' '));
     }
 
-    this.updateActiveMenu(this.router.url);
+    this.updateRouteState(this.router.url);
 
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.closeAllMenus();
       }
       if (event instanceof NavigationEnd) {
-        this.updateActiveMenu(event.urlAfterRedirects);
+        this.updateRouteState(event.urlAfterRedirects);
       }
       if (event instanceof NavigationStart || event instanceof NavigationEnd || event instanceof NavigationError) {
         const index = Math.floor(Math.random() * this.subtitleArray.length);
@@ -134,10 +146,20 @@ export class NavigationPanelComponent implements OnInit {
     this.displayRoutes = this.displayRoutes.map((sentence) => this.capitalization(sentence));
   }
 
-  private updateActiveMenu(url: string) {
-    const cleanPath = (url || '').split('#')[0].split('?')[0] || '/introduction';
+  private updateRouteState(url: string) {
+    const cleanPath = (url || '/').split('#')[0].split('?')[0] || '/';
+    const shareTarget = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
+    this.facebookShareUrl =
+      'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareTarget);
+
     for (const [key, paths] of Object.entries(MENU_ROUTE_GROUPS)) {
-      if (paths.some((p) => cleanPath === p || cleanPath.startsWith(p + '/'))) {
+      if (
+        paths.some((p) =>
+          p === '/'
+            ? cleanPath === '/'
+            : cleanPath === p || cleanPath.startsWith(p + '/')
+        )
+      ) {
         this.activeMenuKey = key;
         return;
       }
@@ -185,7 +207,7 @@ export class NavigationPanelComponent implements OnInit {
   storePath(parent: string, config: Route[]) {
     for (let i = 0; i < config.length; i++) {
       const route = config[i];
-      if (!route.path?.includes('**')) {
+      if (route.path && !route.path.includes('**') && !route.path.includes(':')) {
         this.routes.add(parent + '/' + route.path);
         if (route.children) {
           const currentPath = route.path ? parent + '/' + route.path : parent;

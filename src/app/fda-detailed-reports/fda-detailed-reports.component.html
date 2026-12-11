@@ -1,10 +1,11 @@
 
 
 <section class="introduction-article fda-detailed-reports-article">
+    <h1>FDA FAERS Detailed Lexapro &amp; SSRI Case Reports</h1>
     <p class="title">"By 10:50 my husband called me screaming that ███████████ had shot himself in the head.  We firmly belief the escitalopram affected his brain so severely and quickly
         that he went totally out of his right mind. He was dead when he arrived at the hospital." -FAERS ADE CASEID:
         8500148</p>
-    <img class="gunshot" src="/assets/images/FDA_detailed_reports/Lexapro/8500148_page_02.png" />
+    <img class="gunshot" src="/assets/images/FDA_detailed_reports/Lexapro/8500148_page_02.png" alt="FDA FAERS adverse event report case 8500148 page 2 narrative regarding escitalopram" loading="lazy" />
     <p>Andrew Thibault filed a pro se Freedom of Information Act Request lawsuit when the U.S. Food and Drug
         Administration
         either refused to release or else released in full redacted form the Detailed Adverse Drug Event Reports of
@@ -23,12 +24,14 @@
 
     <div class="grid-container" *ngFor="let image of imageArray; index as i">
         <img class="grid-item" src='/assets/images/FDA_detailed_reports/Lexapro/{{image}}'
+            alt="FDA FAERS Lexapro adverse event narrative report exhibit {{i + 1}}"
+            loading="lazy"
             (click)="displayRecord($event)" />
     </div>
 
     <div class="shadow">
         <div id="detailSource" *ngIf="showDetail">
-            <img class="detailImage" src="{{detailSource}}" (click)="displayRecord($event)" />
+            <img class="detailImage" src="{{detailSource}}" alt="Enlarged FDA FAERS Lexapro detailed adverse event report" (click)="displayRecord($event)" />
         </div>
     </div>
 
