@@ -1,24 +1,35 @@
-import { ChangeDetectorRef, Component, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, AfterViewInit, ViewChild, ElementRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatIconModule } from '@angular/material/icon';
 import { FaersServiceService } from '../faers-service.service';
+
+export interface LightboxExhibit {
+  src: string;
+  alt: string;
+  caption: string;
+}
 
 @Component({
   selector: 'app-introduction',
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, MatTooltipModule],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule, MatTooltipModule, MatIconModule],
   templateUrl: './introduction.component.html',
-  styleUrls: ['./introduction.component.sass']
+  styleUrls: ['./introduction.component.sass'],
+  host: {
+    '(document:keydown.escape)': 'onEscapeKey()'
+  }
 })
 export class IntroductionComponent implements OnInit, AfterViewInit {
 
   @ViewChild('fdaVideo', { static: false }) fdaVideo!: ElementRef<HTMLVideoElement>;
 
-  public dna_evidence = "dna_evidence";
-  public medicationguide = "/assets/pdf/Lexapro_Medication_Guide.pdf";
+  public dna_evidence = 'dna_evidence';
+  public medicationguide = '/assets/pdf/Lexapro_Medication_Guide.pdf';
   public showModal = false;
   public modalSubmitted = false;
+  public readonly lightboxExhibit = signal<LightboxExhibit | null>(null);
 
   public subscribeForm = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -26,9 +37,7 @@ export class IntroductionComponent implements OnInit, AfterViewInit {
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] })
   });
 
-  constructor(public service: FaersServiceService, private cdr: ChangeDetectorRef) {
-
-  }
+  constructor(public service: FaersServiceService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     try {
@@ -47,6 +56,36 @@ export class IntroductionComponent implements OnInit, AfterViewInit {
     if (this.fdaVideo) {
       this.fdaVideo.nativeElement.muted = true;
       this.fdaVideo.nativeElement.volume = 0;
+    }
+  }
+
+  getStatDisplay(term: string): string {
+    const direct = this.service.stats.get(term);
+    if (direct !== undefined) {
+      return direct.toLocaleString();
+    }
+    const normalized = term.trim().toLowerCase();
+    for (const [key, value] of this.service.stats.entries()) {
+      if (key.trim().toLowerCase() === normalized) {
+        return value.toLocaleString();
+      }
+    }
+    return this.service.loading ? '…' : '—';
+  }
+
+  openLightbox(src: string, alt: string, caption: string): void {
+    this.lightboxExhibit.set({ src, alt, caption });
+  }
+
+  closeLightbox(): void {
+    this.lightboxExhibit.set(null);
+  }
+
+  onEscapeKey(): void {
+    if (this.lightboxExhibit()) {
+      this.closeLightbox();
+    } else if (this.showModal) {
+      this.closeModal();
     }
   }
 
@@ -70,5 +109,4 @@ export class IntroductionComponent implements OnInit, AfterViewInit {
       this.closeModal();
     }, 2000);
   }
-
 }

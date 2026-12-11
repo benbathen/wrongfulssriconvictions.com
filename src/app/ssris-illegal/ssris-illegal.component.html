@@ -1,10 +1,46 @@
-<article class="ssris-article">
-    <div class=WordSection1>
-        <h1><a name=content></a><a name=X31b703859633a7a58b5bcb056eda978bd655d3b></a><a name=header></a>When Care
-            Becomes
-            Poison: The Tragic Saga of SSRI Antidepressants</h1>
-        <h2><a name=X3c2a6c44310a0f56714004b3b86840fb9747fcd>From “Wonder Drug”
-                to Widespread Use: The Rise of SSRIs</a></h2>
+<article class="introduction-article ssris-editorial">
+  <header class="page-header">
+    <div class="header-top-row">
+      <div class="page-kicker">
+        <span>Special Investigative Report</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Medical, Regulatory &amp; Legal Record</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>8 Chapters</span>
+      </div>
+      <a class="donate-cta" href="https://gofund.me/996dab80" target="_blank" rel="noopener noreferrer">
+        <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+        <span>Donate</span>
+      </a>
+    </div>
+
+    <h1>When Care Becomes Poison: The Tragic Saga of SSRI Antidepressants</h1>
+
+    <p class="deck">
+      A comprehensive examination of clinical trial data, FDA regulatory failures, landmark court verdicts, documented
+      patient tragedies, and the case for stringent reform.
+    </p>
+  </header>
+
+  <nav class="toc-card" aria-label="Report chapters">
+    <span class="toc-label">Contents</span>
+    <div class="toc-grid">
+      @for (chapter of chapters; track chapter.id) {
+        <button type="button" class="toc-item" (click)="scrollToSection(chapter.id)">
+          <span class="toc-num num">{{ chapter.num }}</span>
+          <span>{{ chapter.title }}</span>
+        </button>
+      }
+    </div>
+  </nav>
+
+  <!-- Chapter 01 -->
+  <section class="chapter-section" id="rise-of-ssris">
+    <div class="section-heading-row">
+      <span class="chapter-num num">01</span>
+      <h2>From &ldquo;Wonder Drug&rdquo; to Widespread Use: The Rise of SSRIs</h2>
+    </div>
+    <div class="prose-flow">
         <p>In
             the late 1980s, a new class of psychiatric drug promised a revolution in the
             treatment of depression. <b>Selective Serotonin Reuptake Inhibitors (SSRIs)</b>
@@ -101,8 +137,16 @@
             ignored, as both regulators and drugmakers attributed such events to the
             patient’s underlying illness rather than the drug. This would prove to be a
             deadly mistake.</p>
-        <h2><a name=X0331bf08c99b7e7405f176f5aeb802be8cadc68>The Placebo Problem:
-                Do Antidepressants Even Work?</a></h2>
+    </div>
+  </section>
+
+  <!-- Chapter 02 -->
+  <section class="chapter-section" id="placebo-problem">
+    <div class="section-heading-row">
+      <span class="chapter-num num">02</span>
+      <h2>The Placebo Problem: Do Antidepressants Even Work?</h2>
+    </div>
+    <div class="prose-flow">
         <p>Before
             examining the harms of SSRIs, one must ask: <b>How much good do they truly do?</b>
             The answer, it turns out, is surprisingly little. A large and growing body of
@@ -183,32 +227,48 @@
             must delve into the murky data on SSRI side effects – data that regulators and
             drug makers alike were slow to acknowledge.
         </p>
-        <h2><a name=X662d2b440bcec9c3a404e990d789b52ebb2faa7>Harms in the Data:
-                Suicide, Violence, and Other Risks</a></h2>
-        <p>In
-            1990, a Harvard clinician named Martin Teicher published a letter describing <b>six
-                patients</b> who developed intense, violent suicidal ideation soon after
-            starting Prozac.
-        <figure class="float-figure float-right">
-            <img src="assets/images/Doctors/Martin-Teicher.webp" alt="Martin Teicher">
-            <figcaption>Harvard clinician &amp; researcher; reported early cases linking Prozac to severe agitation;
-                investigator of antidepressant adverse effects</figcaption>
-        </figure>
-        The report caused a media firestorm. Eli Lilly vigorously
-        denied that Prozac could provoke suicide, insisting these were rare
-        coincidences or the illness itself at work. The FDA convened a hearing in 1991
-        to examine the issue and ultimately decided there wasn’t enough evidence to require
-        a warning label. This decision, in hindsight, was a grave <b>regulatory failure</b>
-        – one that cost lives. Over the next decade, evidence quietly accumulated that
-        SSRIs can cause a state of extreme inner restlessness and agitation known as <b>akathisia</b>,
-        along with <b>impulsive self-destructive or violent urges</b> in some patients.
-        Akathisia is described by sufferers as feeling like they <i>“want to
-            jump out of their skin”</i>, and it has long been linked to suicidality and
-        aggression. Not coincidentally, akathisia was a known side effect of earlier
-        antipsychotic drugs, which carried warnings about potential behavioral
-        disturbances. But SSRIs were marketed as gentler agents, so prescribers were
-        often blindsided when their patient, say, <b>previously non-violent, became
-            intensely agitated or manic after a few doses of an SSRI</b>.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 03 -->
+  <section class="chapter-section" id="harms-in-the-data">
+    <div class="section-heading-row">
+      <span class="chapter-num num">03</span>
+      <h2>Harms in the Data: Suicide, Violence, and Other Risks</h2>
+    </div>
+
+    <div class="portrait-split">
+      <div class="prose-column">
+        <p>In 1990, a Harvard clinician named Martin Teicher published a letter describing <b>six patients</b> who
+          developed intense, violent suicidal ideation soon after starting Prozac. The report caused a media firestorm.
+          Eli Lilly vigorously denied that Prozac could provoke suicide, insisting these were rare coincidences or the
+          illness itself at work. The FDA convened a hearing in 1991 to examine the issue and ultimately decided there
+          wasn’t enough evidence to require a warning label. This decision, in hindsight, was a grave <b>regulatory
+            failure</b> – one that cost lives. Over the next decade, evidence quietly accumulated that SSRIs can cause a
+          state of extreme inner restlessness and agitation known as <b>akathisia</b>, along with <b>impulsive
+            self-destructive or violent urges</b> in some patients. Akathisia is described by sufferers as feeling like
+          they <i>“want to jump out of their skin”</i>, and it has long been linked to suicidality and aggression. Not
+          coincidentally, akathisia was a known side effect of earlier antipsychotic drugs, which carried warnings about
+          potential behavioral disturbances. But SSRIs were marketed as gentler agents, so prescribers were often
+          blindsided when their patient, say, <b>previously non-violent, became intensely agitated or manic after a few
+            doses of an SSRI</b>.</p>
+      </div>
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Doctors/Martin-Teicher.webp', 'Dr. Martin Teicher', 'Dr. Martin Teicher — Harvard clinician & researcher; reported early cases linking Prozac to severe agitation; investigator of antidepressant adverse effects')">
+          <img src="/assets/images/Doctors/Martin-Teicher.webp" alt="Dr. Martin Teicher" loading="lazy"
+            referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <span>Dr. Martin Teicher</span>
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">Harvard clinician &amp; researcher; reported early cases linking Prozac to
+          severe agitation; investigator of antidepressant adverse effects</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose-flow">
         <p>It took until 2004 for U.S. regulators to take a decisive step: that
             year the FDA, facing public pressure and data from clinical trials, mandated a <b>“black
                 box” warning on all antidepressants about increased risk of suicidal thoughts
@@ -227,57 +287,67 @@
             notes under “What is the most important information I should know about
             Lexapro?” that <i>“Lexapro and other antidepressant medicines may increase
                 suicidal thoughts or actions”</i> especially when first taking it<a
-                href="file:///\\file-PpQqhiYbsA7m5U5VvQh3Zm#:~:text=1,Children%20and">[17]</a>.
+                href="/assets/pdf/Lexapro_Medication_Guide.pdf">[17]</a>.
             It then lists warning signs such as <i>“new or sudden changes in mood,
                 behavior, actions, thoughts, or feelings,”</i> and instructs patients to seek
             help if they experience <i>“feeling agitated, restless, angry or irritable”</i>
             or <i>“acting on dangerous impulses.”</i><a
-                href="file:///\\file-PpQqhiYbsA7m5U5VvQh3Zm#:~:text=about%20Lexapro%3F%20antiinflammatory%20drug%20,Changes%20in%20appetite%20oF%20weight">[18]</a><a
-                href="file:///\\file-PpQqhiYbsA7m5U5VvQh3Zm#:~:text=%2B%20New%20or%20sudden%20changes,in%20or%20around%20the%20eye">[19]</a>
+                href="/assets/pdf/Lexapro_Medication_Guide.pdf">[18]</a><a
+                href="/assets/pdf/Lexapro_Medication_Guide.pdf">[19]</a>
             These hints – buried among lengthy consumer info – acknowledge exactly the
             reactions that Teicher and others had been worrying about since 1990. In
             effect, <b>the FDA knew these drugs could cause akathisia, mania, and
                 potentially violent disinhibition</b>, but it chose the light touch of warnings
             rather than removing the drugs or restricting their use.</p>
-        <p>By the 2010s, independent researchers were doing what regulators had
-            not: digging into <b>clinical trial archives and adverse event reports</b> to
-            quantify the violence and suicide risks. One landmark analysis by <b>Dr. Peter
-                Gøtzsche and colleagues at the Nordic Cochrane Centre</b>
+    </div>
 
-            systematically reviewed the clinical study reports (the detailed data sets often hidden from
-            public view) for several SSRIs and SNRIs. Published in the <i>BMJ</i> in 2016,
-        <figure class="float-figure float-right">
-            <img src="assets/images/Doctors/Peter-Goetszche.jpg" alt="Peter Gøtzsche">
-            <figcaption>Danish physician &amp; medical researcher; co‑founder of the Cochrane Collaboration; former
-                director, Nordic Cochrane Centre; author</figcaption>
-        </figure>
-        the study found that <b>SSRIs</b> significantly increased occurrences of both
-        suicidality and aggressive behavior in children and adolescents<a
-            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=When%20they%20separated%20the%20adult,5.04"><b>[16]</b></a><b>.
-            In trials involving young people, those on antidepressants had more than</b> double the risk of
-        suicidality (odds ratio 2.39) <b>and</b> nearly
-        triple the risk of aggression (odds ratio 2.79) <b>compared to those on placebo</b><a
-            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=an%20association%20with%20aggressive%20behavior,2.95"><b>[20]</b></a><a
-            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=When%20they%20separated%20the%20adult,5.04"><b>[16]</b></a><b>.
-            Even in adults, the same study noted an uptick (though not reaching statistical
-            significance in that sample) in violence and suicidality on antidepressants</b><a
-            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=Overall%2C%20the%20researchers%20found%20no,2.95"><b>[21]</b></a><a
-            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=95%25%20CI%3A%201.62,5.04"><b>[22]</b></a><b>.
-            The authors pointed out numerous trial design problems that likely</b> underestimated the true harms<b>,
-            such as excluding patients at risk
-            of suicide, not systematically capturing akathisia, and inconsistent coding of
-            adverse events</b><a
-            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=The%20authors%20noted%20several%20limitations,uncertainty%20of%20the%20true%20risks"><b>[23]</b></a><b>.
-            <i>“Despite all the limitations we identified in the trials,”</i> they wrote, <i>“we
-                found an increase in events of aggression with antidepressants… and it is still
-                uncertain how large the true risk really is”</i></b><a
-            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=The%20authors%20noted%20several%20limitations,uncertainty%20of%20the%20true%20risks"><b>[23]</b></a><b>.
-            Gøtzsche’s takeaway was blunt: <i>“We showed for the first time that SSRIs in
-                comparison with placebo increase aggression in children and adolescents”</i>, a
-            finding that</b> should ring alarm bells for prescribers
-        and parents**<a
+    <div class="portrait-split">
+      <div class="prose-column">
+        <p>By the 2010s, independent researchers were doing what regulators had not: digging into <b>clinical trial
+            archives and adverse event reports</b> to quantify the violence and suicide risks. One landmark analysis by
+          <b>Dr. Peter Gøtzsche and colleagues at the Nordic Cochrane Centre</b> systematically reviewed the clinical
+          study reports (the detailed data sets often hidden from public view) for several SSRIs and SNRIs. Published in
+          the <i>BMJ</i> in 2016, the study found that <b>SSRIs significantly increased occurrences of both suicidality
+            and aggressive behavior in children and adolescents</b><a
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=When%20they%20separated%20the%20adult,5.04">[16]</a>.
+          In trials involving young people, those on antidepressants had more than <b>double the risk of suicidality
+            (odds ratio 2.39)</b> and <b>nearly triple the risk of aggression (odds ratio 2.79)</b> compared to those on
+          placebo<a
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=an%20association%20with%20aggressive%20behavior,2.95">[20]</a><a
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=When%20they%20separated%20the%20adult,5.04">[16]</a>.
+          Even in adults, the same study noted an uptick (though not reaching statistical significance in that sample) in
+          violence and suicidality on antidepressants<a
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=Overall%2C%20the%20researchers%20found%20no,2.95">[21]</a><a
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=95%25%20CI%3A%201.62,5.04">[22]</a>.
+          The authors pointed out numerous trial design problems that likely <b>underestimated the true harms</b>, such
+          as excluding patients at risk of suicide, not systematically capturing akathisia, and inconsistent coding of
+          adverse events<a
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=The%20authors%20noted%20several%20limitations,uncertainty%20of%20the%20true%20risks">[23]</a>.
+          <i>“Despite all the limitations we identified in the trials,”</i> they wrote, <i>“we found an increase in
+            events of aggression with antidepressants… and it is still uncertain how large the true risk really is”</i><a
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=The%20authors%20noted%20several%20limitations,uncertainty%20of%20the%20true%20risks">[23]</a>.
+          Gøtzsche’s takeaway was blunt: <i>“We showed for the first time that SSRIs in comparison with placebo increase
+            aggression in children and adolescents”</i>, a finding that <b>should ring alarm bells for prescribers and
+            parents</b><a
             href="https://www.bmj.com/content/358/bmj.j3697/rr-4#:~:text=Antidepressants%20increase%20the%20risk%20of,CI%201.62%20to%204.81">[24]</a>.
         </p>
+      </div>
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Doctors/Peter-Goetszche.jpg', 'Dr. Peter Gøtzsche', 'Dr. Peter Gøtzsche — Danish physician & medical researcher; co-founder of the Cochrane Collaboration; former director, Nordic Cochrane Centre; author')">
+          <img src="/assets/images/Doctors/Peter-Goetszche.jpg" alt="Dr. Peter Gøtzsche" loading="lazy"
+            referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <span>Dr. Peter Gøtzsche</span>
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">Danish physician &amp; medical researcher; co‑founder of the Cochrane
+          Collaboration; former director, Nordic Cochrane Centre; author</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose-flow">
         <p>Real-world data was equally alarming. The FDA’s own <b>Adverse Event
                 Reporting System (FAERS)</b> began to amass thousands of case reports
             implicating SSRIs in episodes of violence, mania, or inexplicable self-harm. A
@@ -295,22 +365,20 @@
             started to act: in the United Kingdom, drug safety agencies advised that <i>any</i>
             patient starting an SSRI (regardless of age) should be closely monitored for <b>“signs
                 of suicide, self-harm or hostility, especially at the beginning of treatment or
-                when doses are changed.”* And in 2024, Australia’s drug regulator (TGA) went a
-                step further, updating warnings to explicitly state that</b> sexual dysfunction
-            from SSRIs can persist even after stopping the drug, sometimes for years<a
-                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=Sexual%20dysfunction%20is%20a%20known,PIs%20in%20this%20drug%20class"><b>[27]</b></a><a
-                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=,%E2%80%93%20desvenlafaxine%2C%20duloxetine%20and%20venlafaxine"><b>[28]</b></a><b>
-                – a reminder that these drugs can cause lasting biological changes, not just
-                transient side effects. In fact, there is emerging recognition of</b> Post-SSRI Sexual Dysfunction
-            (PSSD) <b>as a condition, with the
-                European Medicines Agency officially acknowledging in 2019 that SSRIs may lead
-                to persistent genital numbness, anorgasmia, and loss of libido in some patients
-                long after discontinuation</b><a
-                href="https://pubmed.ncbi.nlm.nih.gov/34627736/#:~:text=,condition%20that%20persists%20after"><b>[29]</b></a><a
-                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=Sexual%20dysfunction%20is%20a%20known,PIs%20in%20this%20drug%20class"><b>[27]</b></a><b>.
-                This underscores a disturbing truth: SSRIs, far from being benign,</b> can cause enduring harm to the
-            brain and nervous system** –
-            essentially a form of iatrogenic neurological injury.</p>
+                when doses are changed.”</b> And in 2024, Australia’s drug regulator (TGA) went a
+            step further, updating warnings to explicitly state that <b>sexual dysfunction
+                from SSRIs can persist even after stopping the drug, sometimes for years</b><a
+                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=Sexual%20dysfunction%20is%20a%20known,PIs%20in%20this%20drug%20class">[27]</a><a
+                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=,%E2%80%93%20desvenlafaxine%2C%20duloxetine%20and%20venlafaxine">[28]</a>
+            – a reminder that these drugs can cause lasting biological changes, not just
+            transient side effects. In fact, there is emerging recognition of <b>Post-SSRI Sexual Dysfunction
+                (PSSD)</b> as a condition, with the European Medicines Agency officially acknowledging in 2019 that
+            SSRIs may lead to persistent genital numbness, anorgasmia, and loss of libido in some patients long after
+            discontinuation<a
+                href="https://pubmed.ncbi.nlm.nih.gov/34627736/#:~:text=,condition%20that%20persists%20after">[29]</a><a
+                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=Sexual%20dysfunction%20is%20a%20known,PIs%20in%20this%20drug%20class">[27]</a>.
+            This underscores a disturbing truth: SSRIs, far from being benign, <b>can cause enduring harm to the
+                brain and nervous system</b> – essentially a form of iatrogenic neurological injury.</p>
         <p>Consider also the phenomenon of <b>withdrawal</b>. Patients who try to
             stop SSRIs often experience a cruel twist: <b>withdrawal syndromes</b>
             (euphemistically termed “discontinuation symptoms”) that can include crippling
@@ -336,30 +404,49 @@
             another layer of risk, since long-term exposure can lead to further
             complications (such as the persistent sexual dysfunction or perhaps other
             as-yet-undiscovered neurotoxic effects).</p>
-        <p>To sum up the evidence: <b>SSRIs provide minimal benefit for most, and
-                they carry unambiguous risks of serious harm for some.</b> The best available
-            data shows <b>they can trigger suicidal thoughts and actions, especially in
-                young people; they can incite aggressive, even murderous behavior in a small
-                minority of users; they can induce manic or psychotic episodes (sometimes
-                misdiagnosed as bipolar disorder); they cause sexual dysfunction that sometimes
-                never resolves; and they produce physical dependence and withdrawal.</b>
-        <figure class="float-figure float-left">
-            <img src="assets/images/Doctors/David-Healy.jpg" alt="Dr. David Healy">
-            <figcaption>Professor of Psychiatry (Bangor University); psychiatrist, psychopharmacologist, author; founder
-                of RxISK.org</figcaption>
-        </figure>
-        As Dr. David Healy – one of the world’s leading psychopharmacology experts – observed
-        after reviewing internal pharma data, <i>“a significant proportion of healthy
-            volunteers could become seriously agitated and potentially suicidal on [SSRIs]”</i><a
+    </div>
+
+    <div class="portrait-split reverse">
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Doctors/David-Healy.jpg', 'Dr. David Healy', 'Dr. David Healy — Professor of Psychiatry (Bangor University); psychiatrist, psychopharmacologist, author; founder of RxISK.org')">
+          <img src="/assets/images/Doctors/David-Healy.jpg" alt="Dr. David Healy" loading="lazy"
+            referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <span>Dr. David Healy</span>
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">Professor of Psychiatry (Bangor University); psychiatrist,
+          psychopharmacologist, author; founder of RxISK.org</figcaption>
+      </figure>
+      <div class="prose-column">
+        <p>To sum up the evidence: <b>SSRIs provide minimal benefit for most, and they carry unambiguous risks of
+            serious harm for some.</b> The best available data shows <b>they can trigger suicidal thoughts and actions,
+            especially in young people; they can incite aggressive, even murderous behavior in a small minority of
+            users; they can induce manic or psychotic episodes (sometimes misdiagnosed as bipolar disorder); they cause
+            sexual dysfunction that sometimes never resolves; and they produce physical dependence and withdrawal.</b>
+          As Dr. David Healy – one of the world’s leading psychopharmacology experts – observed after reviewing internal
+          pharma data, <i>“a significant proportion of healthy volunteers could become seriously agitated and
+            potentially suicidal on [SSRIs]”</i><a
             href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=But%20evidence%20was%20presented%20in,he%20said">[33]</a>.
-        He likened the drugs’ effects to “a state of **heightened agitation which can
-        lead to suicide or homicide” – a condition that can afflict even individuals
-        with no prior mental illness, given the right toxic trigger<a
+          He likened the drugs’ effects to “a state of <b>heightened agitation which can lead to suicide or
+            homicide</b>” – a condition that can afflict even individuals with no prior mental illness, given the right
+          toxic trigger<a
             href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=by%20the%20jury%2C%20was%20of,%28See%20Trial">[34]</a>.
-        We now turn to the human stories behind these statistics – the lives that have
-        been shattered when that toxic trigger was pulled.</p>
-        <h2><a name=the-fda-and-a-crisis-of-oversight>The FDA and a Crisis of
-                Oversight</a></h2>
+          We now turn to the human stories behind these statistics – the lives that have been shattered when that toxic
+          trigger was pulled.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 04 -->
+  <section class="chapter-section" id="fda-oversight">
+    <div class="section-heading-row">
+      <span class="chapter-num num">04</span>
+      <h2>The FDA and a Crisis of Oversight</h2>
+    </div>
+    <div class="prose-flow">
         <p>Before we
             tell those personal stories, it’s important to examine how <b>regulators like
                 the FDA failed to prevent this tragedy</b>. The FDA’s mission is to ensure
@@ -448,23 +535,35 @@
                 href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=The%20verdict%20will%20have%20major,subjected%20to%20rigorous%20clinical%20trials">[35]</a><a
                 href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=But%20evidence%20was%20presented%20in,he%20said">[33]</a>.
         </p>
-        <p>The <b>consequence of this regulatory failure</b> is measured in lives
-            lost and damaged.
-        <figure class="float-figure float-left">
-            <img src="assets/images/Doctors/David-Kessler.jpg" alt="Dr. David Kessler">
-            <figcaption>Former U.S. FDA Commissioner; public health official</figcaption>
-        </figure>
-        The FDA’s own former Commissioner, Dr. David Kessler, later
-        reflected that the agency’s slow response on antidepressant suicide risk was <i>“regrettable”</i>.
-        Yet to date, no SSRI has been withdrawn from the U.S. market for safety
-        reasons. The prevailing mentality seems to be that as long as the drug “works”
-        for some subset, side effects can be managed with warnings. But what if the
-        premise of that risk-benefit calculation is flawed – what if the benefit was
-        largely placebo, and the risks much greater than acknowledged? Then we have on
-        our hands a <b>public health disaster</b>, sanctioned by the FDA. Indeed, an
-        independent review in 2021 by clinicians and lawyers called the SSRI saga <i>“a
-            case study in regulatory failure,”</i> arguing that the FDA’s standard for
-        efficacy was too low and its tolerance of harm too high.</p>
+    </div>
+
+    <div class="portrait-split reverse">
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Doctors/David-Kessler.jpg', 'Dr. David Kessler', 'Dr. David Kessler — Former U.S. FDA Commissioner; public health official')">
+          <img src="/assets/images/Doctors/David-Kessler.jpg" alt="Dr. David Kessler" loading="lazy"
+            referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <span>Dr. David Kessler</span>
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">Former U.S. FDA Commissioner; public health official</figcaption>
+      </figure>
+      <div class="prose-column">
+        <p>The <b>consequence of this regulatory failure</b> is measured in lives lost and damaged. The FDA’s own former
+          Commissioner, Dr. David Kessler, later reflected that the agency’s slow response on antidepressant suicide
+          risk was <i>“regrettable”</i>. Yet to date, no SSRI has been withdrawn from the U.S. market for safety
+          reasons. The prevailing mentality seems to be that as long as the drug “works” for some subset, side effects
+          can be managed with warnings. But what if the premise of that risk-benefit calculation is flawed – what if the
+          benefit was largely placebo, and the risks much greater than acknowledged? Then we have on our hands a
+          <b>public health disaster</b>, sanctioned by the FDA. Indeed, an independent review in 2021 by clinicians and
+          lawyers called the SSRI saga <i>“a case study in regulatory failure,”</i> arguing that the FDA’s standard for
+          efficacy was too low and its tolerance of harm too high.</p>
+      </div>
+    </div>
+
+    <div class="prose-flow">
         <p>How might the FDA have acted differently? One possibility: at the first
             strong signs of population-level harm (for example, when youth suicide rates
             didn’t drop with SSRI prescribing, or when multiple violent incidents tied to
@@ -488,31 +587,35 @@
             must turn to the <b>legal arena</b>, where some families and victims have
             sought accountability for the tragedies attributed to SSRIs.</p>
 
-        <h3>Pharmacogenetics: CYP450, Akathisia, and Violence — Key findings</h3>
-        <p>Targeted pharmacogenetic and forensic research has linked variant CYP450
-            alleles (notably CYP2D6, CYP2C19, CYP2C9), drug–drug interactions, and
-            phenoconversion to severe antidepressant-related akathisia and, in a small
-            subset of cases, extreme violent or suicidal outcomes. Lucire &amp; Crotty
-            (2011) tested subjects referred for medication-induced neurotoxicity and
-            reported multiple diminishing mutations in CYP genes among those who
-            experienced severe akathisia and violence; full text: <a
-                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3513220/">PMC3513220</a>.</p>
-        <p>Further forensic and population analyses (Eikelenboom‑Schieveld et al., 2016;
-            Eikelenboom‑Schieveld et al., J Pers Med 2021) found similar associations
-            across CYP loci and highlighted how inhibitors or polypharmacy can convert
-            an otherwise ordinary metabolizer into a poor metabolizer (phenoconversion),
-            increasing risk. See J Pers Med 2021: <a
-                href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8142345/">PMC8142345</a>.</p>
-        <p>The take-away for clinicians and policymakers: consider CYP450 genotype and
-            interacting medications when prescribing serotonergic drugs, monitor closely
-            for akathisia and behavioral change, and prioritize drug–drug and
-            pharmacogenetic risk assessment to help prevent rare but catastrophic
-            adverse outcomes. References: Lucire &amp; Crotty 2011 (PMC3513220); Eikelenboom‑Schieveld
-            et al., J Forensic Leg Med 2016 (PMID:27138119); Eikelenboom‑Schieveld et al.,
-            J Pers Med 2021 (PMC8142345).</p>
+    </div>
 
-        <h2><a name=X2a4dc84b8ccbe55e19545e92a45085dbde8a5cf>When Medication
-                Turns Deadly: Stories of Lives Shattered</a></h2>
+    <aside class="research-callout" aria-label="Pharmacogenetics key findings">
+      <h3>Pharmacogenetics: CYP450, Akathisia, and Violence — Key Findings</h3>
+      <p>Targeted pharmacogenetic and forensic research has linked variant CYP450 alleles (notably CYP2D6, CYP2C19,
+        CYP2C9), drug–drug interactions, and phenoconversion to severe antidepressant-related akathisia and, in a small
+        subset of cases, extreme violent or suicidal outcomes. Lucire &amp; Crotty (2011) tested subjects referred for
+        medication-induced neurotoxicity and reported multiple diminishing mutations in CYP genes among those who
+        experienced severe akathisia and violence; full text: <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3513220/">PMC3513220</a>.</p>
+      <p>Further forensic and population analyses (Eikelenboom‑Schieveld et al., 2016; Eikelenboom‑Schieveld et al., J
+        Pers Med 2021) found similar associations across CYP loci and highlighted how inhibitors or polypharmacy can
+        convert an otherwise ordinary metabolizer into a poor metabolizer (phenoconversion), increasing risk. See J Pers
+        Med 2021: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8142345/">PMC8142345</a>.</p>
+      <p>The take-away for clinicians and policymakers: consider CYP450 genotype and interacting medications when
+        prescribing serotonergic drugs, monitor closely for akathisia and behavioral change, and prioritize drug–drug
+        and pharmacogenetic risk assessment to help prevent rare but catastrophic adverse outcomes. References: Lucire
+        &amp; Crotty 2011 (PMC3513220); Eikelenboom‑Schieveld et al., J Forensic Leg Med 2016 (PMID:27138119);
+        Eikelenboom‑Schieveld et al., J Pers Med 2021 (PMC8142345).</p>
+    </aside>
+  </section>
+
+  <!-- Chapter 05 -->
+  <section class="chapter-section" id="stories-shattered">
+    <div class="section-heading-row">
+      <span class="chapter-num num">05</span>
+      <h2>When Medication Turns Deadly: Stories of Lives Shattered</h2>
+    </div>
+    <div class="prose-flow">
         <p>On
             February 12, 1998, in the tiny town of Gillette, Wyoming, a 60-year-old husband
             and grandfather named <b>Donald Schell</b> walked into the early-morning
@@ -570,173 +673,234 @@
         <p>While Schell’s case was perhaps the most dramatic, it was far from the
             only one. In fact, a <b>litany of tragic events</b> in the late 1990s and early
             2000s were tied by investigators to SSRI use:</p>
-        <ul type=disc>
-            <li class=MsoNormal><b>Matthew Miller</b>, a 13-year-old, hanged himself in his closet 7 days after starting
-                Zoloft in 1997; his case, Miller v. Pfizer, revealed that Pfizer had never tested Zoloft in kids at the
-                time and had minimal warning of suicide risk. (A jury eventually found Pfizer not liable, highlighting
-                the uphill battle families faced in court absent a smoking-gun memo.)</li>
-            <li class=MsoNormal><b>Brynn Hartman</b>, the wife of comedian Phil Hartman, shot her husband and herself in
-                1998 while on Zoloft and drinking alcohol. Her psychiatrist later said she had been <i>“improving”</i>
-                on Zoloft and showed no warning signs, leaving the murder-suicide unexplained except for the drug’s
-                potential influence.</li>
-            <li class=MsoNormal><b>Gregory Hawkins</b>, a 76-year-old Australian man with no history of violence, who in
-                1999 strangled his beloved wife to death and then tried to gas himself. He had started taking <b>Zoloft
-                    (sertraline)</b> just days before the incident. In a 2001 ruling, <b>Judge Barry O’Keefe of the New
-                    South Wales Supreme Court</b> found that <i>“but for the Zoloft which he took on the morning of
-                    August 1, 1999, it is overwhelmingly probable that Mrs. Hawkins would not have been killed”</i><a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[41]</a><a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=,said%20Judge%20Barry%20O%27Keefe">[42]</a>.
-                The judge concluded that the SSRI had caused a “totally out of character” violent outburst in this
-                peaceful, law-abiding man<a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=One%20of%20the%20Prozac%20class,that%20could%20have%20worldwide%20repercussions">[43]</a><a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=This%20is%20the%20first%20time,cases%20against%20the%20drug%20companies">[44]</a>.
-                Hawkins was found not guilty of murder by reason of diminished responsibility (akin to manslaughter)
-                specifically because the <b>court accepted the drug’s role</b>. This is believed to be the first
-                criminal court decision explicitly blaming an SSRI for triggering a homicide<a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=would%20not%20have%20been%20killed,said%20Judge%20Barry%20O%27Keefe">[45]</a><a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[46]</a>.
-                Judge O’Keefe’s words were chilling: <i>“(Hawkins’) actions were totally out of character… The defendant
-                    had a very good relationship with his wife… At no time was he in trouble with the law… But for the
-                    Zoloft… Mrs. Hawkins would not have been killed.”</i><a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=David%20Hawkins%2C%20from%20Guernsey%2C%20who,were%20totally%20out%20of%20character">[47]</a><a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=,said%20Judge%20Barry%20O%27Keefe">[42]</a>
-            </li>
-            <li class=MsoNormal>
-                <figure class="float-figure float-left">
-                    <a target="_blank" rel="noopener" href="https://knowyourdrugs.org/">
-                        <img src="assets/images/Other_Patients/David_Carmichael_002.jpg" alt="David Carmichael">
-                    </a>
-                    <figcaption>
-                        Canadian sport &amp; fitness consultant; founder of Know Your Drugs (2017); drug safety
-                        advocate; plaintiff in Paxil warning litigation
-                    </figcaption>
-                </figure>
-                <b>David Carmichael</b>, a Canadian fitness consultant, who in July 2004 took his
-                11-year-old son Ian to a motel and strangled him. Carmichael had recently been put on <b>Paxil
-                    (paroxetine)</b> for minor depression. He later described entering a psychotic state where he
-                believed he was saving his son from a life of misery – a delusion entirely foreign to his normal
-                thinking. At trial, expert testimony about Paxil’s effects led the judge to find Carmichael <b>not
-                    criminally responsible due to mental disorder (NCRMD)</b>. Carmichael emerged as an advocate,
-                plainly stating: <i>“I killed my son because of Paxil”</i>. In a 2025 interview he recounted how
-                <i>“Paxil triggered a drug-induced psychosis leading to unimaginable tragedy”</i>, stressing that
-                neither he nor his son had any inkling such violence was possible<a
-                    href="https://www.madinamerica.com/2025/05/father-kills-son-because-of-antidepressants/#:~:text=From%20Josef%20Witt">[48]</a>.
-                He sued GSK for failing to warn, though the case was dismissed on technical grounds (statute of
-                limitations) rather than merits<a
-                    href="https://www.rmoutlook.com/national-news/man-who-killed-son-waited-too-long-to-sue-antidepressant-maker-court-rules-2549043#:~:text=Man%20who%20killed%20son%20waited,had%20allowed%20Carmichael%27s%20claim">[49]</a>.
-                To this day Carmichael speaks out so that <b>no other parent on these drugs experiences the same
-                    horror</b>.
-            </li>
-            <li class=MsoNormal><b>Shane Clancy</b>, a 22-year-old student in Ireland, had no history of mental illness.
-                After a painful breakup, he was prescribed <b>Citalopram (Celexa)</b> in the summer of 2009. Seventeen
-                days later, in an inexplicable frenzy, Shane fatally stabbed a young man (his ex-girlfriend’s new
-                boyfriend), wounded another, and then turned the knife on himself over 19 times, dying by suicide<a
-                    href="https://davidhealy.org/professional-suicide-the-clancy-case/#:~:text=Professional%20Suicide%20%E2%80%93%20The%20Clancy,Jennifer%2C%20and%20Sebastian%27s%20brother">[50]</a><a
-                    href="https://cchrireland.ie/rest-in-peace/#:~:text=Rest%20in%20Peace%20,depressant%2C%20Citalopram%2C%20in%20his%20system">[51]</a>.
-                The pathology report found <b>toxic levels of citalopram</b> in his blood – about 15 times the normal
-                level<a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9C%20,happen%20to%20anybody%2C%E2%80%9D%20she%20said">[52]</a>.
-                It’s unclear if Shane accidentally or impulsively <b>overdosed</b> in a desperate moment, or if his body
-                was metabolizing it abnormally. His mother, <b>Leonie Fennell</b>, testified to the inquest that <i>“his
-                    behavior while on the drug was not the Shane we knew”</i>, describing him as a kind, gentle soul who
-                underwent a <i>“seismic shift”</i> after starting the SSRI<a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Leonie%20Fennell%20said%20her%20son,uptake%20inhibitors%20%28SSRI">[53]</a><a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=such%20as%20Citalopram%20can%20be,dangerous">[54]</a>.
-                She said, <i>“Other people have to be informed that this can happen because if it happens to Shane it
-                    can happen to anybody.”</i><a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9Csomewhat%20surprised%E2%80%9D%20he%20had%20been,as%20Citalopram%20can%20be%20dangerous">[55]</a>
-                The coroner’s inquest, swayed by expert Dr. David Healy’s input, concluded that the drug had contributed
-                to Shane’s actions<a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Irish,have%20been%20prescribed%20another%20course">[56]</a>.
-                The case spurred calls in Ireland for stronger warnings on antidepressants. A haunting aspect was
-                Healy’s testimony that <i>“Some people could commit suicide or be violent on these drugs”</i>, even if
-                such extreme reactions were <i>“extraordinarily rare.”</i><a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Irish,have%20been%20prescribed%20another%20course">[56]</a>
-                Rare or not, the Clancy case made clear that <b>SSRIs could precipitate spontaneous violence in young
-                    adults with no prior history of such behavior</b>.</li>
-            <li class=MsoNormal><b>Annie (Anna) Tang</b>, a 20-year-old Wellesley College student in Massachusetts, had
-                been misdiagnosed with depression when in fact she had bipolar disorder. In 2007, after being put on an
-                antidepressant (likely Prozac or another SSRI) without a mood stabilizer, she spiraled into a
-                manic-psychotic state. In October 2007, in an episode dripping with the irony of campus security
-                missteps, Tang managed to obtain a key to her ex-boyfriend’s MIT dorm room and stabbed him repeatedly as
-                he slept<a
-                    href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Tang%20came%20to%20the%20attention,gain%20access%20to%20Styke%E2%80%99s%20room">[57]</a><a
-                    href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Wellesley%20in%202005,the%20wrongfulness%20of%20her%20actions">[58]</a>.
-                The victim, Wolfe Styke, barely survived eight stab wounds. At her trial, Tang was found <b>not guilty
-                    by reason of insanity</b>, with the judge explicitly citing the role of her antidepressant in
-                producing <b>“oscillatory behavior”</b> and exacerbating her undiagnosed bipolar condition<a
-                    href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Wellesley%20in%202005,the%20wrongfulness%20of%20her%20actions">[58]</a>.
-                Her psychiatrist testified, <i>“Bipolar disorder cannot be treated with antidepressants. Doing so… made
-                    her lows lower and her highs get higher.”</i><a
-                    href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Wellesley%20in%202005,the%20wrongfulness%20of%20her%20actions">[58]</a>
-                In other words, the SSRI had essentially <b>triggered a manic episode with violent consequences</b>.
-                Judge Bruce Henry concluded Tang lacked capacity to appreciate her actions’ wrongfulness, and she was
-                not imprisoned<a
-                    href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=and%20her%20highs%20get%20higher%2C%E2%80%9D,the%20wrongfulness%20of%20her%20actions">[59]</a>.
-                Though this case involved a misdiagnosis, it underlines a broader issue: SSRIs can induce <b>mania or
-                    psychosis</b> (a phenomenon called “switching”), even in people with no prior bipolar diagnosis –
-                and in rare cases that <b>manic state can be accompanied by violence</b>.</li>
-            <li class=MsoNormal><b>Michelle Francoeur</b>, a 37-year-old kindergarten teacher and mother of two in
-                Saskatchewan, Canada, found herself at the center of a bizarre and heartbreaking case of
-                <b>antidepressant-induced behavioral change</b>. In 2008, Michelle was erroneously diagnosed with
-                depression (she, too, likely had underlying bipolar tendencies) and prescribed the SNRI <b>Effexor
-                    (venlafaxine)</b><a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=In%202008%2C%20the%20then%2037,is%20when%20her%20problems%20began">[60]</a><a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=this%20must%20have%C2%A0led%20to%20a,sleep%20and%20difficulty%20appreciating%20consequences">[61]</a>.
-                Over the next few months, her personality underwent a “radical change”<a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=During%20the%20next%20few%20months,daughters%20aged%20five%20and%20seven">[62]</a>.
-                She became <b>insomniac, impulsive, careless</b>, drinking heavily and losing weight. Most shockingly,
-                this once-responsible teacher <b>initiated a sexual relationship with a 15-year-old former student</b>,
-                behavior absolutely contrary to her character<a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=And%20at%20some%20point%20over,of%20her%20job%2C%20and%20income">[63]</a>.
-                Caught and charged with sexual assault, she faced prison and disgrace. But in court, her defense argued
-                – successfully – that Effexor had propelled her into a <b>manic state of hypersexuality and poor
-                    judgment</b>. An expert explained that giving a person with latent bipolar disorder an
-                antidepressant can <i>“really [have] a catastrophic effect… It escalated the ‘manic’ phase”</i>, leading
-                to euphoria, racing thoughts, no sleep, and reckless behavior<a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=this%20must%20have%C2%A0led%20to%20a,sleep%20and%20difficulty%20appreciating%20consequences">[61]</a>.
-                The judge found her <b>not criminally responsible due to mental disorder</b>, essentially accepting that
-                the medication’s effects were to blame<a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Image%3A%20Effexor%20Have%20you%20heard,seller">[64]</a><a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Francoeur%E2%80%99s%20lawyer%2C%20Aaron%20Fox%2C%20summed,%E2%80%9D">[65]</a>.
-                Francoeur was freed, but as an online legal blog noted, <i>“damage has been done – to her reputation,
-                    her self-esteem, and very possibly her career… All this from a misdiagnosis which led to a
-                    disastrous choice of medication.”</i><a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=the%20Canadian%20Broadcasting%20Corporation%20%E2%80%9CIt,%E2%80%9D">[66]</a><a
-                    href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Problem%20is%2C%20even%20though%20Francoeur%E2%80%99s,200%2C%20could%20pose%20some%20problems">[67]</a>
-                The case raises an eerie question: How many other professionals or caregivers have had similar
-                personality derailments on SSRIs that did <i>not</i> end up in court, but perhaps quietly destroyed
-                marriages or careers?
-            </li>
-            <li class=MsoNormal><b>Ryan Ehlis</b>, a 26-year-old college student in North Dakota, provides a final
-                illustration of drug-induced madness. In January 1999, Ehlis was prescribed an amphetamine stimulant
-                (Adderall) for adult ADHD, <i>not</i> an SSRI – but the pattern is analogous. Within days, he became
-                psychotic, believing he was receiving messages from God. In this haze, he tragically <b>shot and killed
-                    his 5-week-old infant daughter</b> and then shot himself (he survived)<a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=delusions%2C%20hallucinations%2C%20and%20%22out,have%20the%20necessary%20criminal%20responsibility">[68]</a><a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Adderall,have%20the%20necessary%20criminal%20responsibility">[69]</a>.
-                Doctors testified that he suffered an <i>“Amphetamine-Induced Psychotic Disorder”</i>, and charges were
-                dropped via an insanity defense<a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Adderall,have%20the%20necessary%20criminal%20responsibility">[69]</a><a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=daughter%20did%20not,have%20the%20necessary%20criminal%20responsibility">[70]</a>.
-                Ehlis and the baby’s mother later sued the drug’s maker for failing to warn that Adderall could cause
-                psychosis; the lawsuit was dismissed under the <b>learned intermediary doctrine</b> (the idea that the
-                manufacturer’s duty is to warn the doctor, not the patient, and they had formally warned doctors)<a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Ryan%20Ehlis%20,in%20deciding%20the%20plaintiffs">[71]</a><a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Ehlis%2C%20a%20student%20at%20the,FDA">[72]</a>.
-                Why include this case? Because it underscores that <b>when psychoactive drugs precipitate violence, the
-                    law often struggles to assign responsibility</b>. If a person in a deranged state commits an
-                atrocity, we traditionally blame the person – unless a clear “insanity” can be proven. But what if the
-                insanity is <i>transient and iatrogenic</i>, turned on and off by a pill? The Ehlis case and others like
-                it challenge our legal and moral frameworks. In Ehlis’s civil case appeal, the 8th Circuit court frankly
-                acknowledged that he <i>did</i> suffer a drug-induced psychosis, yet still denied recovery because, in
-                legal calculus, the prescriber had been warned that psychosis was a risk<a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=%28Shire%29,evidence%20to%20rebut%20the%20presumption">[73]</a><a
-                    href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=delusions%2C%20hallucinations%2C%20and%20%22out,not%20have%20the%20necessary%20criminal">[74]</a>.
-                Compare that to criminal cases like Hawkins or Tang where judges were willing to say “this person is
-                <i>not</i> fully responsible; the drug caused it.” The inconsistency is glaring.
-            </li>
-        </ul>
+    </div>
+
+    <div class="case-records">
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>Matthew Miller</h3>
+          <span>1997 · Zoloft (sertraline) · Age 13</span>
+        </div>
+        <p><b>Matthew Miller</b>, a 13-year-old, hanged himself in his closet 7 days after starting Zoloft in 1997; his
+          case, Miller v. Pfizer, revealed that Pfizer had never tested Zoloft in kids at the time and had minimal
+          warning of suicide risk. (A jury eventually found Pfizer not liable, highlighting the uphill battle families
+          faced in court absent a smoking-gun memo.)</p>
+      </div>
+
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>Brynn Hartman</h3>
+          <span>1998 · Zoloft (sertraline)</span>
+        </div>
+        <p><b>Brynn Hartman</b>, the wife of comedian Phil Hartman, shot her husband and herself in 1998 while on Zoloft
+          and drinking alcohol. Her psychiatrist later said she had been <i>“improving”</i> on Zoloft and showed no
+          warning signs, leaving the murder-suicide unexplained except for the drug’s potential influence.</p>
+      </div>
+
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>Gregory Hawkins</h3>
+          <span>1999 · Zoloft (sertraline) · New South Wales Supreme Court</span>
+        </div>
+        <p><b>Gregory Hawkins</b>, a 76-year-old Australian man with no history of violence, who in 1999 strangled his
+          beloved wife to death and then tried to gas himself. He had started taking <b>Zoloft (sertraline)</b> just
+          days before the incident. In a 2001 ruling, <b>Judge Barry O’Keefe of the New South Wales Supreme Court</b>
+          found that <i>“but for the Zoloft which he took on the morning of August 1, 1999, it is overwhelmingly
+            probable that Mrs. Hawkins would not have been killed”</i><a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[41]</a><a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=,said%20Judge%20Barry%20O%27Keefe">[42]</a>.
+          The judge concluded that the SSRI had caused a “totally out of character” violent outburst in this peaceful,
+          law-abiding man<a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=One%20of%20the%20Prozac%20class,that%20could%20have%20worldwide%20repercussions">[43]</a><a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=This%20is%20the%20first%20time,cases%20against%20the%20drug%20companies">[44]</a>.
+          Hawkins was found not guilty of murder by reason of diminished responsibility (akin to manslaughter)
+          specifically because the <b>court accepted the drug’s role</b>. This is believed to be the first criminal
+          court decision explicitly blaming an SSRI for triggering a homicide<a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=would%20not%20have%20been%20killed,said%20Judge%20Barry%20O%27Keefe">[45]</a><a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[46]</a>.
+          Judge O’Keefe’s words were chilling: <i>“(Hawkins’) actions were totally out of character… The defendant had a
+            very good relationship with his wife… At no time was he in trouble with the law… But for the Zoloft… Mrs.
+            Hawkins would not have been killed.”</i><a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=David%20Hawkins%2C%20from%20Guernsey%2C%20who,were%20totally%20out%20of%20character">[47]</a><a
+            href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=,said%20Judge%20Barry%20O%27Keefe">[42]</a>
+        </p>
+      </div>
+
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>David Carmichael</h3>
+          <span>2004 · Paxil (paroxetine) · Canada</span>
+        </div>
+        <div class="case-record-split">
+          <figure class="exhibit-card">
+            <button type="button" class="exhibit-frame"
+              (click)="openLightbox('/assets/images/Other_Patients/David_Carmichael_002.jpg', 'David Carmichael', 'David Carmichael — Canadian sport & fitness consultant; founder of Know Your Drugs (2017); drug safety advocate; plaintiff in Paxil warning litigation')">
+              <img src="/assets/images/Other_Patients/David_Carmichael_002.jpg" alt="David Carmichael" loading="lazy"
+                referrerpolicy="no-referrer" />
+              <span class="zoom-hint">
+                <span>David Carmichael</span>
+                <mat-icon aria-hidden="true">zoom_in</mat-icon>
+              </span>
+            </button>
+            <figcaption class="exhibit-caption">
+              Canadian sport &amp; fitness consultant; founder of Know Your Drugs (2017); drug safety advocate;
+              plaintiff in Paxil warning litigation.
+              <a target="_blank" rel="noopener noreferrer" href="https://knowyourdrugs.org/">
+                <span>knowyourdrugs.org</span>
+                <mat-icon aria-hidden="true">open_in_new</mat-icon>
+              </a>
+            </figcaption>
+          </figure>
+          <p><b>David Carmichael</b>, a Canadian fitness consultant, who in July 2004 took his 11-year-old son Ian to a
+            motel and strangled him. Carmichael had recently been put on <b>Paxil (paroxetine)</b> for minor depression.
+            He later described entering a psychotic state where he believed he was saving his son from a life of misery
+            – a delusion entirely foreign to his normal thinking. At trial, expert testimony about Paxil’s effects led
+            the judge to find Carmichael <b>not criminally responsible due to mental disorder (NCRMD)</b>. Carmichael
+            emerged as an advocate, plainly stating: <i>“I killed my son because of Paxil”</i>. In a 2025 interview he
+            recounted how <i>“Paxil triggered a drug-induced psychosis leading to unimaginable tragedy”</i>, stressing
+            that neither he nor his son had any inkling such violence was possible<a
+              href="https://www.madinamerica.com/2025/05/father-kills-son-because-of-antidepressants/#:~:text=From%20Josef%20Witt">[48]</a>.
+            He sued GSK for failing to warn, though the case was dismissed on technical grounds (statute of limitations)
+            rather than merits<a
+              href="https://www.rmoutlook.com/national-news/man-who-killed-son-waited-too-long-to-sue-antidepressant-maker-court-rules-2549043#:~:text=Man%20who%20killed%20son%20waited,had%20allowed%20Carmichael%27s%20claim">[49]</a>.
+            To this day Carmichael speaks out so that <b>no other parent on these drugs experiences the same horror</b>.
+          </p>
+        </div>
+      </div>
+
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>Shane Clancy</h3>
+          <span>2009 · Citalopram (Celexa) · Ireland</span>
+        </div>
+        <p><b>Shane Clancy</b>, a 22-year-old student in Ireland, had no history of mental illness. After a painful
+          breakup, he was prescribed <b>Citalopram (Celexa)</b> in the summer of 2009. Seventeen days later, in an
+          inexplicable frenzy, Shane fatally stabbed a young man (his ex-girlfriend’s new boyfriend), wounded another,
+          and then turned the knife on himself over 19 times, dying by suicide<a
+            href="https://davidhealy.org/professional-suicide-the-clancy-case/#:~:text=Professional%20Suicide%20%E2%80%93%20The%20Clancy,Jennifer%2C%20and%20Sebastian%27s%20brother">[50]</a><a
+            href="https://cchrireland.ie/rest-in-peace/#:~:text=Rest%20in%20Peace%20,depressant%2C%20Citalopram%2C%20in%20his%20system">[51]</a>.
+          The pathology report found <b>toxic levels of citalopram</b> in his blood – about 15 times the normal level<a
+            href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9C%20,happen%20to%20anybody%2C%E2%80%9D%20she%20said">[52]</a>.
+          It’s unclear if Shane accidentally or impulsively <b>overdosed</b> in a desperate moment, or if his body was
+          metabolizing it abnormally. His mother, <b>Leonie Fennell</b>, testified to the inquest that <i>“his behavior
+            while on the drug was not the Shane we knew”</i>, describing him as a kind, gentle soul who underwent a
+          <i>“seismic shift”</i> after starting the SSRI<a
+            href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Leonie%20Fennell%20said%20her%20son,uptake%20inhibitors%20%28SSRI">[53]</a><a
+            href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=such%20as%20Citalopram%20can%20be,dangerous">[54]</a>.
+          She said, <i>“Other people have to be informed that this can happen because if it happens to Shane it can
+            happen to anybody.”</i><a
+            href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9Csomewhat%20surprised%E2%80%9D%20he%20had%20been,as%20Citalopram%20can%20be%20dangerous">[55]</a>
+          The coroner’s inquest, swayed by expert Dr. David Healy’s input, concluded that the drug had contributed to
+          Shane’s actions<a
+            href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Irish,have%20been%20prescribed%20another%20course">[56]</a>.
+          The case spurred calls in Ireland for stronger warnings on antidepressants. A haunting aspect was Healy’s
+          testimony that <i>“Some people could commit suicide or be violent on these drugs”</i>, even if such extreme
+          reactions were <i>“extraordinarily rare.”</i><a
+            href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Irish,have%20been%20prescribed%20another%20course">[56]</a>
+          Rare or not, the Clancy case made clear that <b>SSRIs could precipitate spontaneous violence in young adults
+            with no prior history of such behavior</b>.</p>
+      </div>
+
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>Annie (Anna) Tang</h3>
+          <span>2007 · SSRI Antidepressant · Massachusetts</span>
+        </div>
+        <p><b>Annie (Anna) Tang</b>, a 20-year-old Wellesley College student in Massachusetts, had been misdiagnosed
+          with depression when in fact she had bipolar disorder. In 2007, after being put on an antidepressant (likely
+          Prozac or another SSRI) without a mood stabilizer, she spiraled into a manic-psychotic state. In October 2007,
+          in an episode dripping with the irony of campus security missteps, Tang managed to obtain a key to her
+          ex-boyfriend’s MIT dorm room and stabbed him repeatedly as he slept<a
+            href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Tang%20came%20to%20the%20attention,gain%20access%20to%20Styke%E2%80%99s%20room">[57]</a><a
+            href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Wellesley%20in%202005,the%20wrongfulness%20of%20her%20actions">[58]</a>.
+          The victim, Wolfe Styke, barely survived eight stab wounds. At her trial, Tang was found <b>not guilty by
+            reason of insanity</b>, with the judge explicitly citing the role of her antidepressant in producing
+          <b>“oscillatory behavior”</b> and exacerbating her undiagnosed bipolar condition<a
+            href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Wellesley%20in%202005,the%20wrongfulness%20of%20her%20actions">[58]</a>.
+          Her psychiatrist testified, <i>“Bipolar disorder cannot be treated with antidepressants. Doing so… made her
+            lows lower and her highs get higher.”</i><a
+            href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Wellesley%20in%202005,the%20wrongfulness%20of%20her%20actions">[58]</a>
+          In other words, the SSRI had essentially <b>triggered a manic episode with violent consequences</b>. Judge Bruce
+          Henry concluded Tang lacked capacity to appreciate her actions’ wrongfulness, and she was not imprisoned<a
+            href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=and%20her%20highs%20get%20higher%2C%E2%80%9D,the%20wrongfulness%20of%20her%20actions">[59]</a>.
+          Though this case involved a misdiagnosis, it underlines a broader issue: SSRIs can induce <b>mania or
+            psychosis</b> (a phenomenon called “switching”), even in people with no prior bipolar diagnosis – and in
+          rare cases that <b>manic state can be accompanied by violence</b>.</p>
+      </div>
+
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>Michelle Francoeur</h3>
+          <span>2008 · Effexor (venlafaxine) · Saskatchewan, Canada</span>
+        </div>
+        <p><b>Michelle Francoeur</b>, a 37-year-old kindergarten teacher and mother of two in Saskatchewan, Canada,
+          found herself at the center of a bizarre and heartbreaking case of <b>antidepressant-induced behavioral
+            change</b>. In 2008, Michelle was erroneously diagnosed with depression (she, too, likely had underlying
+          bipolar tendencies) and prescribed the SNRI <b>Effexor (venlafaxine)</b><a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=In%202008%2C%20the%20then%2037,is%20when%20her%20problems%20began">[60]</a><a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=this%20must%20have%C2%A0led%20to%20a,sleep%20and%20difficulty%20appreciating%20consequences">[61]</a>.
+          Over the next few months, her personality underwent a “radical change”<a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=During%20the%20next%20few%20months,daughters%20aged%20five%20and%20seven">[62]</a>.
+          She became <b>insomniac, impulsive, careless</b>, drinking heavily and losing weight. Most shockingly, this
+          once-responsible teacher <b>initiated a sexual relationship with a 15-year-old former student</b>, behavior
+          absolutely contrary to her character<a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=And%20at%20some%20point%20over,of%20her%20job%2C%20and%20income">[63]</a>.
+          Caught and charged with sexual assault, she faced prison and disgrace. But in court, her defense argued –
+          successfully – that Effexor had propelled her into a <b>manic state of hypersexuality and poor judgment</b>.
+          An expert explained that giving a person with latent bipolar disorder an antidepressant can <i>“really [have]
+            a catastrophic effect… It escalated the ‘manic’ phase”</i>, leading to euphoria, racing thoughts, no sleep,
+          and reckless behavior<a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=this%20must%20have%C2%A0led%20to%20a,sleep%20and%20difficulty%20appreciating%20consequences">[61]</a>.
+          The judge found her <b>not criminally responsible due to mental disorder</b>, essentially accepting that the
+          medication’s effects were to blame<a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Image%3A%20Effexor%20Have%20you%20heard,seller">[64]</a><a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Francoeur%E2%80%99s%20lawyer%2C%20Aaron%20Fox%2C%20summed,%E2%80%9D">[65]</a>.
+          Francoeur was freed, but as an online legal blog noted, <i>“damage has been done – to her reputation, her
+            self-esteem, and very possibly her career… All this from a misdiagnosis which led to a disastrous choice of
+            medication.”</i><a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=the%20Canadian%20Broadcasting%20Corporation%20%E2%80%9CIt,%E2%80%9D">[66]</a><a
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Problem%20is%2C%20even%20though%20Francoeur%E2%80%99s,200%2C%20could%20pose%20some%20problems">[67]</a>
+          The case raises an eerie question: How many other professionals or caregivers have had similar personality
+          derailments on SSRIs that did <i>not</i> end up in court, but perhaps quietly destroyed marriages or careers?
+        </p>
+      </div>
+
+      <div class="case-record">
+        <div class="case-record-header">
+          <h3>Ryan Ehlis</h3>
+          <span>1999 · Adderall (comparative psychoactive precedent) · North Dakota</span>
+        </div>
+        <p><b>Ryan Ehlis</b>, a 26-year-old college student in North Dakota, provides a final illustration of
+          drug-induced madness. In January 1999, Ehlis was prescribed an amphetamine stimulant (Adderall) for adult
+          ADHD, <i>not</i> an SSRI – but the pattern is analogous. Within days, he became psychotic, believing he was
+          receiving messages from God. In this haze, he tragically <b>shot and killed his 5-week-old infant daughter</b>
+          and then shot himself (he survived)<a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=delusions%2C%20hallucinations%2C%20and%20%22out,have%20the%20necessary%20criminal%20responsibility">[68]</a><a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Adderall,have%20the%20necessary%20criminal%20responsibility">[69]</a>.
+          Doctors testified that he suffered an <i>“Amphetamine-Induced Psychotic Disorder”</i>, and charges were
+          dropped via an insanity defense<a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Adderall,have%20the%20necessary%20criminal%20responsibility">[69]</a><a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=daughter%20did%20not,have%20the%20necessary%20criminal%20responsibility">[70]</a>.
+          Ehlis and the baby’s mother later sued the drug’s maker for failing to warn that Adderall could cause
+          psychosis; the lawsuit was dismissed under the <b>learned intermediary doctrine</b> (the idea that the
+          manufacturer’s duty is to warn the doctor, not the patient, and they had formally warned doctors)<a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Ryan%20Ehlis%20,in%20deciding%20the%20plaintiffs">[71]</a><a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Ehlis%2C%20a%20student%20at%20the,FDA">[72]</a>.
+          Why include this case? Because it underscores that <b>when psychoactive drugs precipitate violence, the law
+            often struggles to assign responsibility</b>. If a person in a deranged state commits an atrocity, we
+          traditionally blame the person – unless a clear “insanity” can be proven. But what if the insanity is
+          <i>transient and iatrogenic</i>, turned on and off by a pill? The Ehlis case and others like it challenge our
+          legal and moral frameworks. In Ehlis’s civil case appeal, the 8th Circuit court frankly acknowledged that he
+          <i>did</i> suffer a drug-induced psychosis, yet still denied recovery because, in legal calculus, the
+          prescriber had been warned that psychosis was a risk<a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=%28Shire%29,evidence%20to%20rebut%20the%20presumption">[73]</a><a
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=delusions%2C%20hallucinations%2C%20and%20%22out,not%20have%20the%20necessary%20criminal">[74]</a>.
+          Compare that to criminal cases like Hawkins or Tang where judges were willing to say “this person is <i>not</i>
+          fully responsible; the drug caused it.” The inconsistency is glaring.</p>
+      </div>
+    </div>
+
+    <div class="prose-flow">
         <p>These
             narratives are heart-wrenching. In each, <b>a life-saving or life-improving
                 medication turned into a lethal agent</b>. Families have been irreparably torn
@@ -752,12 +916,9 @@
                 life by cutting himself with a knife and poisoning himself with pills. … He had
                 always expressed strong views against suicide and violence… Had [he] and his
                 doctor been warned that Lexapro can cause the emergence of akathisia and
-                suicide, he would be here with us today.”</i><a
-                href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY#:~:text=0100%201%20%20%20,suffered%20and%20died%20that%20way">[75]</a><a
-                href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY#:~:text=14%20%20%20%20,suicide%2C%20and%20that%20holds%20true">[76]</a>
+                suicide, he would be here with us today.”</i><a href="#fn6">[75]</a><a href="#fn6">[76]</a>
             Her plea to regulators was simple: <i>“The American people have a right to know
-                that SSRIs can cause suicide… regardless of whether you are 5 or 75.”</i><a
-                href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY#:~:text=16%20%20%20with%20Lexapro,We%20have">[77]</a></p>
+                that SSRIs can cause suicide… regardless of whether you are 5 or 75.”</i><a href="#fn6">[77]</a></p>
         <p>Each story is a human face on the statistical risk. Critics sometimes
             say, “Well, these cases are anecdotal; we need data.” But when enough anecdotes
             accumulate, they become data – <i>tragic</i> data that demands action.
@@ -796,30 +957,46 @@
             about a patient on Prozac for 3 months who then attempts suicide during a
             divorce? Companies will say “it was the life event, not the drug.” This
             ambiguity has shielded them legally in many instances.</p>
-        <p>Yet, even with that ambiguity, the <b>pattern of evidence</b> is
-            undeniable. As one analysis in the <i>Journal of Forensic Psychiatry</i>
-            observed, <i>“Antidepressant-induced suicidality and violence are a small but
-                significant minority of cases. It is medicine’s responsibility to identify and
-                prevent these.”</i> Unfortunately, mainstream psychiatry often downplayed these
-            concerns, perhaps out of belief in the drugs’ overall benefit, or unwillingness
-            to scare patients. Some in the profession even attacked those who raised the
-            alarm (pioneering critics like Dr. Peter Breggin were once dismissed as
-            alarmists for writing books like <i>“Medication Madness,”</i> which chronicles
-            cases of violence linked to SSRIs).
-        <figure class="float-figure float-right">
-            <img src="assets/images/Doctors/Peter-Breggin.jpg" alt="Dr. Peter Breggin">
-            <figcaption>Psychiatrist &amp; critic of psychiatric drug practices; author of "Medication Madness"
-            </figcaption>
-        </figure>
-        But over time, especially as many
-        prescribers personally encountered at least one patient who had a <b>disturbing
-            reaction</b> to an SSRI, the attitude has shifted. It is now begrudgingly
-        acknowledged in many treatment guidelines that <b>if a patient worsens or
-            becomes agitated on an antidepressant, the drug should be discontinued promptly</b>
-        – something that was heresy 25 years ago when the knee-jerk response was to <i>increase
-            the dose</i> because “the depression must be getting worse.”</p>
-        <h2><a name=Xde666578e046787294f3a1d6f157457bd58fae4>Courts Weigh In:
-                Legal Accountability for SSRI Violence</a></h2>
+    </div>
+
+    <div class="portrait-split">
+      <div class="prose-column">
+        <p>Yet, even with that ambiguity, the <b>pattern of evidence</b> is undeniable. As one analysis in the
+          <i>Journal of Forensic Psychiatry</i> observed, <i>“Antidepressant-induced suicidality and violence are a
+            small but significant minority of cases. It is medicine’s responsibility to identify and prevent these.”</i>
+          Unfortunately, mainstream psychiatry often downplayed these concerns, perhaps out of belief in the drugs’
+          overall benefit, or unwillingness to scare patients. Some in the profession even attacked those who raised the
+          alarm (pioneering critics like Dr. Peter Breggin were once dismissed as alarmists for writing books like
+          <i>“Medication Madness,”</i> which chronicles cases of violence linked to SSRIs). But over time, especially as
+          many prescribers personally encountered at least one patient who had a <b>disturbing reaction</b> to an SSRI,
+          the attitude has shifted. It is now begrudgingly acknowledged in many treatment guidelines that <b>if a
+            patient worsens or becomes agitated on an antidepressant, the drug should be discontinued promptly</b> –
+          something that was heresy 25 years ago when the knee-jerk response was to <i>increase the dose</i> because
+          “the depression must be getting worse.”</p>
+      </div>
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Doctors/Peter-Breggin.jpg', 'Dr. Peter Breggin', 'Dr. Peter Breggin — Psychiatrist & critic of psychiatric drug practices; author of Medication Madness')">
+          <img src="/assets/images/Doctors/Peter-Breggin.jpg" alt="Dr. Peter Breggin" loading="lazy"
+            referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <span>Dr. Peter Breggin</span>
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">Psychiatrist &amp; critic of psychiatric drug practices; author of
+          &ldquo;Medication Madness&rdquo;</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Chapter 06 -->
+  <section class="chapter-section" id="courts-weigh-in">
+    <div class="section-heading-row">
+      <span class="chapter-num num">06</span>
+      <h2>Courts Weigh In: Legal Accountability for SSRI Violence</h2>
+    </div>
+    <div class="prose-flow">
         <p>The
             legal system has played a crucial role in bringing SSRI dangers to light,
             albeit inconsistently. Lawsuits against drug manufacturers forced disclosure of
@@ -955,8 +1132,16 @@
             with each case, the cumulative judgment of society is turning: SSRIs, as a
             product class, are now <b>on trial in the court of public opinion</b> and found
             wanting.</p>
-        <h2><a name=X574a74d5dae8b585a081fd15579183127211b4b>Selling the
-                Chemical Cure: Marketing, Myths, and Media</a></h2>
+    </div>
+  </section>
+
+  <!-- Chapter 07 -->
+  <section class="chapter-section" id="selling-the-cure">
+    <div class="section-heading-row">
+      <span class="chapter-num num">07</span>
+      <h2>Selling the Chemical Cure: Marketing, Myths, and Media</h2>
+    </div>
+    <div class="prose-flow">
         <p>If
             SSRIs are as flawed and risky as we’ve seen, one might wonder: How did they
             become so ubiquitous and remain so for so long? The answer lies in one of the
@@ -1068,22 +1253,35 @@
             tragedies. We were sold a story of scientific progress, of a pill that could
             banish the blues with few downsides. The reality is that we got a <b>profitable
                 panacea with a hidden dark side</b>.</p>
-        <p>To be fair, not everyone was duped. Voices like psychiatrist <b>Dr. David Healy</b>
-            and journalist <b>Robert Whitaker</b>
-        <figure class="float-figure float-right">
-            <img src="assets/images/Doctors/Robert-Whitaker.jpg" alt="Robert Whitaker">
-            <figcaption>American journalist &amp; author; author of "Anatomy of an Epidemic" and "Mad in America";
-                George Polk Award recipient; Boston Globe series finalist for the Pulitzer Prize</figcaption>
-        </figure>
-        (author of <i>Mad in America</i>) raised alarms early. Peter Gøtzsche wrote <i>“Deadly Psychiatry and Organized
-            Denial”</i>, arguing that the drug industry and psychiatric
-        guilds were colluding to sweep problems under the rug. Gøtzsche bluntly called
-        SSRIs <i>“chemicals that can drive you insane”</i> and cited data that <i>“the
-            use of antidepressants doubles the number of suicide attempts”</i> in trials.
-        These critiques were often met with hostility or dismissal by mainstream
-        figures, but over time their credibility has grown as their warnings proved
-        prescient.
-        </p>
+    </div>
+
+    <div class="portrait-split">
+      <div class="prose-column">
+        <p>To be fair, not everyone was duped. Voices like psychiatrist <b>Dr. David Healy</b> and journalist <b>Robert
+            Whitaker</b> (author of <i>Mad in America</i>) raised alarms early. Peter Gøtzsche wrote <i>“Deadly
+            Psychiatry and Organized Denial”</i>, arguing that the drug industry and psychiatric guilds were colluding
+          to sweep problems under the rug. Gøtzsche bluntly called SSRIs <i>“chemicals that can drive you insane”</i>
+          and cited data that <i>“the use of antidepressants doubles the number of suicide attempts”</i> in trials. These
+          critiques were often met with hostility or dismissal by mainstream figures, but over time their credibility
+          has grown as their warnings proved prescient.</p>
+      </div>
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Doctors/Robert-Whitaker.jpg', 'Robert Whitaker', 'Robert Whitaker — American journalist & author of Anatomy of an Epidemic and Mad in America; George Polk Award recipient; Boston Globe series finalist for the Pulitzer Prize')">
+          <img src="/assets/images/Doctors/Robert-Whitaker.jpg" alt="Robert Whitaker" loading="lazy"
+            referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <span>Robert Whitaker</span>
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">American journalist &amp; author; author of &ldquo;Anatomy of an
+          Epidemic&rdquo; and &ldquo;Mad in America&rdquo;; George Polk Award recipient; Boston Globe series finalist
+          for the Pulitzer Prize</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose-flow">
         <p>One cannot escape the conclusion that, had SSRIs been <b>marketed
                 ethically and prescribed cautiously</b>, many of these catastrophes might have
             been avoided. If patients were fully warned – if advertisements said, “This
@@ -1119,8 +1317,16 @@
             medication made you violent and being told that’s impossible). The <b>cultural
                 script</b> didn’t allow for that narrative – until enough blood had been shed
             to force a rewrite.</p>
-        <h2><a name=X34d52d7da24040e3162a6748c5a85cd99003b12>Conclusion:
-                Reconsidering SSRIs – Toward Prohibition and Reform</a></h2>
+    </div>
+  </section>
+
+  <!-- Chapter 08 -->
+  <section class="chapter-section" id="conclusion-reform">
+    <div class="section-heading-row">
+      <span class="chapter-num num">08</span>
+      <h2>Conclusion: Reconsidering SSRIs — Toward Prohibition and Reform</h2>
+    </div>
+    <div class="prose-flow">
         <p>After
             examining the medical, regulatory, legal, and human story of SSRIs, we arrive
             at an uncomfortable but inescapable conclusion: <b>These drugs, in their
@@ -1139,22 +1345,30 @@
                 substances</b> that can only be used with special caution, patient registries,
             and informed consent akin to chemotherapy.</p>
         <p>Why such drastic action? Let’s weigh risk vs. benefit plainly:</p>
-        <ul type=disc>
-            <li class=MsoNormal><b>Benefit:</b> For mild to moderate depression, SSRIs offer little to no advantage over
-                placebo<a
-                    href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=Kirsch%20concludes%20that%20since%20antidepressants,He%20says%20it%20really%20works">[5]</a>.
-                For severe depression, they may help some people, but even there, alternatives exist (therapy, older
-                antidepressants, ECT in extreme cases) that might achieve similar results without this specific risk
-                profile. SSRIs do help certain individuals feel better – no doubt – but their mechanism is nonspecific
-                (emotional numbing is a common effect, which some might equate with relief). We must ask: does marginal
-                symptom relief for some justify exposing millions to a roulette wheel of potential severe side effects?
-            </li>
-            <li class=MsoNormal><b>Risks:</b> We have documented <b>suicides, murders, assaults, permanent sexual
-                    dysfunction, withdrawal syndromes, cognitive impairment</b>, and possibly even developmental issues
-                in babies exposed in utero. These are not theoretical – they’ve happened and been confirmed in courts
-                and studies. If SSRIs were a food or a toy with this record (imagine a baby crib that occasionally
-                strangles infants but otherwise soothes them), it would be banned in a heartbeat.</li>
-        </ul>
+    </div>
+
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <h3>Benefit</h3>
+        <p>For mild to moderate depression, SSRIs offer little to no advantage over placebo<a
+            href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=Kirsch%20concludes%20that%20since%20antidepressants,He%20says%20it%20really%20works">[5]</a>.
+          For severe depression, they may help some people, but even there, alternatives exist (therapy, older
+          antidepressants, ECT in extreme cases) that might achieve similar results without this specific risk profile.
+          SSRIs do help certain individuals feel better – no doubt – but their mechanism is nonspecific (emotional
+          numbing is a common effect, which some might equate with relief). We must ask: does marginal symptom relief
+          for some justify exposing millions to a roulette wheel of potential severe side effects?</p>
+      </div>
+      <div class="comparison-card risk-card">
+        <h3>Risks</h3>
+        <p>We have documented <b>suicides, murders, assaults, permanent sexual dysfunction, withdrawal syndromes,
+            cognitive impairment</b>, and possibly even developmental issues in babies exposed in utero. These are not
+          theoretical – they’ve happened and been confirmed in courts and studies. If SSRIs were a food or a toy with
+          this record (imagine a baby crib that occasionally strangles infants but otherwise soothes them), it would be
+          banned in a heartbeat.</p>
+      </div>
+    </div>
+
+    <div class="prose-flow">
         <p>Furthermore,
             SSRIs can be seen as <b>neurotoxins</b> in that they cause abnormal
             physiological changes: they dysregulate serotonin receptors over time,
@@ -1216,36 +1430,66 @@
             via “anecdotes” could’ve been detected sooner if anyone in authority had been
             looking.</p>
         <p>The <b>call for action</b> then has multiple prongs:</p>
-        <ul type=disc>
-            <li class=MsoNormal><b>To lawmakers</b>: hold hearings on SSRI safety (like Congress eventually did for
-                opioids). Consider legislation to either temporarily suspend SSRI sales pending further review or to
-                impose black-box warnings that are impossible to ignore (e.g., a patient must sign a form acknowledging
-                the risk of suicidal and violent behavior, similar to how patients consent to surgery risks).</li>
-            <li class=MsoNormal><b>To regulators</b>: reclassify SSRIs as per above, and mandate new labeling that
-                states in plain English: <i>“In a small number of patients, these drugs have caused intense agitation,
-                    suicidal thoughts, or violence. Families should monitor and there is no guaranteed way to predict
-                    who is at risk.”</i> Also include the persistence of side effects like sexual dysfunction (the TGA
-                did it; FDA should follow).</li>
-            <li class=MsoNormal><b>To the medical community</b>: drastically tighten prescribing practices.
-                Psychiatrists should be extremely cautious about initiating an SSRI, and primary care doctors perhaps
-                should delegate that decision to specialists. When prescribed, lowest effective dose, short duration,
-                and a clear exit strategy should be the norm – no more keeping people on for years “just because.”
-                Medical schools and training programs must teach about these serious adverse effects, not just parroting
-                drug company lines. The <b>concept of informed consent</b> must expand: patients starting an SSRI should
-                have a conversation akin to what we do for, say, isotretinoin (Accutane) where we talk about rare but
-                severe side effects (in Accutane’s case, birth defects, depression). Right now, many patients start
-                SSRIs with no idea that their personality could dramatically change – that must end.</li>
-            <li class=MsoNormal><b>To society and policymakers</b>: invest in and promote alternative treatments for
-                depression and anxiety. If SSRIs are deemphasized or withdrawn, we will need more therapists, more
-                community supports, perhaps greater use of exercise programs, nutritional support, and so on. There’s
-                promising research on treatments like psilocybin or ketamine for depression (though those have their own
-                cautions). The point is, we’re not leaving people with nothing – we are <i>replacing</i> a harmful
-                approach with hopefully safer ones.</li>
-            <li class=MsoNormal><b>To the judicial system</b>: continue to allow those harmed to seek redress. Perhaps
-                consider a compensation fund (analogous to the vaccine injury compensation program) for SSRI victims,
-                funded by a levy on drug companies – a controversial idea but it would at least acknowledge societal
-                responsibility.</li>
-        </ul>
+    </div>
+
+    <ol class="action-prongs">
+      <li class="action-prong">
+        <span class="prong-num num">01</span>
+        <div>
+          <h3>To Lawmakers</h3>
+          <p>Hold hearings on SSRI safety (like Congress eventually did for opioids). Consider legislation to either
+            temporarily suspend SSRI sales pending further review or to impose black-box warnings that are impossible to
+            ignore (e.g., a patient must sign a form acknowledging the risk of suicidal and violent behavior, similar to
+            how patients consent to surgery risks).</p>
+        </div>
+      </li>
+      <li class="action-prong">
+        <span class="prong-num num">02</span>
+        <div>
+          <h3>To Regulators</h3>
+          <p>Reclassify SSRIs as per above, and mandate new labeling that states in plain English: <i>“In a small number
+              of patients, these drugs have caused intense agitation, suicidal thoughts, or violence. Families should
+              monitor and there is no guaranteed way to predict who is at risk.”</i> Also include the persistence of
+            side effects like sexual dysfunction (the TGA did it; FDA should follow).</p>
+        </div>
+      </li>
+      <li class="action-prong">
+        <span class="prong-num num">03</span>
+        <div>
+          <h3>To the Medical Community</h3>
+          <p>Drastically tighten prescribing practices. Psychiatrists should be extremely cautious about initiating an
+            SSRI, and primary care doctors perhaps should delegate that decision to specialists. When prescribed, lowest
+            effective dose, short duration, and a clear exit strategy should be the norm – no more keeping people on for
+            years “just because.” Medical schools and training programs must teach about these serious adverse effects,
+            not just parroting drug company lines. The <b>concept of informed consent</b> must expand: patients starting
+            an SSRI should have a conversation akin to what we do for, say, isotretinoin (Accutane) where we talk about
+            rare but severe side effects (in Accutane’s case, birth defects, depression). Right now, many patients start
+            SSRIs with no idea that their personality could dramatically change – that must end.</p>
+        </div>
+      </li>
+      <li class="action-prong">
+        <span class="prong-num num">04</span>
+        <div>
+          <h3>To Society and Policymakers</h3>
+          <p>Invest in and promote alternative treatments for depression and anxiety. If SSRIs are deemphasized or
+            withdrawn, we will need more therapists, more community supports, perhaps greater use of exercise programs,
+            nutritional support, and so on. There’s promising research on treatments like psilocybin or ketamine for
+            depression (though those have their own cautions). The point is, we’re not leaving people with nothing – we
+            are <i>replacing</i> a harmful approach with hopefully safer ones.</p>
+        </div>
+      </li>
+      <li class="action-prong">
+        <span class="prong-num num">05</span>
+        <div>
+          <h3>To the Judicial System</h3>
+          <p>Continue to allow those harmed to seek redress. Perhaps consider a compensation fund (analogous to the
+            vaccine injury compensation program) for SSRI victims, funded by a levy on drug companies – a controversial
+            idea but it would at least acknowledge societal responsibility.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="prose-flow">
         <p>Ultimately,
             <b>the public’s trust has been betrayed</b>. People were told a pill would make
             them better and it ended up ruining lives. To restore trust, authorities will
@@ -1284,332 +1528,223 @@
             way we now look at lobotomies or opium-laced tonics – with sadness,
             astonishment, and the resolve that <b>we can do better</b> in treating the
             suffering of the mind without <b>sacrificing safety and humanity.</b></p>
-        <p><b>Footnotes:</b></p>
-        <ol start=1 type=1>
-            <li class=MsoNormal>Tarang Sharma et al., <i>Suicidality and aggression during antidepressant treatment:
-                    systematic review and meta-analyses based on clinical study reports</i>, <b>BMJ</b> 2016;352:i65 <a
-                    href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=an%20association%20with%20aggressive%20behavior,2.95">[20]</a><a
-                    href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=When%20they%20separated%20the%20adult,5.04">[16]</a>.
-            </li>
-            <li class=MsoNormal>Peter C. Gøtzsche, <i>Deadly Psychiatry and Organised Denial</i> (2015), at 100-104
-                (discussing doubling of suicide attempts in antidepressant trials).</li>
-            <li class=MsoNormal><b>Tobin v. SmithKline Beecham Pharm.</b>, 164 F. Supp. 2d 1278 (D. Wyo. 2001)
-                (upholding jury verdict that Paxil caused homicide/suicide)<a
-                    href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=by%20the%20jury%2C%20was%20of,%28See%20Trial">[34]</a>.
-            </li>
-            <li class=MsoNormal><b>Regina v. Hawkins</b>, [2001] New South Wales Supreme Court (Australia) (finding
-                sertraline induced strangulation of defendant’s wife)<a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[41]</a><a
-                    href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=,said%20Judge%20Barry%20O%27Keefe">[42]</a>.
-            </li>
-            <li class=MsoNormal>Leonie Fennell testimony, <i>East Wicklow Coroner’s Court</i> (2010) (inquest of Shane
-                Clancy)<a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9Csomewhat%20surprised%E2%80%9D%20he%20had%20been,as%20Citalopram%20can%20be%20dangerous">[55]</a><a
-                    href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Irish,have%20been%20prescribed%20another%20course">[56]</a>.
-            </li>
-            <li class=MsoNormal>Kim Witczak (FDA Advocacy Testimony, 2004): Statement to FDA regarding brother’s suicide
-                on Lexapro<a
-                    href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY#:~:text=14%20%20%20%20,suicide%2C%20and%20that%20holds%20true">[76]</a>.
-            </li>
-            <li class=MsoNormal>Moncrieff et al., <i>The serotonin theory of depression: a systematic umbrella
-                    review</i>, <b>Mol. Psychiatry</b> (2022) (finding no evidence of serotonin imbalance in
-                depression)<a
-                    href="https://pubmed.ncbi.nlm.nih.gov/35854107/#:~:text=43%2C165,antidepressant%20use%20reduces%20serotonin%20concentration">[83]</a>.
-            </li>
-            <li class=MsoNormal>Australian TGA Safety Update, <i>Updated warnings about persistent sexual dysfunction
-                    for antidepressants</i> (23 May 2024)<a
-                    href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=Sexual%20dysfunction%20is%20a%20known,PIs%20in%20this%20drug%20class">[27]</a><a
-                    href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=,%E2%80%93%20desvenlafaxine%2C%20duloxetine%20and%20venlafaxine">[84]</a>.
-            </li>
-            <li class=MsoNormal>David Healy, <i>Expert Report</i> in Tobin v. GSK (2000) (on Paxil’s induction of
-                akathisia, agitation leading to violence)<a
-                    href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=But%20evidence%20was%20presented%20in,he%20said">[33]</a><a
-                    href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=by%20the%20jury%2C%20was%20of,%28See%20Trial">[34]</a>.
-            </li>
-            <li class=MsoNormal><b>In re Paxil Litigation</b> (Andrew Bodnar deposition, 2005) (GSK chief of clinical
-                psychiatry acknowledging misclassification of suicidal events in trials).</li>
-        </ol>
-        <p><i>(Sources
-                include FDA hearings, legal case records, scientific studies, and investigative
-                journalism as cited throughout this article.)</i></p>
-        <div class=MsoNormal align=center>
-            <hr size=2 align=center>
-        </div>
-        <p><a name=citations></a><a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=metaphysics%20,serotonin%20and%20other%20brain%20chemicals">[1]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=Business%2C%20however%2C%20is%20extremely%20good,What%20does%20it%20all%20mean">[2]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=There%20is%20suspicion%20that%20the,for%20official%20diagnoses%2C%20the%20Diagnostic">[3]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=His%20answer%20is%20that%20the,paid%20volunteers%29%20nor%20the">[4]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=Kirsch%20concludes%20that%20since%20antidepressants,He%20says%20it%20really%20works">[5]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=Kirsch%E2%80%99s%20conclusion%20is%20that%20antidepressants,What%20a">[6]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=accused%20of%20setting%20the%20bar,attacks%2C%20premature%20ejaculation%2C%20and%20alcoholism">[8]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=Kirsch%E2%80%99s%20claims%20appeared%20to%20receive,placebo%20for%20minor%20to%20moderate">[9]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=placebo,drugs%20have%20zero%20medicinal%20value">[10]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=Kirsch%E2%80%99s%20calculation%2C%20the%20placebo%20effect%E2%80%94you,better%E2%80%94wipes%20out%20the%20statistical%20difference">[11]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=forms%20except%20existential,they%20could%20sell%20the%20cure">[12]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=of%20the%20psychiatric%20profession%20and,the%20remedy%20creates%20the%20disease">[13]</a>
-            <a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2#:~:text=personality%20more%20distressing,the%20remedy%20creates%20the%20disease">[14]</a>
-            Head Case | The New Yorker
-        </p>
-        <p><a
-                href="https://www.newyorker.com/magazine/2010/03/01/head-case-2">https://www.newyorker.com/magazine/2010/03/01/head-case-2</a>
-        </p>
-        <p><a
-                href="https://pubmed.ncbi.nlm.nih.gov/35854107/#:~:text=43%2C165,antidepressant%20use%20reduces%20serotonin%20concentration">[7]</a>
-            <a
-                href="https://pubmed.ncbi.nlm.nih.gov/35854107/#:~:text=43%2C165,antidepressant%20use%20reduces%20serotonin%20concentration">[83]</a>
-            The serotonin theory of
-            depression: a systematic umbrella review of the evidence - PubMed
-        </p>
-        <p><a href="https://pubmed.ncbi.nlm.nih.gov/35854107/">https://pubmed.ncbi.nlm.nih.gov/35854107/</a></p>
-        <p><a
-                href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=an%20association%20with%20aggressive%20behavior,2.95">[15]</a>
-            <a
-                href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=When%20they%20separated%20the%20adult,5.04">[16]</a>
-            <a
-                href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=an%20association%20with%20aggressive%20behavior,2.95">[20]</a>
-            <a
-                href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=Overall%2C%20the%20researchers%20found%20no,2.95">[21]</a>
-            <a
-                href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=95%25%20CI%3A%201.62,5.04">[22]</a>
-            <a
-                href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=The%20authors%20noted%20several%20limitations,uncertainty%20of%20the%20true%20risks">[23]</a>
-            Antidepressant use in children,
-            adolescents may double aggression, suicidality risk | MDedge
-        </p>
-        <p><a
-                href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double">https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double</a>
-        </p>
-        <p><a href="file:///\\file-PpQqhiYbsA7m5U5VvQh3Zm#:~:text=1,Children%20and">[17]</a> <a
-                href="file:///\\file-PpQqhiYbsA7m5U5VvQh3Zm#:~:text=about%20Lexapro%3F%20antiinflammatory%20drug%20,Changes%20in%20appetite%20oF%20weight">[18]</a>
-            <a
-                href="file:///\\file-PpQqhiYbsA7m5U5VvQh3Zm#:~:text=%2B%20New%20or%20sudden%20changes,in%20or%20around%20the%20eye">[19]</a>
-            case_ids.txt
-        </p>
-        <p><a href="file:///\\file-PpQqhiYbsA7m5U5VvQh3Zm">file://file-PpQqhiYbsA7m5U5VvQh3Zm</a></p>
-        <p><a
-                href="https://www.bmj.com/content/358/bmj.j3697/rr-4#:~:text=Antidepressants%20increase%20the%20risk%20of,CI%201.62%20to%204.81">[24]</a>
-            Antidepressants increase the risk
-            of suicide, violence and homicide ...</p>
-        <p><a href="https://www.bmj.com/content/358/bmj.j3697/rr-4">https://www.bmj.com/content/358/bmj.j3697/rr-4</a>
-        </p>
-        <p><a
-                href="https://x.com/woodymatters/status/1956445709785240039#:~:text=Kim%20Witczak%20on%20X%3A%20,ideation%20associated%20with%20these">[25]</a>
-            Kim Witczak on X: "It's
-            about time that @US_FDA investigates the ...</p>
-        <p><a
-                href="https://x.com/woodymatters/status/1956445709785240039">https://x.com/woodymatters/status/1956445709785240039</a>
-        </p>
-        <p><a
-                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1564177/#:~:text=,of%20trials%20comparing%20paroxetine">[26]</a>
-            Antidepressants and Violence:
-            Problems at the Interface of Medicine ...</p>
-        <p><a
-                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1564177/">https://pmc.ncbi.nlm.nih.gov/articles/PMC1564177/</a>
-        </p>
-        <p><a
-                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=Sexual%20dysfunction%20is%20a%20known,PIs%20in%20this%20drug%20class">[27]</a>
-            <a
-                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=,%E2%80%93%20desvenlafaxine%2C%20duloxetine%20and%20venlafaxine">[28]</a>
-            <a
-                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=,%E2%80%93%20desvenlafaxine%2C%20duloxetine%20and%20venlafaxine">[84]</a>
-            Updated warnings about persistent
-            sexual dysfunction for antidepressants | Therapeutic Goods Administration (TGA)
-        </p>
-        <p><a
-                href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants">https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants</a>
-        </p>
-        <p><a href="https://pubmed.ncbi.nlm.nih.gov/34627736/#:~:text=,condition%20that%20persists%20after">[29]</a>
-            Post-SSRI Sexual Dysfunction
-            (PSSD): Biological Plausibility ...</p>
-        <p><a href="https://pubmed.ncbi.nlm.nih.gov/34627736/">https://pubmed.ncbi.nlm.nih.gov/34627736/</a></p>
-        <p><a
-                href="https://www.theguardian.com/uk/2001/jun/11/highereducation.medicalscience#:~:text=David%20Healy%2C%20director%20of%20the,only%20a%20couple%20of%20weeks">[30]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/11/highereducation.medicalscience#:~:text=to%20become%20violent%20and%20kill,themselves%20or%20others">[31]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/11/highereducation.medicalscience#:~:text=But%20a%20World%20Health%20Organisation,come%2011th%20and%2013th">[32]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/11/highereducation.medicalscience#:~:text=Murder%2C%20suicide,Schell%20trial%2C%20in%20Cheyenne%2C">[80]</a>
-            Murder, suicide. A bitter
-            aftertaste for the 'wonder' depression drug | UK news | The Guardian
-        </p>
-        <p><a
-                href="https://www.theguardian.com/uk/2001/jun/11/highereducation.medicalscience">https://www.theguardian.com/uk/2001/jun/11/highereducation.medicalscience</a>
-        </p>
-        <p><a
-                href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=But%20evidence%20was%20presented%20in,he%20said">[33]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=The%20verdict%20will%20have%20major,subjected%20to%20rigorous%20clinical%20trials">[35]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=Donald%20Schell%2C%2060%2C%20was%20on,old%20baby%20Alyssa">[36]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=February%2012%201998%2C%20he%20shot,old%20baby%20Alyssa">[37]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=were%20totally%20out%20of%20character,to%20blame">[38]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=The%20family%20of%20a%20man,was%20to%20blame">[39]</a>
-            <a href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=Paxil%20was%2080">[40]</a> Drug
-            'drove father to kill
-            family' | UK news | The Guardian
-        </p>
-        <p><a
-                href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1">https://www.theguardian.com/uk/2001/jun/08/sarahboseley1</a>
-        </p>
-        <p><a
-                href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=by%20the%20jury%2C%20was%20of,%28See%20Trial">[34]</a>
-            <a
-                href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=before%20and%20during%20the%20trial,in%20support%20of%20their%20motion">[81]</a>
-            <a
-                href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=pretrial%20Daubert%20motion%2C%20that%20there,See%20Memo%20in%20Support%20of">[82]</a>
-            Estates of Tobin Ex Rel. Tobin v. SMITHKLINE, 164 F. Supp. 2d 1278 (D.
-            Wyo. 2001) :: Justia
-        </p>
-        <p><a
-                href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/">https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/</a>
-        </p>
-        <p><a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[41]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=,said%20Judge%20Barry%20O%27Keefe">[42]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=One%20of%20the%20Prozac%20class,that%20could%20have%20worldwide%20repercussions">[43]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=This%20is%20the%20first%20time,cases%20against%20the%20drug%20companies">[44]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=would%20not%20have%20been%20killed,said%20Judge%20Barry%20O%27Keefe">[45]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[46]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=David%20Hawkins%2C%20from%20Guernsey%2C%20who,were%20totally%20out%20of%20character">[47]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=According%20to%20the%20judgment%2C%20during,he%20was%20unable%20to%20sleep">[78]</a>
-            <a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=In%20all%2C%20he%20took%20250mg,wife%27s%20and%20he%20strangled%20her">[79]</a>
-            Prozac class drug blamed for
-            killing | UK news | The Guardian
-        </p>
-        <p><a
-                href="https://www.theguardian.com/uk/2001/may/26/sarahboseley">https://www.theguardian.com/uk/2001/may/26/sarahboseley</a>
-        </p>
-        <p><a
-                href="https://www.madinamerica.com/2025/05/father-kills-son-because-of-antidepressants/#:~:text=From%20Josef%20Witt">[48]</a>
-            Father Kills Son Because of
-            Antidepressants - Mad In America</p>
-        <p><a
-                href="https://www.madinamerica.com/2025/05/father-kills-son-because-of-antidepressants/">https://www.madinamerica.com/2025/05/father-kills-son-because-of-antidepressants/</a>
-        </p>
-        <p><a
-                href="https://www.rmoutlook.com/national-news/man-who-killed-son-waited-too-long-to-sue-antidepressant-maker-court-rules-2549043#:~:text=Man%20who%20killed%20son%20waited,had%20allowed%20Carmichael%27s%20claim">[49]</a>
-            Man who killed son waited too
-            long to sue antidepressant maker ...</p>
-        <p><a
-                href="https://www.rmoutlook.com/national-news/man-who-killed-son-waited-too-long-to-sue-antidepressant-maker-court-rules-2549043">https://www.rmoutlook.com/national-news/man-who-killed-son-waited-too-long-to-sue-antidepressant-maker-court-rules-2549043</a>
-        </p>
-        <p><a
-                href="https://davidhealy.org/professional-suicide-the-clancy-case/#:~:text=Professional%20Suicide%20%E2%80%93%20The%20Clancy,Jennifer%2C%20and%20Sebastian%27s%20brother">[50]</a>
-            Professional Suicide – The Clancy
-            Case - Dr. David Healy</p>
-        <p><a
-                href="https://davidhealy.org/professional-suicide-the-clancy-case/">https://davidhealy.org/professional-suicide-the-clancy-case/</a>
-        </p>
-        <p><a
-                href="https://cchrireland.ie/rest-in-peace/#:~:text=Rest%20in%20Peace%20,depressant%2C%20Citalopram%2C%20in%20his%20system">[51]</a>
-            Rest in Peace - Citizens
-            Commission on Human Rights Ireland</p>
-        <p><a href="https://cchrireland.ie/rest-in-peace/">https://cchrireland.ie/rest-in-peace/</a></p>
-        <p><a
-                href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9C%20,happen%20to%20anybody%2C%E2%80%9D%20she%20said">[52]</a>
-            <a
-                href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Leonie%20Fennell%20said%20her%20son,uptake%20inhibitors%20%28SSRI">[53]</a>
-            <a
-                href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=such%20as%20Citalopram%20can%20be,dangerous">[54]</a>
-            <a
-                href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9Csomewhat%20surprised%E2%80%9D%20he%20had%20been,as%20Citalopram%20can%20be%20dangerous">[55]</a>
-            <a
-                href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Irish,have%20been%20prescribed%20another%20course">[56]</a>
-            Anti-depressants to blame for
-            death, mother says – The Irish Times
-        </p>
-        <p><a
-                href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622">https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622</a>
-        </p>
-        <p><a
-                href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Tang%20came%20to%20the%20attention,gain%20access%20to%20Styke%E2%80%99s%20room">[57]</a>
-            <a
-                href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=Wellesley%20in%202005,the%20wrongfulness%20of%20her%20actions">[58]</a>
-            <a
-                href="https://thetech.com/2011/02/08/annatang-v131-n3#:~:text=and%20her%20highs%20get%20higher%2C%E2%80%9D,the%20wrongfulness%20of%20her%20actions">[59]</a>
-            Anna Tang finished with court, now
-            a free woman | The Tech
-        </p>
-        <p><a href="https://thetech.com/2011/02/08/annatang-v131-n3">https://thetech.com/2011/02/08/annatang-v131-n3</a>
-        </p>
-        <p><a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=In%202008%2C%20the%20then%2037,is%20when%20her%20problems%20began">[60]</a>
-            <a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=this%20must%20have%C2%A0led%20to%20a,sleep%20and%20difficulty%20appreciating%20consequences">[61]</a>
-            <a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=During%20the%20next%20few%20months,daughters%20aged%20five%20and%20seven">[62]</a>
-            <a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=And%20at%20some%20point%20over,of%20her%20job%2C%20and%20income">[63]</a>
-            <a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Image%3A%20Effexor%20Have%20you%20heard,seller">[64]</a>
-            <a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Francoeur%E2%80%99s%20lawyer%2C%20Aaron%20Fox%2C%20summed,%E2%80%9D">[65]</a>
-            <a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=the%20Canadian%20Broadcasting%20Corporation%20%E2%80%9CIt,%E2%80%9D">[66]</a>
-            <a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html#:~:text=Problem%20is%2C%20even%20though%20Francoeur%E2%80%99s,200%2C%20could%20pose%20some%20problems">[67]</a>
-            From Medical Misdiagnosis to
-            Sexual Assault of a Minor – the Story of Michelle Francoeur
-        </p>
-        <p><a
-                href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html">https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html</a>
-        </p>
-        <p><a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=delusions%2C%20hallucinations%2C%20and%20%22out,have%20the%20necessary%20criminal%20responsibility">[68]</a>
-            <a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Adderall,have%20the%20necessary%20criminal%20responsibility">[69]</a>
-            <a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=daughter%20did%20not,have%20the%20necessary%20criminal%20responsibility">[70]</a>
-            <a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Ryan%20Ehlis%20,in%20deciding%20the%20plaintiffs">[71]</a>
-            <a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=Ehlis%2C%20a%20student%20at%20the,FDA">[72]</a>
-            <a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=%28Shire%29,evidence%20to%20rebut%20the%20presumption">[73]</a>
-            <a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/#:~:text=delusions%2C%20hallucinations%2C%20and%20%22out,not%20have%20the%20necessary%20criminal">[74]</a>
-            Ryan P. Ehlis; Angie Moreno, Individually, and As Surviving Parents of
-            Tyra Lynn Ehlis, Deceased, Appellants/cross Appellees, v. Shire Richwood, Inc.,
-            Now Known As Shire Us, Inc., Appellee/cross Appellant,shire Pharmaceuticals
-            Group, Plc, Defendant.product Liability Advisory Council, Incorporated;
-            Pharmaceutical Research and Manufacturers of America, Amici on Behalf of
-            Appellee, 367 F.3d 1013 (8th Cir. 2004) :: Justia
-        </p>
-        <p><a
-                href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/">https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/</a>
-        </p>
-        <p><a
-                href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY#:~:text=0100%201%20%20%20,suffered%20and%20died%20that%20way">[75]</a>
-            <a
-                href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY#:~:text=14%20%20%20%20,suicide%2C%20and%20that%20holds%20true">[76]</a>
-            <a href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY#:~:text=16%20%20%20with%20Lexapro,We%20have">[77]</a>
-            all_fda_hearings_combined.pdf
-        </p>
-        <p><a href="file:///\\file-EAyhcBzwK5YWsLr8CoA4UY">file://file-EAyhcBzwK5YWsLr8CoA4UY</a></p>
     </div>
+  </section>
+
+  <!-- Chapter 09: Footnotes & Cited Sources -->
+  <section class="chapter-section" id="footnotes-sources">
+    <div class="section-heading-row">
+      <span class="chapter-num num">09</span>
+      <h2>Footnotes &amp; Cited Sources</h2>
+    </div>
+
+    <ol class="footnotes-list">
+      <li id="fn1">Tarang Sharma et al., <i>Suicidality and aggression during antidepressant treatment: systematic
+          review and meta-analyses based on clinical study reports</i>, <b>BMJ</b> 2016;352:i65 <a
+          href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=an%20association%20with%20aggressive%20behavior,2.95">[20]</a><a
+          href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double#:~:text=When%20they%20separated%20the%20adult,5.04">[16]</a>.
+      </li>
+      <li id="fn2">Peter C. Gøtzsche, <i>Deadly Psychiatry and Organised Denial</i> (2015), at 100–104 (discussing
+        doubling of suicide attempts in antidepressant trials).</li>
+      <li id="fn3"><b>Tobin v. SmithKline Beecham Pharm.</b>, 164 F. Supp. 2d 1278 (D. Wyo. 2001) (upholding jury
+        verdict that Paxil caused homicide/suicide) <a
+          href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=by%20the%20jury%2C%20was%20of,%28See%20Trial">[34]</a>.
+      </li>
+      <li id="fn4"><b>Regina v. Hawkins</b>, [2001] New South Wales Supreme Court (Australia) (finding sertraline
+        induced strangulation of defendant’s wife) <a
+          href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=Hawkins%27%20actions%20were%20totally%20out,of%20character">[41]</a><a
+          href="https://www.theguardian.com/uk/2001/may/26/sarahboseley#:~:text=,said%20Judge%20Barry%20O%27Keefe">[42]</a>.
+      </li>
+      <li id="fn5">Leonie Fennell testimony, <i>East Wicklow Coroner’s Court</i> (2010) (inquest of Shane Clancy) <a
+          href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=%E2%80%9Csomewhat%20surprised%E2%80%9D%20he%20had%20been,as%20Citalopram%20can%20be%20dangerous">[55]</a><a
+          href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622#:~:text=Irish,have%20been%20prescribed%20another%20course">[56]</a>.
+      </li>
+      <li id="fn6">Kim Witczak (FDA Advocacy Testimony, 2004): Statement to the FDA Psychopharmacologic Drugs Advisory
+        Committee regarding family suicide on Lexapro (from combined FDA hearings transcript, refs. 75–77).</li>
+      <li id="fn7">Moncrieff et al., <i>The serotonin theory of depression: a systematic umbrella review</i>, <b>Mol.
+          Psychiatry</b> (2022) (finding no evidence of serotonin imbalance in depression) <a
+          href="https://pubmed.ncbi.nlm.nih.gov/35854107/#:~:text=43%2C165,antidepressant%20use%20reduces%20serotonin%20concentration">[83]</a>.
+      </li>
+      <li id="fn8">Australian TGA Safety Update, <i>Updated warnings about persistent sexual dysfunction for
+          antidepressants</i> (23 May 2024) <a
+          href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=Sexual%20dysfunction%20is%20a%20known,PIs%20in%20this%20drug%20class">[27]</a><a
+          href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants#:~:text=,%E2%80%93%20desvenlafaxine%2C%20duloxetine%20and%20venlafaxine">[84]</a>.
+      </li>
+      <li id="fn9">David Healy, <i>Expert Report</i> in Tobin v. GSK (2000) (on Paxil’s induction of akathisia,
+        agitation leading to violence) <a
+          href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1#:~:text=But%20evidence%20was%20presented%20in,he%20said">[33]</a><a
+          href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/#:~:text=by%20the%20jury%2C%20was%20of,%28See%20Trial">[34]</a>.
+      </li>
+      <li id="fn10"><b>In re Paxil Litigation</b> (Andrew Bodnar deposition, 2005) (GSK chief of clinical psychiatry
+        acknowledging misclassification of suicidal events in trials).</li>
+    </ol>
+
+    <p class="footnotes-note">Sources include FDA hearings, legal case records, scientific studies, and investigative
+      journalism as cited throughout this article.</p>
+
+    <div class="sources-toggle-bar">
+      <span class="sources-summary">Full Reference Directory (22 Cited Sources · Citations 1–84)</span>
+      <button type="button" class="sources-toggle-btn" (click)="toggleSources()" [attr.aria-expanded]="showAllSources()">
+        <span>{{ showAllSources() ? 'Hide References' : 'View All References' }}</span>
+        <mat-icon aria-hidden="true">{{ showAllSources() ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+    </div>
+
+    @if (showAllSources()) {
+      <ul class="source-index">
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://www.newyorker.com/magazine/2010/03/01/head-case-2">Head Case — The
+            New Yorker (2010)</a>
+          <span class="source-refs">Citations: 1–6, 8–14</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/35854107/">The serotonin theory of
+            depression: a systematic umbrella review of the evidence — PubMed (Moncrieff et al., 2022)</a>
+          <span class="source-refs">Citations: 7, 83</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://www.mdedge.com/pediatricnews/article/106100/depression/antidepressant-use-children-adolescents-may-double">Antidepressant
+            use in children, adolescents may double aggression, suicidality risk — MDedge</a>
+          <span class="source-refs">Citations: 15, 16, 20–23</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="/assets/pdf/Lexapro_Medication_Guide.pdf">FDA Approved Lexapro
+            (Escitalopram) Medication Guide (PDF)</a>
+          <span class="source-refs">Citations: 17–19</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://www.bmj.com/content/358/bmj.j3697/rr-4">Antidepressants increase
+            the risk of suicide, violence and homicide — BMJ Rapid Response</a>
+          <span class="source-refs">Citation: 24</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://x.com/woodymatters/status/1956445709785240039">Kim Witczak on X:
+            FDA investigation of homicidal ideation associated with antidepressants</a>
+          <span class="source-refs">Citation: 25</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1564177/">Antidepressants and
+            Violence: Problems at the Interface of Medicine and Law — PLoS Medicine / PMC</a>
+          <span class="source-refs">Citation: 26</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://www.tga.gov.au/news/safety-updates/updated-warnings-about-persistent-sexual-dysfunction-antidepressants">Updated
+            warnings about persistent sexual dysfunction for antidepressants — Therapeutic Goods Administration
+            (TGA)</a>
+          <span class="source-refs">Citations: 27, 28, 84</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/34627736/">Post-SSRI Sexual Dysfunction
+            (PSSD): Biological Plausibility — PubMed</a>
+          <span class="source-refs">Citation: 29</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://www.theguardian.com/uk/2001/jun/11/highereducation.medicalscience">Murder, suicide. A bitter
+            aftertaste for the 'wonder' depression drug — The Guardian (2001)</a>
+          <span class="source-refs">Citations: 30–32, 80</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://www.theguardian.com/uk/2001/jun/08/sarahboseley1">Drug 'drove
+            father to kill family' — The Guardian (2001)</a>
+          <span class="source-refs">Citations: 33, 35–40</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://law.justia.com/cases/federal/district-courts/FSupp2/164/1278/2459767/">Estates of Tobin Ex Rel.
+            Tobin v. SmithKline, 164 F. Supp. 2d 1278 (D. Wyo. 2001) — Justia</a>
+          <span class="source-refs">Citations: 34, 81, 82</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://www.theguardian.com/uk/2001/may/26/sarahboseley">Prozac class drug
+            blamed for killing — The Guardian (2001)</a>
+          <span class="source-refs">Citations: 41–47, 78, 79</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://www.madinamerica.com/2025/05/father-kills-son-because-of-antidepressants/">Father Kills Son
+            Because of Antidepressants — Mad In America (2025)</a>
+          <span class="source-refs">Citation: 48</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://www.rmoutlook.com/national-news/man-who-killed-son-waited-too-long-to-sue-antidepressant-maker-court-rules-2549043">Man
+            who killed son waited too long to sue antidepressant maker, court rules — Rocky Mountain Outlook</a>
+          <span class="source-refs">Citation: 49</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://davidhealy.org/professional-suicide-the-clancy-case/">Professional
+            Suicide — The Clancy Case — Dr. David Healy</a>
+          <span class="source-refs">Citation: 50</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://cchrireland.ie/rest-in-peace/">Rest in Peace — Citizens Commission
+            on Human Rights Ireland</a>
+          <span class="source-refs">Citation: 51</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://www.irishtimes.com/news/anti-depressants-to-blame-for-death-mother-says-1.652622">Anti-depressants
+            to blame for death, mother says — The Irish Times</a>
+          <span class="source-refs">Citations: 52–56</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer" href="https://thetech.com/2011/02/08/annatang-v131-n3">Anna Tang finished with
+            court, now a free woman — The Tech (MIT)</a>
+          <span class="source-refs">Citations: 57–59</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://www.lawyersandsettlements.com/blog/from-medical-misdiagnosis-to-sexual-assault-of-a-minor-the-story-of-michelle-francoeur.html">From
+            Medical Misdiagnosis to Sexual Assault of a Minor — The Story of Michelle Francoeur</a>
+          <span class="source-refs">Citations: 60–67</span>
+        </li>
+        <li>
+          <a class="source-title-link" target="_blank" rel="noopener noreferrer"
+            href="https://law.justia.com/cases/federal/appellate-courts/F3/367/1013/495736/">Ryan P. Ehlis v. Shire
+            Richwood, Inc., 367 F.3d 1013 (8th Cir. 2004) — Justia</a>
+          <span class="source-refs">Citations: 68–74</span>
+        </li>
+        <li>
+          <span class="source-title-link">FDA Psychopharmacologic Drugs Advisory Committee Hearings Transcript
+            (Combined Record)</span>
+          <span class="source-refs">Citations: 75–77 (see Footnote 6)</span>
+        </li>
+      </ul>
+    }
+  </section>
+
+  <!-- Article Footer -->
+  <footer class="article-footer">
+    <div class="footer-links">
+      <a routerLink="/scientific-research">
+        <span>Scientific Research Archive</span>
+        <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+      </a>
+      <a routerLink="/other-patients">
+        <span>Patient Case Archive</span>
+        <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+      </a>
+    </div>
+    <button type="button" class="top-btn" (click)="scrollToTop()">
+      <mat-icon aria-hidden="true">arrow_upward</mat-icon>
+      <span>Back to top</span>
+    </button>
+  </footer>
 </article>
+
+<!-- Accessible Portrait Lightbox -->
+@if (lightboxPortrait(); as portrait) {
+  <div class="lightbox-backdrop" (click)="closeLightbox()" role="dialog" aria-modal="true"
+    [attr.aria-label]="portrait.alt">
+    <div class="lightbox-dialog" (click)="$event.stopPropagation()">
+      <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close portrait">
+        <mat-icon aria-hidden="true">close</mat-icon>
+      </button>
+      <img [src]="portrait.src" [alt]="portrait.alt" referrerpolicy="no-referrer" />
+      <p class="lightbox-caption">{{ portrait.caption }}</p>
+    </div>
+  </div>
+}

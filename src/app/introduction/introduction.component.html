@@ -1,322 +1,539 @@
-<section class="introduction-article">
-    <!-- Modal Dialog -->
-    <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
-        <div class="modal-dialog" (click)="$event.stopPropagation()">
-            <button class="modal-close" (click)="closeModal()">&times;</button>
+<article class="introduction-article intro-editorial">
+  <!-- Modal Dialog -->
+  @if (showModal) {
+    <div class="modal-overlay" (click)="closeModal()" role="dialog" aria-modal="true" aria-label="Stay Informed">
+      <div class="modal-dialog" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="closeModal()" aria-label="Close dialog">
+          <mat-icon aria-hidden="true">close</mat-icon>
+        </button>
 
-            <div *ngIf="!modalSubmitted" class="modal-content">
-                <h2>Stay Informed</h2>
-                <p>Join our community to receive updates about wrongful SSRI convictions and help raise awareness about
-                    medication-induced violence.</p>
+        @if (!modalSubmitted) {
+          <div class="modal-content">
+            <h2>Stay Informed</h2>
+            <p>Join our community to receive updates about wrongful SSRI convictions and help raise awareness about
+              medication-induced violence.</p>
 
-                <form [formGroup]="subscribeForm" (ngSubmit)="submitForm()">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" formControlName="name"
-                            placeholder="Enter your name" />
-                    </div>
+            <form [formGroup]="subscribeForm" (ngSubmit)="submitForm()">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" formControlName="name" placeholder="Enter your name" />
+              </div>
 
-                    <div class="form-group">
-                        <label for="location">Location</label>
-                        <input type="text" id="location" formControlName="location"
-                            placeholder="City, State or Country" />
-                    </div>
+              <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" formControlName="location" placeholder="City, State or Country" />
+              </div>
 
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" formControlName="email"
-                            placeholder="your.email@example.com" />
-                    </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" formControlName="email" placeholder="your.email@example.com" />
+              </div>
 
-                    <div class="form-actions">
-                        <button type="submit" class="btn-submit" [disabled]="subscribeForm.invalid">Submit</button>
-                        <button type="button" class="btn-cancel" (click)="closeModal()">No Thanks</button>
-                    </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-submit" [disabled]="subscribeForm.invalid">Submit</button>
+                <button type="button" class="btn-cancel" (click)="closeModal()">No Thanks</button>
+              </div>
 
-                    <p class="privacy-note">We respect your privacy. Your information will never be shared.</p>
-                </form>
-            </div>
-
-            <div *ngIf="modalSubmitted" class="modal-content thank-you">
-                <h2>Thank You!</h2>
-                <p>Your information has been received. We'll keep you updated on important developments.</p>
-            </div>
-        </div>
+              <p class="privacy-note">We respect your privacy. Your information will never be shared.</p>
+            </form>
+          </div>
+        } @else {
+          <div class="modal-content thank-you">
+            <h2>Thank You!</h2>
+            <p>Your information has been received. We'll keep you updated on important developments.</p>
+          </div>
+        }
+      </div>
     </div>
+  }
 
-    <div class="donate"><a class="btn btn-accent" href="https://gofund.me/996dab80" target="_blank"
-            rel="noopener">DONATE</a></div>
+  <!-- Editorial Header -->
+  <header class="page-header">
+    <div class="header-top-row">
+      <div class="page-kicker">
+        <span>Public Safety &amp; Legal Archive</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>People v. Bathen</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>FDA FAERS Evidence</span>
+      </div>
+      <a class="donate-cta" href="https://gofund.me/996dab80" target="_blank" rel="noopener noreferrer">
+        <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+        <span>Donate</span>
+      </a>
+    </div>
 
     <h1>The Crisis of Wrongful SSRI Convictions</h1>
 
-    <p class="lead"><a href="http://www.antidepressantstatistics.com">Thousands of people every year are harmed by SSRI
-            antidepressants</a> that cause both homicide and suicide at all ages. Many patients treated with these
-        substances are convicted of crimes caused by the medication.</p>
+    <p class="deck">
+      <a href="http://www.antidepressantstatistics.com" target="_blank" rel="noopener noreferrer">Thousands of people
+        every year are harmed by SSRI antidepressants</a> that cause both homicide and suicide at all ages. Many
+      patients treated with these substances are convicted of crimes caused by the medication.
+    </p>
+  </header>
 
-    <div class="video-callout">
-        <h3>FDA Hearing Testimony</h3>
-        <video #fdaVideo width="100%" height="auto" autoplay controls muted>
-            <source src="/assets/videos/All_FDA_Testimonies_02.mp4" type="video/mp4">
-            Sorry, your browser doesn't support embedded videos.
+  <!-- Section 1: FDA Hearing Testimony -->
+  <section class="editorial-section" aria-labelledby="fda-hearing-heading">
+    <div class="section-heading-row">
+      <h2 id="fda-hearing-heading">FDA Hearing Testimony</h2>
+      <span class="section-meta">September 20, 1991 · Rockville, Maryland</span>
+    </div>
+
+    <figure class="video-figure">
+      <div class="video-frame">
+        <video #fdaVideo autoplay controls muted playsinline>
+          <source src="/assets/videos/All_FDA_Testimonies_02.mp4" type="video/mp4" />
+          Sorry, your browser doesn't support embedded videos.
         </video>
-        <p>September 20, 1991 - FDA Psychopharmacologic Drugs Advisory Hearing, Psychopharmacologic Drugs Advisory
-            Committee, Conference Rooms D/E, Parklawn Building, Rockville Maryland</p>
+      </div>
+      <figcaption>
+        September 20, 1991 — FDA Psychopharmacologic Drugs Advisory Hearing, Psychopharmacologic Drugs Advisory
+        Committee, Conference Rooms D/E, Parklawn Building, Rockville, Maryland.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 2: Case Overview & Live FDA FAERS Sidebar -->
+  <section class="editorial-section" aria-labelledby="case-overview-heading">
+    <div class="section-heading-row">
+      <h2 id="case-overview-heading">Case Overview &amp; FDA Adverse Event Record</h2>
+      <span class="section-meta">San Diego Superior Court No. SCS 294342 · Appeal No. D074538</span>
     </div>
 
+    <div class="editorial-split">
+      <div class="prose-column">
+        <p>Benjamin Bathen was wrongfully convicted of three counts of <a
+            href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=422"
+            target="_blank" rel="noopener noreferrer">PC 422 criminal threats</a> in California in June of 2018 and
+          sentenced to two years in the California State Penitentiary. He served 10.5 months and completed both his
+          sentence and his Parole with no disciplinary violations.</p>
 
+        <p><strong class="emphasis-ink">This conviction is false.</strong> <a class="strong-link"
+            routerLink="/dna-evidence">DNA evidence</a> proves the verbal statements captured on the confidential
+          voicemail of his therapist were caused by the SSRI antidepressant Escitalopram. Ironically, it is the same
+          therapist who spent four years convincing Mr. Bathen to take antidepressant medication who then filed criminal
+          charges against him from <a routerLink="/immediate">2,600 miles away</a> for displaying the serious side
+          effects of antidepressant medication.</p>
 
-    <p>Benjamin Bathen was wrongfully convicted of three counts of <a
-            href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=422">PC 422
-            criminal threats</a> in California in June of 2018 and sentenced to two years in the California state
-        Penitentiary. He served 10.5 months and completed both his sentence and his Parole with no disciplinary
-        violations.</p>
+        <p>Although Involuntary Intoxication laws exist in most states to prevent patients from being incarcerated as
+          the result of doctors' prescriptions, this defense is often overruled, suppressed, and ignored by the courts.
+          Currently, multiple patients who were treated with SSRI antidepressants and other psycho-active medications
+          without being warned about violence as a side effect are <a routerLink="/other-patients">serving prison time
+            including life sentences for trusting their doctor</a>.</p>
 
-    <p><span class="bold">This conviction is false.</span> <a class="bold" routerLink="/dna-evidence"> DNA
-            evidence </a>proves the verbal statements captured on the confidential voicemail
-        of
-        his therapist were
-        caused by the SSRI antidepressant
-        Ecitalopram. Ironically it's the same therapist who spent four years convincing Mr. Bathen to take
-        antidepressant
-        medication who then filed criminal charges against him from <a routerLink="/immediate">2600
-            miles away</a> for displaying the serious side
-        effects
-        of antidepressant medication</p>
+        <p>This reaction occurred eight years after the last therapy session due to the fact that once a patient has
+          taken the medication and transitioned off of it, they can never take that medication again. This is referred
+          to as the &ldquo;kindling effect.&rdquo; Each successive cycle of the medication dramatically increases the
+          severity of the side effects. The specific advice that Dr. Carolyn Francis Jacobs gave her patient was,
+          &ldquo;Ok, you will have to take this medication on and off for the remainder of your life to manage the
+          symptoms of depression!&rdquo; The most severe adverse drug events occur the second or the third time that the
+          medication is reintroduced. The other major factor that exponentially increases the likelihood of an adverse
+          drug event is taking the generic form of the medication. Eventually the adverse drug events kill the patient,
+          not the doctor located <a routerLink="/immediate">2,600 miles away</a>. Although these medications were never
+          tested for longer than six weeks, and were not intended for long-term use, many doctors continue to prescribe
+          them for years at a time without monitoring their patients as required by the FDA guidelines.</p>
 
+        <p>Some of the side effects of SSRI antidepressants are Homicide, Homicidal ideation, Homicidal Threats,
+          Inappropriate Sexual Behavior, and rage episodes. Mr. Bathen experienced Akathisia, Tardive Dyskinesia, and
+          Serotonin Toxicity both before and after calling the emergency number.</p>
 
+        <p>Should Anesthesiologists be allowed to file criminal charges against their patients for falling asleep during
+          a complicated medical procedure? Should dentists be allowed to incarcerate their patients for using
+          fluoride-based toothpaste and remembering to floss? What exactly is a <a routerLink="/frim">FRIM</a>? These and
+          other questions are brought up by People vs. Bathen and related case Bathen vs. Allison, San Diego County
+          Superior Court Case No. SCS 294342, Related Court of Appeal No. D074538.</p>
 
+        <p>Patients are not warned about these side effects when they are told to take the medication. Instead they are
+          told that the medication is very safe, that adverse reactions are extremely rare, and that a chemical
+          imbalance is what is causing their depression. All of these statements are false.</p>
 
+        <p>No warning is issued to patients about the potential for violence as a side effect. Both terms
+          &ldquo;Akathisia&rdquo; and &ldquo;Tardive Dyskinesia&rdquo; have been excluded from the medication guide
+          provided to patients. It is impossible for a patient to recognize the side effects of the medication in
+          themselves before an adverse drug event occurs. This is due to the fact that the side effects are a sign of
+          neurotoxicity or brain damage. People with brain damage do not diagnose themselves with brain damage since
+          doing so would require the use of a fully functional brain. Going to work for the California Attorney
+          General's office does not require the use of a fully functional brain.</p>
+      </div>
 
-
-    <figure class="float-figure float-right sm">
-        <div class="stats-callout">
-            <img src="/assets/images/FDA.jpg" alt="FDA Logo" class="fda-logo" />
+      <!-- Structured FDA FAERS Data Rail -->
+      <aside class="faers-panel" aria-label="Lexapro and Escitalopram FDA FAERS Adverse Event Reports">
+        <div class="faers-header">
+          <div class="faers-title-wrap">
             <h3>Lexapro Adverse Event Reports</h3>
-            <p>Lexapro and Escitalopram FDA FAERs Adverse Drug Event Reports by Reaction</p>
-            <div class="progress-bar" *ngIf="service.loading">
-                <div class="progress-fill" [style.width.%]="service.progress"></div>
-            </div>
-            <ul>
-                <li *ngFor="let searchterm of service.searchTerms">{{searchterm}}: {{service.stats.get(searchterm)}}
-                </li>
-            </ul>
+            <p>Lexapro &amp; Escitalopram FDA FAERS reports by reaction</p>
+          </div>
+          <img src="/assets/images/FDA.jpg" alt="U.S. Food and Drug Administration logo" class="fda-logo"
+            loading="lazy" referrerpolicy="no-referrer" />
         </div>
-    </figure>
 
-    <p>Although Involuntary Intoxication laws exist in most states to prevent patients from being
-        incarcerated as
-        the result of doctors' prescriptions, this defense is often overruled, suppressed, and ignored by the
-        courts. Currently, multiple patients who were treated with SSRI antidepressants and other psycho-active
-        medications without being warned about violence as a side effect are <a routerLink="/other-patients">serving
-            prison time including life sentences for trusting their doctor.</a></p>
+        @if (service.loading) {
+          <div class="progress-track" role="progressbar" [attr.aria-valuenow]="service.progress" aria-valuemin="0"
+            aria-valuemax="100">
+            <div class="progress-fill" [style.width.%]="service.progress"></div>
+          </div>
+        }
 
+        <dl class="faers-list">
+          @for (searchterm of service.searchTerms; track searchterm) {
+            <div class="faers-row">
+              <dt>{{ searchterm }}</dt>
+              <dd class="num">{{ getStatDisplay(searchterm) }}</dd>
+            </div>
+          }
+        </dl>
 
-    <p> This reaction occurred eight years after the last therapy session due to the fact that once a
-        patient has taken
-        the
-        medication and
-        transitioned off of it, they can never take that
-        medication again. This is referred to as the "kindling effect". Each successive cycle of the medication
-        dramatically increases the
-        severity
-        of the side effects. The specific advice that Dr. Carolyn Francis Jacobs gave her patient was, "Ok, you will
-        have to take this medication on and off for the remainder of your life to manage the symptoms of depression!"
-        The most severe adverse drug events
-        occur the second or the third time that the medication is reintroduced.
+        <div class="faers-footer">
+          <span>Source: openFDA FAERS Database</span>
+          <a routerLink="/fda">Explore full data</a>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-        The other major factor that exponentially increases the likelyhood of an adverse drug event is
-        taking the generic form of the medication. Eventually the adverse drug events kill the patient not the doctor
-        located <a routerLink="/immediate">2600
-            miles away.</a> Although these medications were never tested for longer than six weeks, and were not
-        intended for long term use, many doctors
-        continue to prescribe them for years at a time without monitoring their patients as required by the FDA
-        guidelines.
-    </p>
+  <!-- Section 3: Clinical Evidence & Confidential Audio -->
+  <section class="editorial-section" aria-labelledby="clinical-evidence-heading">
+    <div class="section-heading-row">
+      <h2 id="clinical-evidence-heading">Clinical Research &amp; Therapeutic Record</h2>
+      <span class="section-meta">Peer-Reviewed Literature · Confidential Audio · BMJ Review</span>
+    </div>
 
-    <p>Some of the side effects of SSRI antidepressants are Homicide, Homicidal ideation, Homicidal Threats,
-        Innapropriate Sexual Behavior and rage episodes. Mr. Bathen experienced Akathisia, Taridive Dyskenisia, and
-        Serotonin Toxicity both before and after calling the emergency number.</p>
+    <!-- Yassa Exhibit + Confidential Audio Split -->
+    <div class="evidence-pair">
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/yassa_92_percent_td.jpg', 'Functional impairment study by R. Yassa', 'Functional impairment in medical and psychosocial dimensions — R. Yassa')">
+          <img src="/assets/images/yassa_92_percent_td.jpg" alt="Functional impairment study by R. Yassa"
+            loading="lazy" referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+            <span>Enlarge figure</span>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">
+          <span><strong>Fig. 1</strong> — Functional impairment in medical and psychosocial dimensions (R. Yassa).</span>
+          <a class="inline-ext-link" href="https://www.madinamerica.com/wp-content/uploads/2010/04/Yassa.pdf"
+            target="_blank" rel="noopener noreferrer">
+            <span>Read study PDF</span>
+            <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          </a>
+        </figcaption>
+      </figure>
 
-    <p>Should Anesthesiologists be allowed to file criminal charges against their patients for falling asleep during a
-        complicated medical procedure? Should dentists be allowed to incarcerate their patients for using floride based
-        toothpaste and remembering to floss? What exactly is a <a routerLink="/frim">FRIM</a>? These and other questions
-        are brought up by the people vs. Bathen and related case Bathen vs. Allison San Diego County Superior Court Case
-        No. Scs 294342 Related Court Of Appeal No. D074538</p>
+      <div class="audio-exhibit">
+        <div class="audio-exhibit-header">
+          <span class="audio-kicker">
+            <mat-icon aria-hidden="true">lock</mat-icon>
+            <span>Confidential Therapeutic Audio</span>
+          </span>
+          <span class="audio-subnote">The audio recordings are confidential</span>
+        </div>
 
-    <p>Patients are not warned about these side effects when they are told to take the medication. Instead they are told
-        that the medication is very safe, that adverse reactions are extremely rare and that a chemical imbalance is
-        what is
-        causing their depression. All of these statements are false.</p>
-
-    <p>No warning is issued to patients about the potential for violence as a side effect. Both terms "Akathisia" and
-        "Tardive Dyskenisia" have been excluded from the medication guide provided to patients. It is impossible for a
-        patient to
-        recognize the side effects of the medication in themself before an adverse drug
-        event occurs. This is due to the fact that the side effects are a sign of neurotoxicity or brain damage. People
-        with brain damage do not diagnose themselves with brain damage since doing so would require the use of a fully
-        functional brain. Going to work for the California Attorney General's office does not require the use of a fully
-        functional brain.</p>
-
-    <figure class="float-figure float-left sm">
-        <a href="https://www.madinamerica.com/wp-content/uploads/2010/04/Yassa.pdf">
-            <img src="/assets/images/yassa_92_percent_td.jpg" alt="Functional impairment study" />
-        </a>
-        <figcaption>Functional impairment in medical and psychosocial dimensions - R. Yassa</figcaption>
-    </figure>
-
-    <figure class="audio-figure center">
-        <figcaption class="audio-caption">the audio recordings are confidential</figcaption>
-        <audio #introAudio class="audio-player" controls preload="metadata">
-            <source src="/assets/audio/JacobsAnsweringMachine.mp3" type="audio/mp3">
+        <div class="audio-player-wrap">
+          <audio #introAudio class="audio-player" controls preload="metadata">
+            <source src="/assets/audio/JacobsAnsweringMachine.mp3" type="audio/mp3" />
             Your browser does not support the audio element.
-        </audio>
-    </figure>
+          </audio>
+        </div>
 
-    <p class="ethics-note"><strong>Confidentiality &amp; privilege:</strong> This recording was made in a therapeutic context and may be protected by psychotherapist–patient privilege under California law (see Cal. Evid. Code §§ 1010–1027) and by professional confidentiality obligations. The American Psychological Association's Ethical Principles and Code of Conduct require psychologists to protect client confidentiality and limit disclosure except as required or permitted by law (see APA Ethics Code, Standard 4.01). Playback or public dissemination of therapy recordings can raise legal and ethical issues and may be inadmissible or require a court order or explicit client waiver.</p>
+        <p class="ethics-note">
+          <strong>Confidentiality &amp; privilege:</strong> This recording was made in a therapeutic context and may be
+          protected by psychotherapist&ndash;patient privilege under California law (see Cal. Evid. Code &sect;&sect;
+          1010&ndash;1027) and by professional confidentiality obligations. The American Psychological Association's
+          Ethical Principles and Code of Conduct require psychologists to protect client confidentiality and limit
+          disclosure except as required or permitted by law (see APA Ethics Code, Standard 4.01). Playback or public
+          dissemination of therapy recordings can raise legal and ethical issues and may be inadmissible or require a
+          court order or explicit client waiver.
+        </p>
+      </div>
+    </div>
 
-    <p>When Dr. Carolyn Francis Jacobs started Mr. Bathen on Prozac in 2004 she also provided a confidential emergency
-        phone number to call "anytime day or night",
-        she was very specific and repeated multiple times that this was the phone number to call. She did not disclose
-        that the medication causes patients to murder their own family members.
-        Dr. Jacobs impeached herself under oath at the trial claiming that a formal termination of therapy took place.
-        It did not. Therapy was never formally terminated but came to an abrupt
-        stop when Dr. Jacobs had a prozac fueled rage episode in September of 2008, began screaming at the top of her
-        lungs in the middle of the last therapy session and abruptly hung up the phone after saying "It's fine if you
-        call me back."
-    </p>
+    <div class="prose-flow">
+      <p>When Dr. Carolyn Francis Jacobs started Mr. Bathen on Prozac in 2004 she also provided a confidential emergency
+        phone number to call &ldquo;anytime day or night&rdquo;; she was very specific and repeated multiple times that
+        this was the phone number to call. She did not disclose that the medication causes patients to murder their own
+        family members. Dr. Jacobs impeached herself under oath at the trial claiming that a formal termination of
+        therapy took place. It did not. Therapy was never formally terminated but came to an abrupt stop when Dr. Jacobs
+        had a Prozac-fueled rage episode in September of 2008, began screaming at the top of her lungs in the middle of
+        the last therapy session, and abruptly hung up the phone after saying &ldquo;It's fine if you call me
+        back.&rdquo;</p>
+    </div>
 
-    <figure class="float-figure float-right sm blood-large">
-        <img src="/assets/images/blood_on_your_hands.jpg" alt="Blood on your hands" />
-        <figcaption>Blood on your hands</figcaption>
-    </figure>
+    <!-- BMJ Systematic Review + Blood on Your Hands -->
+    <div class="media-prose-split">
+      <div class="prose-column">
+        <p>A systematic review of 70 double-blind placebo-controlled trials internationally shows that some of the most
+          common life-threatening adverse reactions to SSRI antidepressants are homicidal threats, verbally abusive and
+          aggressive threats, increased hostility, aggressiveness, rage, or anger along with sexual molestation and
+          uncontrollable rage episodes.</p>
 
-    <p>A systematic review of 70 double blind placebo controlled trials internationally, shows that some of the most
-        common life threatening adverse reactions to SSRI
-        antidepressants are, homicidal threats, verbally abusive and aggressive threats, increased hostility,
-        aggressiveness, rage, or anger along with sexual molestation and uncontrollable rage episodes.</p>
-
-    <a href="https://www.bmj.com/content/352/bmj.i65.full.pdf+html">
-        <p>"Only patient narratives were available for serious events and they included homicidal threat, homicidal
-            ideation, assault, sexual molestation, and a threat to take a gun to school (all five participants receiving
-            sertraline), damage to property, punching household items, aggressive assault, verbally abusive and
-            aggressive threats (all five participants receiving paroxetine), and belligerence (fluoxetine). Details were
-            unavailable for non-serious events, as they were either listed in adverse events tables or given in the
+        <blockquote class="editorial-quote">
+          <p>&ldquo;Only patient narratives were available for serious events and they included homicidal threat,
+            homicidal ideation, assault, sexual molestation, and a threat to take a gun to school (all five participants
+            receiving sertraline), damage to property, punching household items, aggressive assault, verbally abusive
+            and aggressive threats (all five participants receiving paroxetine), and belligerence (fluoxetine). Details
+            were unavailable for non-serious events, as they were either listed in adverse events tables or given in the
             appendix of individual patient listings without any narratives. These events were increased hostility,
-            aggressiveness, rage, or anger."</p>
-    </a>
+            aggressiveness, rage, or anger.&rdquo;</p>
+          <footer>
+            <a href="https://www.bmj.com/content/352/bmj.i65.full.pdf+html" target="_blank" rel="noopener noreferrer">
+              <span>BMJ Systematic Review (352:i65) — Read full study</span>
+              <mat-icon aria-hidden="true">open_in_new</mat-icon>
+            </a>
+          </footer>
+        </blockquote>
+      </div>
 
-    <p>The 2017 FDA approved medication guide for Lexapro(Escitalopram) excludes any reference to Akathisia, Tardive
-        Dyskenisia, or Homicidal ideation, due to heavy
-        pharmaceutical lobbying and funding, despite the fact that {{service.stats.get('Akathisia')}} reports have been
-        received for Akathisia, {{service.stats.get('Tardive Dyskenisia')}} reports have been received for Tardive
-        Dyskenisia, and {{service.stats.get('Homicidal Ideation')}} adverse drug event reports have been recieved
-        attributing 'Homicidal Ideation' to Lexapro and Escitalopram.
-    </p>
-
-
-
-    <p>There is no reasonable way that a patient who is
-        told the only side effects are
-        insomnia, weight gain would know this information.</p>
-
-    <p>Once a patient starts on the medication, they are no longer
-        able to monitor their own behavior. SSRI medication reduces brain activity in the frontal lobe and central brain
-        resulting in a partial chemical lobotomy.</p>
-
-    <div class="grid-container center">
-        <img class="grid-item" src="/assets/images/CallYourHealthcarePractitionerRightAway_small.jpg"
-            matTooltip="The FDA approved medication guide specifically instructs patients to call their healthcare practitioner right away, that means the healthcare practitioner who told you to take the antidepressant, not the guy who squeezes your nuts on an annual basis" />
-        <object data="/assets/pdf/Lexapro_Medication_Guide.pdf" type="application/pdf" class="grid-item pdf"
-            style="width:100%; height:100%"></object>
+      <figure class="exhibit-card aside-exhibit">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/blood_on_your_hands.jpg', 'Blood on your hands', 'Blood on your hands')">
+          <img src="/assets/images/blood_on_your_hands.jpg" alt="Blood on your hands" loading="lazy"
+            referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+            <span>Enlarge image</span>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption caption-alert">
+          <span>Blood on your hands</span>
+        </figcaption>
+      </figure>
     </div>
 
-    <p>By repeatedly suppressing <a class="bold" routerLink="/dna-evidence"> DNA evidence </a> and denying a
-        hearing at both the state and federal level, the judges
-        in
-        these cases
-        continue to
-        enable pharmaceutical companies and the FDA to continue to allow incidents like the one in the FDA
-        detailed
-        report below, in which an adult male kills all of his children and then commits suicide by firearm, to
-        occur on a
-        national and global scale. Why?? They want their judgements to be final, and they will be for patients who
-        continue to take SSRI antidepressants with no warning.</p>
+    <!-- Medication Guide Omissions & Primary Document Viewer -->
+    <div class="prose-flow">
+      <p>The 2017 FDA-approved medication guide for Lexapro (Escitalopram) excludes any reference to Akathisia, Tardive
+        Dyskinesia, or Homicidal Ideation due to heavy pharmaceutical lobbying and funding, despite the fact that
+        <strong class="num">{{ getStatDisplay('Akathisia') }}</strong> reports have been received for Akathisia,
+        <strong class="num">{{ getStatDisplay('Tardive dyskinesia') }}</strong> reports have been received for Tardive
+        Dyskinesia, and <strong class="num">{{ getStatDisplay('Homicidal ideation') }}</strong> adverse drug event
+        reports have been received attributing &ldquo;Homicidal Ideation&rdquo; to Lexapro and Escitalopram.</p>
 
-    <div class="image-grid">
-        <img src="/assets/images/FDA_detailed_reports/Lexapro/6150282_page_01.png" alt="FDA report page 1" />
-        <img src="/assets/images/FDA_detailed_reports/Lexapro/6150282_page_02.png" alt="FDA report page 2" />
+      <p>There is no reasonable way that a patient who is told the only side effects are insomnia and weight gain would
+        know this information.</p>
+
+      <p>Once a patient starts on the medication, they are no longer able to monitor their own behavior. SSRI medication
+        reduces brain activity in the frontal lobe and central brain resulting in a partial chemical lobotomy.</p>
     </div>
 
-    <div class="float-group">
-        <figure class="float-figure float-right">
-            <img src="/assets/images/Other_Patients/Lindsay_Clancy.jpg" alt="Lindsay Clancy and her children" />
-        </figure>
+    <div class="medguide-grid">
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          matTooltip="The FDA approved medication guide specifically instructs patients to call their healthcare practitioner right away, that means the healthcare practitioner who told you to take the antidepressant, not the guy who squeezes your nuts on an annual basis"
+          (click)="openLightbox('/assets/images/CallYourHealthcarePractitionerRightAway_small.jpg', 'FDA Medication Guide excerpt instructing patients to call their healthcare practitioner right away', 'FDA Approved Medication Guide — Call Your Healthcare Practitioner Right Away')">
+          <img src="/assets/images/CallYourHealthcarePractitionerRightAway_small.jpg"
+            alt="FDA Medication Guide excerpt instructing patients to call their healthcare practitioner right away"
+            loading="lazy" referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+            <span>Enlarge excerpt</span>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">
+          <span><strong>Fig. 2</strong> — FDA Medication Guide excerpt: &ldquo;Call your healthcare practitioner right
+            away.&rdquo;</span>
+        </figcaption>
+      </figure>
 
-        <p>One year, three months and nine days after Judge Michael M. Anello a Federal judge with all the power of the
-            Federal Government of the United States denied both the Habeas Petition and the Certificate of Apealability
-            in
-            Mr. Bathen's case even after viewing the FDA statistics and screenshots of the FDA's FAERs dashboard showing
-            both suicides and homicides occuring as a result of prescriptions for SSRI antidepressants, the woman in the
-            picture below, Lindsay Clancy was prescribed Prozac and strangled all three children in the picture. All of
-            the
-            children are dead, Lindsay is paralyzed from the waist down and on trial from her hospital bed for murder.
-            Clearly these incidents could have been prevented if anybody anywhere could convince the judiciary to stop
-            ignoring DNA evidence and the law and hold the pharmaceutical companies that are knowingly distributing an
-            amphetamine like stimulant with a side effect of murder to the public with no warning. Lindsay Clancy is not
-            guilty and will live the rest of her life paralyzed knowing that she murdered her own kids. Neither the
-            state or
-            Federal court system has taken any action to prevent further incidents and continue to attempt to conceal
-            any
-            form of truth, evidence reason or the law. This is only one example of many <a
-                href="http://antidepressantstatistics.com">thousands of incidents occurring </a> all over the country as
-            a
-            result of prescriptions for these drugs. The FDA estimates that only one to ten percent of the actual
-            incidents
-            that occur are reported via the Medwatch/Federal adverse event reporting system. Patrick Clancy, words
-            cannot
-            express how sorry we are for your loss. Elli Lilly can and should be held accountable for stealing the lives
-            of
-            these children and many thousands of others.</p>
+      <div class="doc-exhibit">
+        <div class="doc-exhibit-header">
+          <span class="doc-exhibit-title">
+            <mat-icon aria-hidden="true">description</mat-icon>
+            <span>FDA Approved Lexapro Medication Guide (PDF)</span>
+          </span>
+          <a class="doc-link" [href]="medicationguide" target="_blank" rel="noopener noreferrer">
+            <span>Open PDF</span>
+            <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          </a>
+        </div>
+        <object data="/assets/pdf/Lexapro_Medication_Guide.pdf" type="application/pdf" class="pdf"
+          aria-label="Lexapro Medication Guide PDF"></object>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: FDA Detailed Report Exhibits -->
+  <section class="editorial-section" aria-labelledby="fda-report-heading">
+    <div class="section-heading-row">
+      <h2 id="fda-report-heading">FDA Detailed Adverse Event Report</h2>
+      <span class="section-meta">Lexapro (Escitalopram) · Case Report #6150282</span>
     </div>
 
-    <div class="float-group">
-        <figure class="float-figure float-left sm">
-            <img src="/assets/images/Other_Patients/AndreaYates-Collage.jpg" alt="Andrea Yates and her children" />
-        </figure>
-
-        <p>This incident is a mirror of when Andrea Yates drowned all five of her children after
-            being prescribed over the maximum dose of Effexor, an SSRI antidepressant. The courts ignore the fact that
-            the
-            medical community has been aware of that these incidents would occur since the late eighties and continued
-            to
-            prescribe these dangerous drugs under false pretenses anyway. While the courts, defense attorney's and
-            prosecutors blame adverse drug events on anything other than the drugs mental health care markets as a cure,
-            it
-            is clear that psychiatric drugs are not the solution to the problem, they are the problem.</p>
-
-        <p>Hunting down the patients who through no fault of their own followed their doctors drug recommendation,
-            locking
-            them in a cage, having them
-            watch
-            episodes of insane violence in prison including, stabbings, beatings, and threats of sexual violence,
-            telling
-            them to take another prescription for Prozac(fluoxetine), and having prison guards and race based gang
-            members
-            scream racial slurs at them, will not decrease the likelihood that the patients will eventually
-            commit an act of violence.</p>
+    <div class="prose-flow">
+      <p>By repeatedly suppressing <a class="strong-link" routerLink="/dna-evidence">DNA evidence</a> and denying a
+        hearing at both the state and federal level, the judges in these cases continue to enable pharmaceutical
+        companies and the FDA to allow incidents like the one in the FDA detailed report below, in which an adult male
+        kills all of his children and then commits suicide by firearm, to occur on a national and global scale. Why?
+        They want their judgements to be final, and they will be for patients who continue to take SSRI antidepressants
+        with no warning.</p>
     </div>
 
-    <p>For every one dollar that activists, research scientists, surviving family members and patients can contribute to
-        raise awareness, or advocate for removing these drugs from the market, the pharmaceutical industry can run a
-        multi million dollar advertising campaign and not miss it. Daily sales of prozac alone currently exceed eight
-        million dollars a day. Up to 65% of the U.S. Food and Drug Administrations current funding comes in the form of
+    <div class="report-pages-grid">
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/FDA_detailed_reports/Lexapro/6150282_page_01.png', 'FDA detailed adverse event report 6150282 page 1', 'FDA Detailed Report #6150282 (Lexapro) — Page 1 of 2')">
+          <img src="/assets/images/FDA_detailed_reports/Lexapro/6150282_page_01.png"
+            alt="FDA detailed adverse event report 6150282 page 1" loading="lazy" referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+            <span>Inspect Page 1</span>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">
+          <span><strong>Exhibit A</strong> — FDA Detailed Report #6150282, Page 1 of 2</span>
+        </figcaption>
+      </figure>
+
+      <figure class="exhibit-card">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/FDA_detailed_reports/Lexapro/6150282_page_02.png', 'FDA detailed adverse event report 6150282 page 2', 'FDA Detailed Report #6150282 (Lexapro) — Page 2 of 2')">
+          <img src="/assets/images/FDA_detailed_reports/Lexapro/6150282_page_02.png"
+            alt="FDA detailed adverse event report 6150282 page 2" loading="lazy" referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+            <span>Inspect Page 2</span>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">
+          <span><strong>Exhibit B</strong> — FDA Detailed Report #6150282, Page 2 of 2</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Section 5: Related Cases & Public Accountability -->
+  <section class="editorial-section" aria-labelledby="related-cases-heading">
+    <div class="section-heading-row">
+      <h2 id="related-cases-heading">Documented Patient Cases &amp; Accountability</h2>
+      <span class="section-meta">Lindsay Clancy · Andrea Yates · Regulatory Conflict of Interest</span>
+    </div>
+
+    <!-- Lindsay Clancy Case -->
+    <div class="case-split">
+      <div class="prose-column">
+        <h3 class="case-subhead">Lindsay Clancy</h3>
+        <p>One year, three months and nine days after Judge Michael M. Anello, a Federal judge with all the power of the
+          Federal Government of the United States, denied both the Habeas Petition and the Certificate of Appealability
+          in Mr. Bathen's case even after viewing the FDA statistics and screenshots of the FDA's FAERS dashboard
+          showing both suicides and homicides occurring as a result of prescriptions for SSRI antidepressants, the woman
+          in the picture, Lindsay Clancy, was prescribed Prozac and strangled all three children in the picture. All of
+          the children are dead, Lindsay is paralyzed from the waist down and on trial from her hospital bed for murder.
+          Clearly these incidents could have been prevented if anybody anywhere could convince the judiciary to stop
+          ignoring DNA evidence and the law and hold the pharmaceutical companies that are knowingly distributing an
+          amphetamine-like stimulant with a side effect of murder to the public with no warning. Lindsay Clancy is not
+          guilty and will live the rest of her life paralyzed knowing that she murdered her own kids. Neither the state
+          nor Federal court system has taken any action to prevent further incidents and continue to attempt to conceal
+          any form of truth, evidence, reason or the law. This is only one example of many <a
+            href="http://antidepressantstatistics.com" target="_blank" rel="noopener noreferrer">thousands of incidents
+            occurring</a> all over the country as a result of prescriptions for these drugs. The FDA estimates that only
+          one to ten percent of the actual incidents that occur are reported via the MedWatch/Federal Adverse Event
+          Reporting System. Patrick Clancy, words cannot express how sorry we are for your loss. Eli Lilly can and
+          should be held accountable for stealing the lives of these children and many thousands of others.</p>
+      </div>
+
+      <figure class="exhibit-card case-portrait">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Other_Patients/Lindsay_Clancy.jpg', 'Lindsay Clancy and her children', 'Lindsay Clancy and her children')">
+          <img src="/assets/images/Other_Patients/Lindsay_Clancy.jpg" alt="Lindsay Clancy and her children"
+            loading="lazy" referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+            <span>Enlarge photo</span>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">
+          <span>Lindsay Clancy and her children</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <hr class="subtle-divider" />
+
+    <!-- Andrea Yates Case -->
+    <div class="case-split reverse">
+      <figure class="exhibit-card case-portrait">
+        <button type="button" class="exhibit-frame"
+          (click)="openLightbox('/assets/images/Other_Patients/AndreaYates-Collage.jpg', 'Andrea Yates and her children', 'Andrea Yates and her children')">
+          <img src="/assets/images/Other_Patients/AndreaYates-Collage.jpg" alt="Andrea Yates and her children"
+            loading="lazy" referrerpolicy="no-referrer" />
+          <span class="zoom-hint">
+            <mat-icon aria-hidden="true">zoom_in</mat-icon>
+            <span>Enlarge photo</span>
+          </span>
+        </button>
+        <figcaption class="exhibit-caption">
+          <span>Andrea Yates and her children</span>
+        </figcaption>
+      </figure>
+
+      <div class="prose-column">
+        <h3 class="case-subhead">Andrea Yates</h3>
+        <p>This incident is a mirror of when Andrea Yates drowned all five of her children after being prescribed over
+          the maximum dose of Effexor, an SSRI antidepressant. The courts ignore the fact that the medical community has
+          been aware that these incidents would occur since the late eighties and continued to prescribe these dangerous
+          drugs under false pretenses anyway. While the courts, defense attorneys, and prosecutors blame adverse drug
+          events on anything other than the drugs mental health care markets as a cure, it is clear that psychiatric
+          drugs are not the solution to the problem&mdash;they are the problem.</p>
+
+        <p>Hunting down the patients who through no fault of their own followed their doctor's drug recommendation,
+          locking them in a cage, having them watch episodes of insane violence in prison including stabbings, beatings,
+          and threats of sexual violence, telling them to take another prescription for Prozac (fluoxetine), and having
+          prison guards and race-based gang members scream racial slurs at them, will not decrease the likelihood that
+          the patients will eventually commit an act of violence.</p>
+      </div>
+    </div>
+
+    <hr class="subtle-divider" />
+
+    <!-- Closing Statement & Action Band -->
+    <div class="prose-flow">
+      <p>For every one dollar that activists, research scientists, surviving family members and patients can contribute
+        to raise awareness, or advocate for removing these drugs from the market, the pharmaceutical industry can run a
+        multi-million dollar advertising campaign and not miss it. Daily sales of Prozac alone currently exceed eight
+        million dollars a day. Up to 65% of the U.S. Food and Drug Administration's current funding comes in the form of
         user fees, directly from the pharmaceutical corporations who manufacture these drugs. Allowing the companies who
         manufacture drugs to fund the drug regulatory agency that oversees their products is a clear and dangerous
         conflict of interest. If you would like to prevent violent crime, reduce the homicide rate, reduce the suicide
-        rate, reduce the number of sex offenses and protect the public please make a small contribution to remove these
+        rate, reduce the number of sex offenses and protect the public, please make a small contribution to remove these
         drugs from the market today.</p>
+    </div>
 
-    <div class="donate"><a href="https://gofund.me/996dab80" target="_blank" rel="noopener">DONATE</a></div>
+    <footer class="closing-cta-band">
+      <div class="closing-cta-copy">
+        <h3>Support Public Awareness &amp; Legal Advocacy</h3>
+        <p>Contributions directly support awareness efforts, archival documentation, and advocacy surrounding
+          medication-induced violence.</p>
+      </div>
+      <div class="closing-cta-actions">
+        <a class="donate-cta donate-cta-lg" href="https://gofund.me/996dab80" target="_blank" rel="noopener noreferrer">
+          <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+          <span>Contribute via GoFundMe</span>
+        </a>
+        <div class="archive-links">
+          <a routerLink="/scientific-research">
+            <span>Scientific Research</span>
+            <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </a>
+          <a routerLink="/other-patients">
+            <span>Patient Case Archive</span>
+            <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </section>
+</article>
 
-
-</section>
+<!-- Accessible Image Lightbox -->
+@if (lightboxExhibit(); as exhibit) {
+  <div class="lightbox-backdrop" (click)="closeLightbox()" role="dialog" aria-modal="true"
+    [attr.aria-label]="exhibit.alt">
+    <div class="lightbox-dialog" (click)="$event.stopPropagation()">
+      <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close enlarged exhibit">
+        <mat-icon aria-hidden="true">close</mat-icon>
+      </button>
+      <img [src]="exhibit.src" [alt]="exhibit.alt" referrerpolicy="no-referrer" />
+      <p class="lightbox-caption">{{ exhibit.caption }}</p>
+    </div>
+  </div>
+}

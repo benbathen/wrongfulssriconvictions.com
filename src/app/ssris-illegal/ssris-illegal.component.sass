@@ -1,275 +1,745 @@
-.ssris-article
-	.section-title
-		text-align: center
-		font-weight: 700
-		margin: 1.5rem 0
-// Styles for the SSRI article page — align with introduction styling
+$navy-deep: #0b2239
+$accent-blue: #0b5a8a
+$accent-hover: #08476e
+$accent-soft: #eef5fa
+$forest: #14532d
+$forest-hover: #0f3f22
+$crimson: #a61c1c
+$surface: #ffffff
+$surface-subtle: #f7f9fb
+$ink: #162636
+$ink-secondary: #2e4154
+$ink-muted: #52667a
+$hairline: #dce4ec
+$hairline-strong: #c5d2df
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
-.ssris-article
-	--accent: #c0392b
-	--muted: #777
-	--bg: #ffffff
-	--panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
+.ssris-editorial
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  color: $ink
+  background: $surface
+  padding: clamp(1.5rem, 3.8vw, 3rem) clamp(1.25rem, 4vw, 3.25rem)
+  border: 1px solid rgba(11, 34, 57, 0.08)
+  box-shadow: 0 8px 28px rgba(11, 34, 57, 0.06)
+  border-radius: 10px
 
-	font-family: Arial, sans-serif
-	line-height: 1.75
-	color: #222
-	max-width: 980px
-	margin: 2.5rem auto
-	padding: 2.25rem
-	background: linear-gradient(to bottom, var(--bg), #f9f9f9)
-	box-shadow: var(--panel-shadow)
-	border-radius: 10px
-	transition: transform 180ms ease, box-shadow 180ms ease
+  .num
+    font-variant-numeric: tabular-nums
 
-	&:hover
-		transform: translateY(-3px)
+  // Editorial Page Header
+  .page-header
+    padding-bottom: 1.75rem
+    border-bottom: 1px solid $hairline
+    margin-bottom: 2rem
 
-	h1
-		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-		font-weight: 700
-		font-size: 2.6rem
-		color: #111
-		margin: 0 0 1rem 0
-		line-height: 1.15
-		text-align: center
+  .header-top-row
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem 1.25rem
+    flex-wrap: wrap
+    margin-bottom: 1rem
 
-	p.lead
-		font-size: 1.18rem
-		color: #444
-		border-left: 5px solid var(--accent)
-		padding-left: 1rem
-		margin-bottom: 1.5rem
-		font-style: italic
+  .page-kicker
+    display: inline-flex
+    align-items: center
+    flex-wrap: wrap
+    gap: 0.45rem
+    font-size: 0.8rem
+    font-weight: 600
+    letter-spacing: 0.03em
+    color: $ink-muted
 
-	p
-		margin-bottom: 1.25rem
-		font-size: 1.075rem
-		color: #2b2b2b
+    .sep
+      color: $hairline-strong
 
-	.video-callout
-		background: linear-gradient(to bottom, #f8f9fa, #e9ecef)
-		border-left: 4px solid var(--accent)
-		padding: 15px
-		margin: 20px 0
-		clear: both
-		border-radius: 6px
+  .donate-cta
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: 0.4rem
+    min-height: 38px
+    padding: 0 16px
+    border-radius: 6px
+    background: $forest
+    color: #ffffff
+    text-decoration: none
+    font-size: 0.85rem
+    font-weight: 600
+    white-space: nowrap
+    transition: background-color 150ms $ease-out, transform 150ms $ease-out
 
-		h3
-			margin-top: 0
-			color: var(--accent)
-			text-align: center
-			font-size: 1.3rem
+    mat-icon
+      font-size: 18px
+      width: 18px
+      height: 18px
 
-		video
-			display: block
-			margin: 0 auto
-			width: 100%
-			max-width: 640px
-			height: auto
-			border-radius: 6px
+    &:hover
+      background: $forest-hover
+      color: #ffffff
+      transform: translateY(-1px)
 
-		p
-			font-size: 0.9rem
-			color: var(--muted)
-			text-align: center
-			margin-top: 10px
+    &:focus-visible
+      outline: 2px solid $forest
+      outline-offset: 2px
 
-	.stats-callout
-		background: linear-gradient(to bottom, #ffffff, #f8f9fa)
-		border-left: 4px solid #003366
-		padding: 8px 10px
-		margin: 6px 0 6px 0
-		border-radius: 4px
-		box-shadow: 0 2px 6px rgba(0, 51, 102, 0.1)
-		max-width: 220px
-		float: right
-		clear: none
-		shape-outside: inset(0)
-		-webkit-shape-outside: inset(0)
-		max-height: 320px
-		overflow: hidden
+  h1
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(2rem, 4.1vw, 2.85rem)
+    color: $navy-deep
+    letter-spacing: -0.015em
+    line-height: 1.15
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.9rem 0
 
-		.fda-logo
-			width: 35px
-			height: auto
-			float: right
-			margin-left: 6px
-			margin-bottom: 6px
+  .deck
+    font-size: clamp(1.02rem, 1.8vw, 1.13rem)
+    line-height: 1.66
+    color: $ink-secondary
+    max-width: 68ch
+    margin: 0
 
-		h3
-			margin-top: 0
-			color: #003366
-			text-align: center
-			font-size: 1rem
-			clear: none
-			font-weight: 600
+  // Table of Contents
+  .toc-card
+    padding: 1.15rem 1.35rem
+    margin-bottom: 2.75rem
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface-subtle
 
-		p
-			font-size: 0.85rem
-			margin: 6px 0 8px 0
-			color: #212121
-			line-height: 1.3
+  .toc-label
+    display: block
+    font-size: 0.78rem
+    font-weight: 700
+    letter-spacing: 0.04em
+    color: $ink-muted
+    margin-bottom: 0.75rem
 
-		ul
-			margin: 0.25rem 0
-			padding-left: 0.5rem
-			list-style: none
+  .toc-grid
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))
+    gap: 0.4rem 0.75rem
 
-			li
-				background: rgba(0, 166, 210, 0.08)
-				border-left: 3px solid #00A6D2
-				padding: 0.25rem 0.4rem
-				margin-bottom: 0.2rem
-				font-size: 0.8rem
-				border-radius: 3px
-				color: #212121
+  .toc-item
+    display: flex
+    align-items: baseline
+    gap: 0.55rem
+    min-height: 36px
+    padding: 0.4rem 0.6rem
+    border-radius: 6px
+    border: 1px solid transparent
+    background: transparent
+    color: $ink
+    font-family: inherit
+    font-size: 0.86rem
+    font-weight: 500
+    text-align: left
+    cursor: pointer
+    transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
 
-	.float-group
-		&:after
-			content: ""
-			display: table
-			clear: both
+    .toc-num
+      font-size: 0.76rem
+      font-weight: 700
+      color: $ink-muted
+      flex-shrink: 0
 
-	figure.float-figure
-		width: clamp(220px, 32%, 360px)
-		margin: 0.25rem 1rem 0.75rem 1rem
-		position: relative
-		z-index: 1
-		border-radius: 6px
-		box-shadow: 0 6px 18px rgba(0,0,0,0.08)
-		overflow: hidden
+    &:hover
+      background: $surface
+      border-color: $hairline
+      color: $accent-blue
 
-		&.float-left
-			float: left
-			shape-outside: margin-box
-			margin-right: 1.5rem
+      .toc-num
+        color: $accent-blue
 
-		&.float-right
-			float: right
-			shape-outside: margin-box
-			margin-left: 1.5rem
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 1px
 
-		img
-			display: block
-			width: 100%
-			height: auto
+  // Chapter Sections
+  .chapter-section
+    margin: 0 0 3.25rem 0
+    scroll-margin-top: 110px
 
-		figcaption
-			font-size: 0.9rem
-			color: var(--muted)
-			text-align: center
-			padding: 0.4rem 0.6rem 0.6rem
+    &:last-of-type
+      margin-bottom: 2rem
 
-		&.sm
-			width: clamp(160px, 26%, 280px)
-			margin: 0.25rem 0.9rem 0.65rem 0.9rem
+  .section-heading-row
+    display: flex
+    align-items: baseline
+    gap: 0.75rem
+    padding-bottom: 0.75rem
+    border-bottom: 1px solid $hairline
+    margin-bottom: 1.6rem
 
-	// Profile blocks for notable figures
-	.profile
-		width: 256px
-		max-width: 100%
-		margin: 0.25rem 1rem 0.75rem 1rem
-		border-radius: 6px
-		box-shadow: 0 6px 18px rgba(0,0,0,0.08)
-		overflow: hidden
+    .chapter-num
+      font-size: 0.85rem
+      font-weight: 700
+      color: $accent-blue
+      letter-spacing: 0.03em
+      flex-shrink: 0
 
-		&.left
-			float: left
-			shape-outside: margin-box
+    h2
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+      font-weight: 700
+      font-size: clamp(1.38rem, 2.5vw, 1.72rem)
+      color: $navy-deep
+      text-align: left
+      margin: 0
+      line-height: 1.24
+      text-wrap: balance
 
-		&.right
-			float: right
-			shape-outside: margin-box
+  // Body Typography
+  .prose-flow,
+  .prose-column
+    p
+      margin: 0 0 1.2rem 0
+      font-size: 1.02rem
+      line-height: 1.78
+      color: $ink-secondary
 
-		&.clear-right
-			clear: right
+      &:last-child
+        margin-bottom: 0
 
-		img
-			display: block
-			width: 256px
-			height: auto
+    b, strong
+      color: $navy-deep
+      font-weight: 600
 
-		.profile-title
-			text-align: center
-			font-weight: 700
-			margin: 0.5rem 0 0.25rem 0
+    a
+      color: $accent-blue
+      text-decoration: underline
+      text-underline-offset: 3px
+      transition: color 140ms $ease-out
 
-		.profile-credentials
-			font-size: 0.85rem
-			color: var(--muted)
-			padding: 0 0.5rem 0.6rem
-			text-align: center
+      &:hover
+        color: $accent-hover
 
-	// Responsive tweaks
-	@media (min-width: 900px)
-		.ssris-article
-			padding: 3rem
+  .prose-flow
+    max-width: 68ch
+    margin-bottom: 1.5rem
 
-		h1
-			font-size: 2.8rem
+  // Superscript Footnote References
+  a.fn-anchor
+    text-decoration: none !important
+    display: inline
+    margin-left: 1px
 
-	@media (max-width: 720px)
-		figure.float-figure
-			float: none !important
-			width: 100%
-			margin: 0.75rem 0
+  sup.fn-ref
+    font-size: 0.72em
+    font-weight: 600
+    color: $accent-blue
+    vertical-align: super
+    line-height: 0
+    padding: 0 1px
 
-	@media (max-width: 520px)
-		.ssris-article
-			margin: 1rem
-			padding: 1.25rem
+    &:hover
+      color: $accent-hover
+      text-decoration: underline
 
-		h1
-			font-size: 1.6rem
+  // Asymmetric Split for Expert Portraits (no messy CSS floats inside <p>)
+  .portrait-split
+    display: grid
+    grid-template-columns: minmax(0, 1fr) 248px
+    gap: 1.5rem 2.25rem
+    align-items: start
+    margin: 1.5rem 0
 
-	// Footnote link styling
+    &.reverse
+      grid-template-columns: 248px minmax(0, 1fr)
 
-	.fn-ref
-		font-size: 0.75rem
-		vertical-align: super
-		text-decoration: none
-		color: var(--muted)
+  .exhibit-card
+    margin: 0
+    width: 100%
 
-// Make footnote superscript links more noticeable
-.ssris-article sup .fn-ref
-	color: #0a66c2
-	text-decoration: none
-	font-weight: 600
-	padding: 0 2px
-	&:hover
-		text-decoration: none
+  .exhibit-frame
+    display: block
+    width: 100%
+    padding: 0
+    border: 1px solid $hairline
+    border-radius: 8px
+    overflow: hidden
+    background: $surface-subtle
+    cursor: zoom-in
+    text-align: left
+    transition: border-color 150ms $ease-out, box-shadow 150ms $ease-out
 
-	.fn-back
-		font-size: 0.85rem
-		margin-left: 0.5rem
-		text-decoration: none
-		color: var(--muted)
+    img
+      display: block
+      width: 100%
+      height: auto
+      max-height: 310px
+      object-fit: cover
+      object-position: top center
 
-	/* Footnotes and sources: small, italic, left-aligned */
-	.footnotes
-		font-style: italic
-		font-size: 0.82rem
-		color: var(--muted)
-		text-align: left
-		text-align-last: left
-		margin-top: 1rem
+    .zoom-hint
+      display: flex
+      align-items: center
+      justify-content: space-between
+      gap: 0.4rem
+      padding: 0.48rem 0.75rem
+      background: $surface
+      border-top: 1px solid $hairline
+      font-family: inherit
+      font-size: 0.78rem
+      font-weight: 600
+      color: $navy-deep
 
-		ol, ul
-			padding-left: 1.05rem
-			margin: 0.35rem 0 0.6rem 0
+      mat-icon
+        font-size: 16px
+        width: 16px
+        height: 16px
+        color: $accent-blue
+        flex-shrink: 0
 
-		p
-			font-size: 0.88rem
-			margin: 0.3rem 0
+    &:hover
+      border-color: $accent-blue
+      box-shadow: 0 6px 18px rgba(11, 34, 57, 0.08)
 
-		li
-			margin-bottom: 0.35rem
-			line-height: 1.25
-			font-size: 0.88rem
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
 
-		/* links inside footnotes: keep readable but muted */
-		.footnotes a, .footnotes a:visited
-			color: var(--muted)
-			text-decoration: underline
+  .exhibit-caption
+    margin-top: 0.55rem
+    font-size: 0.82rem
+    line-height: 1.48
+    color: $ink-muted
 
+    a
+      display: inline-flex
+      align-items: center
+      gap: 0.2rem
+      margin-top: 0.3rem
+      color: $accent-blue
+      font-weight: 600
+      text-decoration: none
+
+      mat-icon
+        font-size: 14px
+        width: 14px
+        height: 14px
+
+      &:hover
+        color: $accent-hover
+        text-decoration: underline
+
+  // Clinical Research Callout (Pharmacogenetics)
+  .research-callout
+    margin: 2rem 0 0
+    padding: 1.4rem 1.6rem
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface-subtle
+
+    h3
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+      font-weight: 700
+      font-size: 1.2rem
+      color: $navy-deep
+      text-align: left
+      margin: 0 0 0.85rem 0
+      line-height: 1.28
+
+    p
+      margin: 0 0 0.9rem 0
+      font-size: 0.96rem
+      line-height: 1.7
+      color: $ink-secondary
+      max-width: 68ch
+
+      &:last-child
+        margin-bottom: 0
+
+    a
+      color: $accent-blue
+      text-decoration: underline
+      text-underline-offset: 3px
+
+  // Structured Documented Case Records
+  .case-records
+    display: flex
+    flex-direction: column
+    gap: 1.25rem
+    margin: 1.75rem 0 2rem
+
+  .case-record
+    padding: 1.35rem 1.5rem
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface-subtle
+
+    .case-record-header
+      display: flex
+      align-items: baseline
+      justify-content: space-between
+      gap: 0.5rem 1rem
+      flex-wrap: wrap
+      padding-bottom: 0.65rem
+      margin-bottom: 0.85rem
+      border-bottom: 1px solid $hairline
+
+      h3
+        font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+        font-weight: 700
+        font-size: 1.18rem
+        color: $navy-deep
+        text-align: left
+        margin: 0
+
+      span
+        font-size: 0.8rem
+        font-weight: 600
+        color: $ink-muted
+
+    p
+      margin: 0
+      font-size: 0.98rem
+      line-height: 1.74
+      color: $ink-secondary
+      max-width: 68ch
+
+    b, strong
+      color: $navy-deep
+      font-weight: 600
+
+    a
+      color: $accent-blue
+      text-decoration: underline
+      text-underline-offset: 3px
+
+  .case-record-split
+    display: grid
+    grid-template-columns: 220px minmax(0, 1fr)
+    gap: 1.25rem 1.75rem
+    align-items: start
+
+  // Benefit vs. Risk Comparison Grid
+  .comparison-grid
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 1.25rem
+    margin: 1.5rem 0 1.75rem
+
+  .comparison-card
+    padding: 1.35rem 1.45rem
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface-subtle
+
+    h3
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+      font-size: 1.15rem
+      font-weight: 700
+      color: $navy-deep
+      text-align: left
+      margin: 0 0 0.7rem 0
+      padding-bottom: 0.55rem
+      border-bottom: 1px solid $hairline
+
+    &.risk-card h3
+      color: $crimson
+
+    p
+      margin: 0
+      font-size: 0.96rem
+      line-height: 1.7
+      color: $ink-secondary
+
+    b, strong
+      color: $navy-deep
+      font-weight: 600
+
+  // 5-Prong Call for Action
+  .action-prongs
+    list-style: none
+    margin: 1.5rem 0 2rem
+    padding: 0
+    border-top: 1px solid $hairline
+
+  .action-prong
+    display: grid
+    grid-template-columns: 44px minmax(0, 1fr)
+    gap: 0.75rem 1rem
+    padding: 1.15rem 0
+    border-bottom: 1px solid $hairline
+
+    .prong-num
+      font-size: 0.85rem
+      font-weight: 700
+      color: $accent-blue
+      padding-top: 0.2rem
+
+    h3
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+      font-size: 1.08rem
+      font-weight: 700
+      color: $navy-deep
+      text-align: left
+      margin: 0 0 0.4rem 0
+
+    p
+      margin: 0
+      font-size: 0.97rem
+      line-height: 1.72
+      color: $ink-secondary
+      max-width: 66ch
+
+  // Footnotes & Source Directory
+  .footnotes-list
+    margin: 0 0 1.25rem 0
+    padding-left: 1.4rem
+    max-width: 72ch
+
+    li
+      margin-bottom: 0.65rem
+      font-size: 0.9rem
+      line-height: 1.62
+      color: $ink-secondary
+
+      b, strong
+        color: $navy-deep
+
+      a
+        color: $accent-blue
+        text-decoration: underline
+        text-underline-offset: 2px
+
+  .footnotes-note
+    font-size: 0.86rem
+    font-style: italic
+    color: $ink-muted
+    margin: 0 0 1.5rem 0
+
+  .sources-toggle-bar
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem
+    flex-wrap: wrap
+    padding: 0.85rem 1.1rem
+    border-radius: 8px
+    border: 1px solid $hairline
+    background: $surface-subtle
+
+  .sources-summary
+    font-size: 0.88rem
+    font-weight: 600
+    color: $navy-deep
+
+  .sources-toggle-btn
+    display: inline-flex
+    align-items: center
+    gap: 0.35rem
+    min-height: 36px
+    padding: 0 12px
+    border-radius: 6px
+    border: 1px solid $hairline-strong
+    background: $surface
+    color: $ink
+    font-family: inherit
+    font-size: 0.82rem
+    font-weight: 600
+    cursor: pointer
+    transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+
+    mat-icon
+      font-size: 18px
+      width: 18px
+      height: 18px
+
+    &:hover
+      background: $accent-soft
+      border-color: $accent-blue
+      color: $accent-blue
+
+  .source-index
+    list-style: none
+    margin: 1rem 0 0 0
+    padding: 0
+    border-top: 1px solid $hairline
+
+    li
+      display: flex
+      flex-direction: column
+      gap: 0.25rem
+      padding: 0.75rem 0
+      border-bottom: 1px solid $hairline
+      font-size: 0.88rem
+      line-height: 1.5
+
+    .source-title-link
+      font-weight: 600
+      color: $navy-deep
+      text-decoration: none
+      overflow-wrap: anywhere
+
+      &:hover
+        color: $accent-blue
+        text-decoration: underline
+
+    .source-refs
+      display: flex
+      flex-wrap: wrap
+      gap: 0.35rem
+      font-size: 0.78rem
+      color: $ink-muted
+
+      a
+        color: $accent-blue
+        text-decoration: none
+
+        &:hover
+          text-decoration: underline
+
+  // Footer Bar
+  .article-footer
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1rem
+    flex-wrap: wrap
+    padding-top: 1.5rem
+    border-top: 1px solid $hairline
+
+  .footer-links
+    display: flex
+    align-items: center
+    gap: 1.25rem
+    flex-wrap: wrap
+
+    a
+      display: inline-flex
+      align-items: center
+      gap: 0.25rem
+      font-size: 0.86rem
+      font-weight: 600
+      color: $accent-blue
+      text-decoration: none
+
+      mat-icon
+        font-size: 16px
+        width: 16px
+        height: 16px
+
+      &:hover
+        color: $accent-hover
+        text-decoration: underline
+
+  .top-btn
+    display: inline-flex
+    align-items: center
+    gap: 0.3rem
+    min-height: 38px
+    padding: 0 12px
+    border-radius: 6px
+    border: 1px solid $hairline-strong
+    background: $surface
+    color: $ink-muted
+    font-family: inherit
+    font-size: 0.84rem
+    font-weight: 600
+    cursor: pointer
+    transition: background-color 140ms $ease-out, color 140ms $ease-out, border-color 140ms $ease-out
+
+    mat-icon
+      font-size: 17px
+      width: 17px
+      height: 17px
+
+    &:hover
+      background: $accent-soft
+      border-color: $accent-blue
+      color: $accent-blue
+
+// Accessible Portrait Lightbox
+.lightbox-backdrop
+  position: fixed
+  inset: 0
+  z-index: 2000
+  background: rgba(11, 22, 34, 0.86)
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: clamp(1rem, 3vw, 2rem)
+
+.lightbox-dialog
+  position: relative
+  max-width: min(760px, 94vw)
+  max-height: 92vh
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 0.75rem
+
+  img
+    display: block
+    max-width: 100%
+    max-height: 78vh
+    width: auto
+    height: auto
+    border-radius: 6px
+    background: #ffffff
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45)
+
+.lightbox-close
+  position: absolute
+  top: -14px
+  right: -14px
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 40px
+  height: 40px
+  border-radius: 50%
+  border: 1px solid rgba(255, 255, 255, 0.25)
+  background: $navy-deep
+  color: #ffffff
+  cursor: pointer
+
+  &:hover
+    background: $accent-blue
+
+.lightbox-caption
+  margin: 0
+  font-size: 0.9rem
+  color: #e2e8f0
+  text-align: center
+  max-width: 60ch
+
+@media (max-width: 820px)
+  .ssris-editorial
+    .portrait-split,
+    .portrait-split.reverse,
+    .case-record-split,
+    .comparison-grid
+      grid-template-columns: 1fr
+      gap: 1.25rem
+
+    .exhibit-card
+      max-width: 300px
+
+@media (max-width: 600px)
+  .ssris-editorial
+    padding: 1.25rem 1rem
+    border-radius: 8px
+
+    .toc-grid
+      grid-template-columns: 1fr
+
+    .action-prong
+      grid-template-columns: 32px minmax(0, 1fr)
+
+    .donate-cta,
+    .sources-toggle-btn,
+    .top-btn
+      min-height: 44px
+
+@media (prefers-reduced-motion: reduce)
+  .ssris-editorial
+    .donate-cta,
+    .toc-item,
+    .exhibit-frame,
+    .sources-toggle-btn,
+    .top-btn
+      transition: none
