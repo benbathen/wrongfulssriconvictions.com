@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, AfterViewInit, ViewChild, ElementRef, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, AfterViewInit, ViewChild, ElementRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -17,6 +17,7 @@ export interface LightboxExhibit {
   imports: [CommonModule, RouterModule, ReactiveFormsModule, MatTooltipModule, MatIconModule],
   templateUrl: './introduction.component.html',
   styleUrls: ['./introduction.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown.escape)': 'onEscapeKey()'
   }
@@ -50,6 +51,10 @@ export class IntroductionComponent implements OnInit, AfterViewInit {
     } catch {
       this.showModal = false;
     }
+
+    if (this.service.statsSignal().size === 0 && !this.service.loadingSignal()) {
+      this.service.refreshLexaproCounts(true);
+    }
   }
 
   ngAfterViewInit(): void {
@@ -60,17 +65,15 @@ export class IntroductionComponent implements OnInit, AfterViewInit {
   }
 
   getStatDisplay(term: string): string {
-    const direct = this.service.stats.get(term);
-    if (direct !== undefined) {
-      return direct.toLocaleString();
+    const val = this.service.getStat(term);
+    if (val !== undefined) {
+      return val.toLocaleString();
     }
-    const normalized = term.trim().toLowerCase();
-    for (const [key, value] of this.service.stats.entries()) {
-      if (key.trim().toLowerCase() === normalized) {
-        return value.toLocaleString();
-      }
-    }
-    return this.service.loading ? '…' : '—';
+    return this.service.loadingSignal() ? '…' : '—';
+  }
+
+  retryFaers(): void {
+    this.service.refreshLexaproCounts(true);
   }
 
   openLightbox(src: string, alt: string, caption: string): void {

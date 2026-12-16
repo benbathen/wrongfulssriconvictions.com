@@ -167,10 +167,20 @@
             loading="lazy" referrerpolicy="no-referrer" />
         </div>
 
-        @if (service.loading) {
-          <div class="progress-track" role="progressbar" [attr.aria-valuenow]="service.progress" aria-valuemin="0"
+        @if (service.loadingSignal()) {
+          <div class="progress-track" role="progressbar" [attr.aria-valuenow]="service.progressSignal()" aria-valuemin="0"
             aria-valuemax="100">
-            <div class="progress-fill" [style.width.%]="service.progress"></div>
+            <div class="progress-fill" [style.width.%]="service.progressSignal()"></div>
+          </div>
+        }
+
+        @if (service.errorSignal(); as faersError) {
+          <div class="faers-error-bar" role="status">
+            <span>{{ faersError }}</span>
+            <button type="button" class="faers-retry-btn" (click)="retryFaers()">
+              <mat-icon aria-hidden="true">refresh</mat-icon>
+              <span>Retry</span>
+            </button>
           </div>
         }
 
