@@ -336,9 +336,9 @@
     of life threatening adverse drug reaction that the medical professionals recognize what is happening to the
     patient and take them off of the medication. It is Innapropriate for a therapist to be terrified in this
     situation
-    because with the FDA statistics clearly showing in excess of {{service.stats.get('Completed Suicide')}} suicides
+    because with the FDA statistics clearly showing in excess of {{ service.getStat('Completed suicide')?.toLocaleString() ?? '…' }} suicides
     and
-    only {{service.stats.get('Homicide')}} homicides as a result of
+    only {{ service.getStat('Homicide')?.toLocaleString() ?? '…' }} homicides as a result of
     treatment with Lexapro and escitalopram it is exponentially more likely that the person who will die in these
     adverse drug reactions is the patient, not the doctor located <span routerLink="/immediate">2600 miles away</span>.
     Furthermore the emails show that

@@ -229,21 +229,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     gap: 2rem 2.75rem
     align-items: start
 
-  .faers-panel
-    border: 1px solid $hairline
-    border-radius: 8px
-    background: $surface-subtle
-    overflow: hidden
-
-  .faers-header
-    display: flex
-    align-items: flex-start
-    justify-content: space-between
-    gap: 0.75rem
-    padding: 1rem 1.1rem
-    background: $surface
-    border-bottom: 1px solid $hairline
-
   .faers-title-wrap
     h3
       font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
@@ -259,51 +244,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
       font-size: 0.8rem
       line-height: 1.4
       color: $ink-muted
-
-  .fda-logo
-    width: 44px
-    height: auto
-    border-radius: 4px
-    flex-shrink: 0
-    border: 1px solid $hairline
-
-  .progress-track
-    height: 4px
-    width: 100%
-    background: #e2edf5
-    overflow: hidden
-
-  .progress-fill
-    height: 100%
-    background: $accent-blue
-    transition: width 220ms $ease-out
-
-  .faers-list
-    margin: 0
-    padding: 0.35rem 1.1rem 0.5rem
-
-  .faers-row
-    display: flex
-    align-items: baseline
-    justify-content: space-between
-    gap: 0.75rem
-    padding: 0.44rem 0
-    border-bottom: 1px solid rgba(220, 228, 236, 0.75)
-    font-size: 0.84rem
-    line-height: 1.35
-
-    &:last-child
-      border-bottom: 0
-
-    dt
-      color: $ink
-      font-weight: 500
-
-    dd
-      margin: 0
-      font-weight: 700
-      color: $navy-deep
-      white-space: nowrap
 
   .faers-footer
     display: flex
@@ -665,14 +605,105 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
         color: $accent-hover
         text-decoration: underline
 
-// Subscribe Modal
-.modal-overlay
+.faers-panel
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+  overflow: hidden
+
+.faers-header
+  display: flex
+  align-items: flex-start
+  justify-content: space-between
+  gap: 0.75rem
+  padding: 1rem 1.1rem
+  background: $surface
+  border-bottom: 1px solid $hairline
+
+.fda-logo
+  width: 44px
+  height: auto
+  border-radius: 4px
+  flex-shrink: 0
+  border: 1px solid $hairline
+
+.progress-track
+  height: 4px
+  width: 100%
+  background: #e2edf5
+  overflow: hidden
+
+.progress-fill
+  height: 100%
+  background: $accent-blue
+  transition: width 220ms $ease-out
+
+.faers-error-bar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.6rem
+  padding: 0.6rem 1.1rem
+  background: #fef2f2
+  border-bottom: 1px solid #fecaca
+  font-size: 0.78rem
+  color: #991b1b
+
+.faers-retry-btn
+  display: inline-flex
+  align-items: center
+  gap: 0.25rem
+  padding: 0.25rem 0.6rem
+  border-radius: 5px
+  border: 1px solid #fca5a5
+  background: #fff
+  color: #991b1b
+  font-size: 0.76rem
+  font-weight: 600
+  cursor: pointer
+  white-space: nowrap
+  mat-icon
+    font-size: 14px
+    width: 14px
+    height: 14px
+  &:hover
+    background: #fee2e2
+
+.faers-list
+  margin: 0
+  padding: 0.35rem 1.1rem 0.5rem
+
+.faers-row
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.75rem
+  padding: 0.44rem 0
+  border-bottom: 1px solid rgba(220, 228, 236, 0.75)
+  font-size: 0.84rem
+  line-height: 1.35
+  &:last-child
+    border-bottom: 0
+  dt
+    color: $ink
+    font-weight: 500
+  dd
+    margin: 0
+    font-weight: 700
+    color: $navy-deep
+    white-space: nowrap
+
+// Subscribe Modal & Lightbox
+.modal-overlay,
+.lightbox-backdrop
   position: fixed
   inset: 0
-  background: rgba(11, 22, 34, 0.72)
   display: flex
   justify-content: center
   align-items: center
+
+.modal-overlay
+  background: rgba(11, 22, 34, 0.72)
   z-index: 9999
   padding: 1rem
 
@@ -691,7 +722,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   top: 12px
   right: 12px
   background: transparent
-  border: none
+  border: 0
   width: 36px
   height: 36px
   border-radius: 6px
@@ -700,21 +731,18 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   display: flex
   align-items: center
   justify-content: center
-
   &:hover
     background: $surface-subtle
     color: $navy-deep
 
 .modal-content
   padding: 2rem 1.75rem 1.75rem
-
   h2
     font-family: 'Playfair Display', Georgia, serif
     color: $navy-deep
     margin: 0 0 0.6rem
     font-size: 1.6rem
     text-align: left
-
   p
     color: $ink-secondary
     margin: 0 0 1.25rem
@@ -723,23 +751,20 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
 .form-group
   margin-bottom: 1rem
-
   label
     display: block
     margin-bottom: 0.35rem
     font-weight: 600
     color: $ink
     font-size: 0.86rem
-
   input
     width: 100%
     padding: 0.65rem 0.85rem
     border: 1px solid $hairline-strong
     border-radius: 6px
+    font: inherit
     font-size: 0.95rem
-    font-family: inherit
     box-sizing: border-box
-
     &:focus
       outline: 2px solid $accent-blue
       outline-offset: 1px
@@ -749,12 +774,11 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   display: flex
   gap: 0.75rem
   margin-top: 1.25rem
-
   button
     flex: 1
     min-height: 42px
     padding: 0 16px
-    border: none
+    border: 0
     border-radius: 6px
     font-size: 0.92rem
     font-weight: 600
@@ -762,11 +786,9 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
 .btn-submit
   background: $navy-deep
-  color: #ffffff
-
+  color: #fff
   &:hover:not(:disabled)
     background: $accent-blue
-
   &:disabled
     background: $hairline-strong
     cursor: not-allowed
@@ -775,7 +797,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   background: $surface-subtle
   color: $ink-secondary
   border: 1px solid $hairline
-
   &:hover
     background: $hairline
 
@@ -785,15 +806,9 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   color: $ink-muted
   text-align: center
 
-// Accessible Image Lightbox
 .lightbox-backdrop
-  position: fixed
-  inset: 0
   z-index: 2000
   background: rgba(11, 22, 34, 0.86)
-  display: flex
-  align-items: center
-  justify-content: center
   padding: clamp(1rem, 3vw, 2rem)
 
 .lightbox-dialog
@@ -804,15 +819,12 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   flex-direction: column
   align-items: center
   gap: 0.75rem
-
   img
     display: block
     max-width: 100%
     max-height: 82vh
-    width: auto
-    height: auto
     border-radius: 6px
-    background: #ffffff
+    background: #fff
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45)
 
 .lightbox-close
@@ -827,13 +839,11 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   border-radius: 50%
   border: 1px solid rgba(255, 255, 255, 0.25)
   background: $navy-deep
-  color: #ffffff
+  color: #fff
   cursor: pointer
   transition: background-color 140ms $ease-out
-
   &:hover
     background: $accent-blue
-
   &:focus-visible
     outline: 2px solid #93c5fd
     outline-offset: 2px

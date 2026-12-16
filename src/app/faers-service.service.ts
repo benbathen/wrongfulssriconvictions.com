@@ -1,8 +1,8 @@
-import { ApplicationRef, Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../environments/environment';
-import { Observable, of, from, forkJoin } from 'rxjs';
-import { map, catchError, tap, mergeMap } from 'rxjs/operators';
+import { Observable, of, from, forkJoin, throwError, timer } from 'rxjs';
+import { map, catchError, tap, mergeMap, retry, shareReplay, finalize } from 'rxjs/operators';
 
 
 export interface FaersResponseObject {
@@ -94,6 +94,10 @@ export interface FaersOpenFdaObject {
   unii: string[]
 }
 
+const OPEN_FDA_ENDPOINT = 'https://api.fda.gov/drug/event.json';
+const LEXAPRO_STORAGE_KEY = 'wsc_faers_lexapro_stats_v2';
+const LEXAPRO_STORAGE_TTL_MS = 1000 * 60 * 60 * 24; // 24 hours
+
 @Injectable({
   providedIn: 'root'
 })
@@ -103,9 +107,31 @@ export class FaersServiceService {
   response: any;
   results: any;
   searchTerms: string[];
-  public stats = new Map<string, number>();
-  public loading: boolean = false;
-  public progress: number = 0;
+
+  // Reactive signals for zoneless change detection
+  public readonly statsSignal = signal<ReadonlyMap<string, number>>(new Map());
+  public readonly loadingSignal = signal<boolean>(false);
+  public readonly progressSignal = signal<number>(0);
+  public readonly errorSignal = signal<string | null>(null);
+
+  public get stats(): ReadonlyMap<string, number> {
+    return this.statsSignal();
+  }
+
+  public get loading(): boolean {
+    return this.loadingSignal();
+  }
+  public set loading(value: boolean) {
+    this.loadingSignal.set(value);
+  }
+
+  public get progress(): number {
+    return this.progressSignal();
+  }
+  public set progress(value: number) {
+    this.progressSignal.set(value);
+  }
+
   public prozacSuicideCount: number = 0;
   public cell = false;
   width: number = 880;
@@ -121,11 +147,10 @@ export class FaersServiceService {
     'Physical assault',
     'Violent behaviour'
   ];
-  // Synonyms mapping: UI terms -> known MedDRA preferred terms (canonical)
-  // Helps bridge US vs UK spellings and common variants when matching and during fallback queries
+  // Synonyms mapping: UI terms -> verified MedDRA preferred terms in openFDA FAERS
   private reactionSynonyms: Record<string, string[]> = {
-    'Violent behavior': ['Violent behaviour'],
-    'Inappropriate sexual behavior': ['Inappropriate sexual behaviour'],
+    'Violent behavior': ['Violence-related symptom', 'Violent behaviour'],
+    'Inappropriate sexual behavior': ['Sexually inappropriate behaviour', 'Inappropriate sexual behaviour'],
     'Gun shot wound': ['Gunshot wound'],
     'Tardive dyskinesia': ['Tardive dyskinesia'],
     'Physical assault': ['Physical assault'],
@@ -150,38 +175,167 @@ export class FaersServiceService {
     'duloxetine': 'Cymbalta'
   };
 
-  constructor(private httpClient: HttpClient, private appRef: ApplicationRef) {
-    this.searchTerms = ['Homicide', 'Homicidal ideation', 'Suicidal ideation', 'Completed suicide', 'Akathisia', 'Death', 'Gun shot wound', 'Acute psychosis', 'Aggression', 'Hostility', 'Assault', 'Physical assault', 'Violent behavior', 'Tardive dyskinesia', 'Confusional state', 'Intentional self-injury', 'Memory impairment', 'Screaming', 'Disorientation', 'Inappropriate sexual behavior', 'Legal problem', 'Imprisonment'];
+  private inFlightCounts = new Map<string, Observable<{ term: string, count: number }[]>>();
+  private isRefreshingLexapro = false;
+
+  constructor(private httpClient: HttpClient) {
+    this.searchTerms = [
+      'Homicide', 'Homicidal ideation', 'Suicidal ideation', 'Completed suicide',
+      'Akathisia', 'Death', 'Gun shot wound', 'Acute psychosis', 'Aggression',
+      'Hostility', 'Assault', 'Physical assault', 'Violent behavior',
+      'Tardive dyskinesia', 'Confusional state', 'Intentional self-injury',
+      'Memory impairment', 'Screaming', 'Disorientation',
+      'Inappropriate sexual behavior', 'Legal problem', 'Imprisonment'
+    ];
     this.searchTerms.sort();
-    // Use aggregated count query for better efficiency and fuzzy matching
-    this.loading = true;
-    this.progress = 0;
-    this.loadLexaproReactionCounts().subscribe({
-      next: () => {
-        this.appRef.tick();
-      },
-      error: (err) => {
-        console.error('Error loading FAERS reaction counts:', err);
-        this.loading = false;
-        this.appRef.tick();
-      },
-      complete: () => {
-        this.loading = false;
-        this.progress = 100;
-        console.info('FAERS counts load complete');
-        this.appRef.tick();
-      }
-    });
 
-    // Load Prozac suicide statistics
-    this.loadProzacSuicideCount();
+    // Hydrate from recent browser cache so numbers appear immediately while fresh counts load
+    this.hydrateLexaproCache();
+    this.refreshLexaproCounts(false);
 
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent)) {
+    if (typeof navigator !== 'undefined' && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(navigator.userAgent)) {
       this.cell = true;
     }
 
-    this.width = screen.width;
-    this.height = (this.width / 4) * 3;
+    if (typeof screen !== 'undefined') {
+      this.width = screen.width;
+      this.height = (this.width / 4) * 3;
+    }
+  }
+
+  /**
+   * Case-insensitive reactive stat lookup backed by `statsSignal`.
+   */
+  public getStat(term: string): number | undefined {
+    const current = this.statsSignal();
+    const direct = current.get(term);
+    if (direct !== undefined) {
+      return direct;
+    }
+    const normalized = term.trim().toLowerCase();
+    for (const [key, value] of current.entries()) {
+      if (key.trim().toLowerCase() === normalized) {
+        return value;
+      }
+    }
+    return undefined;
+  }
+
+  private setStatsEntries(entries: Iterable<[string, number]>): void {
+    const next = new Map<string, number>(this.statsSignal());
+    for (const [key, value] of entries) {
+      next.set(key, value);
+    }
+    this.statsSignal.set(next);
+  }
+
+  private hydrateLexaproCache(): void {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem(LEXAPRO_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { savedAt?: number; stats?: Record<string, number> };
+      if (!parsed?.savedAt || Date.now() - parsed.savedAt > LEXAPRO_STORAGE_TTL_MS || !parsed.stats) {
+        return;
+      }
+      const entries: Array<[string, number]> = [];
+      for (const term of this.searchTerms) {
+        const val = parsed.stats[term];
+        if (typeof val === 'number' && Number.isFinite(val)) {
+          entries.push([term, val]);
+        }
+      }
+      if (entries.length > 0) {
+        this.statsSignal.set(new Map(entries));
+      }
+    } catch {
+      // Ignore storage parsing errors
+    }
+  }
+
+  private persistLexaproCache(statsMap: ReadonlyMap<string, number>): void {
+    if (typeof window === 'undefined' || !window.localStorage || statsMap.size === 0) {
+      return;
+    }
+    try {
+      const obj: Record<string, number> = {};
+      statsMap.forEach((v, k) => { obj[k] = v; });
+      window.localStorage.setItem(LEXAPRO_STORAGE_KEY, JSON.stringify({
+        savedAt: Date.now(),
+        stats: obj
+      }));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  /**
+   * Perform an openFDA GET request with automatic retry on transient failures
+   * and keyless fallback if a shared API key hits rate/auth limits (403/429).
+   */
+  private getOpenFda<T>(baseParams: HttpParams): Observable<T> {
+    const key = environment.openFdaApiKey;
+    const paramsWithKey = key ? baseParams.set('api_key', key) : baseParams;
+
+    return this.httpClient.get<T>(OPEN_FDA_ENDPOINT, { params: paramsWithKey }).pipe(
+      catchError((err) => {
+        // If a shared static API key is rate-limited or rejected, fall back to keyless per-IP quota
+        if (key && (err?.status === 429 || err?.status === 403)) {
+          return this.httpClient.get<T>(OPEN_FDA_ENDPOINT, { params: baseParams });
+        }
+        return throwError(() => err);
+      }),
+      retry({
+        count: 2,
+        delay: (err, attempt) => {
+          // openFDA uses 404 to indicate zero matching records — never retry 404
+          if (err?.status === 404 || err?.status === 400) {
+            return throwError(() => err);
+          }
+          return timer(600 * attempt);
+        }
+      })
+    );
+  }
+
+  /**
+   * Trigger a fresh load of Lexapro/Escitalopram FAERS reaction counts.
+   * Safe to call from retry buttons if a transient network error occurred.
+   */
+  public refreshLexaproCounts(forceClearCache: boolean = true): void {
+    if (this.isRefreshingLexapro) {
+      return;
+    }
+    if (forceClearCache) {
+      this.countsCache.delete('counts:escitalopram');
+      this.inFlightCounts.delete('counts:escitalopram');
+    }
+    this.isRefreshingLexapro = true;
+    this.loadingSignal.set(true);
+    this.progressSignal.set(10);
+    this.errorSignal.set(null);
+
+    this.loadLexaproReactionCounts('escitalopram').pipe(
+      finalize(() => {
+        this.isRefreshingLexapro = false;
+        this.loadingSignal.set(false);
+      })
+    ).subscribe({
+      next: () => {
+        if (this.statsSignal().size > 0) {
+          this.progressSignal.set(100);
+          this.persistLexaproCache(this.statsSignal());
+        }
+      },
+      error: (err) => {
+        console.error('Error loading FAERS reaction counts:', err);
+        if (this.statsSignal().size === 0) {
+          this.errorSignal.set('Unable to reach the FDA FAERS API right now.');
+        }
+      }
+    });
   }
 
   /**
@@ -246,16 +400,11 @@ export class FaersServiceService {
    * Use sparingly (limit set to 1 if only meta.total is needed).
    */
   getLexaproStatistics(searchTerm: string): Observable<FaersResponseObject> {
-    let params = new HttpParams()
+    const params = new HttpParams()
       .set('search', `(escitalopram) AND patient.reaction.reactionmeddrapt:"${searchTerm}"`)
-      .set('limit', '1'); // smaller payload if you only need meta.results.total
+      .set('limit', '1');
 
-    const key = environment.openFdaApiKey;
-    if (key) {
-      params = params.set('api_key', key);
-    }
-
-    return this.httpClient.get<FaersResponseObject>('https://api.fda.gov/drug/event.json', { params });
+    return this.getOpenFda<FaersResponseObject>(params);
   }
 
   /**
@@ -264,24 +413,18 @@ export class FaersServiceService {
    * and returns a lightweight payload containing the list of terms and counts.
    */
   getLexaproReactionCounts(drug: string = 'escitalopram'): Observable<{ term: string, count: number }[]> {
-    let params = new HttpParams()
+    const params = new HttpParams()
       .set('search', `(${drug})`)
       .set('count', 'patient.reaction.reactionmeddrapt.exact')
-      .set('limit', '1000'); // max items returned by count aggregation
+      .set('limit', '1000');
 
-    const key = environment.openFdaApiKey;
-    if (key) {
-      params = params.set('api_key', key);
-    }
-
-    return this.httpClient.get<any>('https://api.fda.gov/drug/event.json', { params })
-      .pipe(
-        map(response => response.results || []),
-        catchError(err => {
-          console.error('Error fetching FAERS reaction counts', err);
-          return of([]);
-        })
-      );
+    return this.getOpenFda<any>(params).pipe(
+      map(response => response?.results || []),
+      catchError(err => {
+        console.error('Error fetching FAERS reaction counts', err);
+        return of([]);
+      })
+    );
   }
 
   /**
@@ -360,13 +503,28 @@ export class FaersServiceService {
   private getLexaproReactionCountsCached(drug: string = 'escitalopram') {
     const key = `counts:${drug}`;
     const existing = this.countsCache.get(key);
-    if (existing && existing.expiresAt > Date.now()) {
+    if (existing && existing.expiresAt > Date.now() && existing.results.length > 0) {
       return of(existing.results);
     }
 
-    return this.getLexaproReactionCounts(drug).pipe(
-      tap(results => this.countsCache.set(key, { expiresAt: Date.now() + this.CACHE_TTL_MS, results }))
+    const inFlight = this.inFlightCounts.get(key);
+    if (inFlight) {
+      return inFlight;
+    }
+
+    const request$ = this.getLexaproReactionCounts(drug).pipe(
+      tap(results => {
+        // Never cache empty results caused by transient network/API errors
+        if (results && results.length > 0) {
+          this.countsCache.set(key, { expiresAt: Date.now() + this.CACHE_TTL_MS, results });
+        }
+      }),
+      finalize(() => this.inFlightCounts.delete(key)),
+      shareReplay(1)
     );
+
+    this.inFlightCounts.set(key, request$);
+    return request$;
   }
 
   /**
@@ -375,20 +533,17 @@ export class FaersServiceService {
    * The `limit` is set to 1 for minimum payload; the response meta.results.total contains
    * the full number of matching reports.
    */
-  getLexaproReportsCount(searchTerm: string): Observable<number> {
-    let params = new HttpParams()
-      .set('search', `(escitalopram) AND patient.reaction.reactionmeddrapt:"${searchTerm}"`)
+  getLexaproReportsCount(searchTerm: string, drug: string = 'escitalopram'): Observable<number> {
+    const params = new HttpParams()
+      .set('search', `(${drug}) AND patient.reaction.reactionmeddrapt:"${searchTerm}"`)
       .set('limit', '1');
 
-    const key = environment.openFdaApiKey;
-    if (key) {
-      params = params.set('api_key', key);
-    }
-
-    return this.httpClient.get<FaersResponseObject>('https://api.fda.gov/drug/event.json', { params }).pipe(
+    return this.getOpenFda<FaersResponseObject>(params).pipe(
       map(response => response?.meta?.results?.total ?? 0),
       catchError(err => {
-        console.error(`Error fetching count for ${searchTerm}`, err);
+        if (err?.status !== 404) {
+          console.error(`Error fetching count for ${searchTerm}`, err);
+        }
         return of(0);
       })
     );
@@ -404,13 +559,17 @@ export class FaersServiceService {
       return of(cached.count);
     }
     return this.getLexaproReportsCount(searchTerm).pipe(
-      tap(count => this.perTermCache.set(key, { expiresAt: Date.now() + this.CACHE_TTL_PER_TERM_MS, count }))
+      tap(count => {
+        if (count > 0) {
+          this.perTermCache.set(key, { expiresAt: Date.now() + this.CACHE_TTL_PER_TERM_MS, count });
+        }
+      })
     );
   }
 
   /**
    * Load per-term counts using one request per term (accurate) but limited concurrency.
-   * This maps counts into `this.stats`. Accuracy is prioritized: we perform exact searches
+   * This maps counts into `this.statsSignal`. Accuracy is prioritized: we perform exact searches
    * for each configured term rather than using global reaction counts where text variations
    * cause mismatches.
    */
@@ -418,10 +577,10 @@ export class FaersServiceService {
     return from(this.searchTerms).pipe(
       mergeMap((searchTerm) =>
         this.getLexaproReportsCountCached(searchTerm).pipe(
-          tap(count => this.stats.set(searchTerm, count)),
+          tap(count => this.setStatsEntries([[searchTerm, count]])),
           catchError(err => {
             console.error(`Error in per-term count pipeline for ${searchTerm}`, err);
-            this.stats.set(searchTerm, 0);
+            this.setStatsEntries([[searchTerm, 0]]);
             return of(0);
           })
         ), concurrency
@@ -429,102 +588,90 @@ export class FaersServiceService {
     );
   }
 
+  private findTermCountInMap(term: string, termMap: Map<string, number>): number | undefined {
+    const normalized = term.trim().toLowerCase();
+    if (termMap.has(normalized)) {
+      return termMap.get(normalized);
+    }
+
+    const noSpaces = normalized.replace(/\s+/g, '');
+    for (const [key, count] of termMap.entries()) {
+      if (key.replace(/\s+/g, '') === noSpaces) {
+        return count;
+      }
+    }
+
+    const syns = this.reactionSynonyms[term] || [];
+    for (const s of syns) {
+      const sKey = s.trim().toLowerCase();
+      if (termMap.has(sKey)) {
+        return termMap.get(sKey);
+      }
+    }
+
+    return undefined;
+  }
+
   /**
-   * Loads counts for `searchTerms` using one aggregated openFDA `count` query for the drug
-   * and maps results into `this.stats`. This is far more efficient than making a request per term.
-   * Uses fuzzy matching to handle MedDRA term variations.
+   * Loads counts for `searchTerms` using an aggregated openFDA `count` query for the drug,
+   * followed by a single batched OR count query for lower-frequency MedDRA terms and a
+   * tokenized fallback for broader non-PT labels (e.g. "Assault").
    */
   loadLexaproReactionCounts(drug: string = 'escitalopram') {
     return this.getLexaproReactionCountsCached(drug).pipe(
-      tap((results) => {
-        // Create a map of all reaction terms from the API (keep original case for display)
-        const termMap = new Map<string, { originalTerm: string, count: number }>();
+      mergeMap((results) => {
+        if (!results || results.length === 0) {
+          return throwError(() => new Error('Empty openFDA FAERS response'));
+        }
+
+        const termMap = new Map<string, number>();
         results.forEach(r => {
           if (r.term) {
-            const normalized = r.term.trim().toLowerCase();
-            termMap.set(normalized, { originalTerm: r.term, count: r.count });
+            termMap.set(r.term.trim().toLowerCase(), Number(r.count) || 0);
           }
         });
 
-        // Match search terms against API results using fuzzy matching
-        const total = this.searchTerms.length;
-        let processed = 0;
+        const matchedEntries: Array<[string, number]> = [];
+        const unmatched: string[] = [];
+
         this.searchTerms.forEach(searchterm => {
-          const searchNormalized = searchterm.trim().toLowerCase();
-          
-          // Try exact match first
-          let match = termMap.get(searchNormalized);
-          
-          // If no exact match, try variations (remove/add spaces, plurals, etc.)
-          if (!match) {
-            // Try removing spaces
-            const noSpaces = searchNormalized.replace(/\s+/g, '');
-            for (const [key, value] of termMap.entries()) {
-              if (key.replace(/\s+/g, '') === noSpaces) {
-                match = value;
-                console.log(`Fuzzy matched "${searchterm}" to "${value.originalTerm}"`);
-                break;
-              }
-            }
+          const count = this.findTermCountInMap(searchterm, termMap);
+          if (count !== undefined) {
+            matchedEntries.push([searchterm, count]);
+          } else {
+            unmatched.push(searchterm);
           }
-          
-          // If still no match, try synonyms (canonical MedDRA PTs)
-          if (!match) {
-            const syns = this.reactionSynonyms[searchterm] || [];
-            for (const s of syns) {
-              const sKey = s.trim().toLowerCase();
-              const m = termMap.get(sKey);
-              if (m) {
-                match = m;
-                console.log(`Synonym matched "${searchterm}" to canonical "${s}"`);
-                break;
-              }
-            }
-          }
+        });
 
-          // If still no match, try partial matching for compound terms
-          if (!match && searchNormalized.includes(' ')) {
-            for (const [key, value] of termMap.entries()) {
-              if (key.includes(searchNormalized) || searchNormalized.includes(key)) {
-                match = value;
-                console.log(`Partial matched "${searchterm}" to "${value.originalTerm}"`);
-                break;
-              }
-            }
-          }
-          
-          const count = match ? match.count : 0;
-          this.stats.set(searchterm, count);
-          processed++;
-          this.progress = Math.min(95, Math.round((processed / total) * 70));
-          
-          if (!match && count === 0) {
-            console.warn(`No match found for "${searchterm}" in FAERS data`);
-          }
-        });
-      }),
-      // Fallback: for any term still at 0, run a single batched OR count query to avoid per-term 404s
-      mergeMap(() => {
-        const zeroTerms = this.searchTerms.filter(t => (this.stats.get(t) ?? 0) === 0);
-        if (zeroTerms.length === 0) {
-          return of(null);
+        if (matchedEntries.length > 0) {
+          this.setStatsEntries(matchedEntries);
         }
-        const queryTerms = zeroTerms.map(term => {
-          const syns = this.reactionSynonyms[term] || [];
-          return syns[0] || term;
-        });
-        const orExpr = queryTerms
+        this.progressSignal.set(unmatched.length === 0 ? 100 : 60);
+
+        if (unmatched.length === 0) {
+          return of(true);
+        }
+
+        // Batched OR query for terms outside the top-1000 global reactions
+        const queryTerms = unmatched.flatMap(term => [term, ...(this.reactionSynonyms[term] || [])]);
+        const uniqueQueryTerms = Array.from(new Set(queryTerms));
+        const orExpr = uniqueQueryTerms
           .map(qt => `patient.reaction.reactionmeddrapt:"${qt}"`)
           .join(' OR ');
-        let params = new HttpParams()
+
+        const params = new HttpParams()
           .set('search', `(${drug}) AND (${orExpr})`)
           .set('count', 'patient.reaction.reactionmeddrapt.exact')
           .set('limit', '1000');
-        const key = environment.openFdaApiKey;
-        if (key) params = params.set('api_key', key);
 
-        return this.httpClient.get<any>('https://api.fda.gov/drug/event.json', { params }).pipe(
-          tap(resp => {
+        return this.getOpenFda<any>(params).pipe(
+          catchError(err => {
+            if (err?.status !== 404) {
+              console.error('Error during fallback reaction counts', err);
+            }
+            return of({ results: [] });
+          }),
+          mergeMap((resp) => {
             const rows: Array<{ term: string; count: number }> = resp?.results || [];
             const fallbackMap = new Map<string, number>();
             rows.forEach(r => {
@@ -532,39 +679,44 @@ export class FaersServiceService {
                 fallbackMap.set(r.term.trim().toLowerCase(), Number(r.count) || 0);
               }
             });
-            zeroTerms.forEach((term, idx) => {
-              const syns = this.reactionSynonyms[term] || [];
-              const candidates = [term, ...syns].map(s => s.trim().toLowerCase());
-              let foundCount = 0;
-              for (const c of candidates) {
-                if (fallbackMap.has(c)) {
-                  foundCount = fallbackMap.get(c) || 0;
-                  break;
-                }
+
+            const fallbackEntries: Array<[string, number]> = [];
+            const stillMissing: string[] = [];
+
+            unmatched.forEach(term => {
+              const count = this.findTermCountInMap(term, fallbackMap);
+              if (count !== undefined) {
+                fallbackEntries.push([term, count]);
+              } else {
+                stillMissing.push(term);
               }
-              this.stats.set(term, foundCount);
-              const pct = 70 + Math.round(((idx + 1) / zeroTerms.length) * 25);
-              this.progress = Math.min(99, pct);
             });
-          }),
-          catchError(err => {
-            // openFDA returns HTTP 404 when no events match any of the queried terms
-            if (err?.status !== 404) {
-              console.error('Error during fallback reaction counts', err);
+
+            if (fallbackEntries.length > 0) {
+              this.setStatsEntries(fallbackEntries);
             }
-            zeroTerms.forEach(term => this.stats.set(term, 0));
-            return of(null);
+            this.progressSignal.set(stillMissing.length === 0 ? 100 : 85);
+
+            if (stillMissing.length === 0) {
+              return of(true);
+            }
+
+            // Final tokenized meta.results.total fallback for broader terms that aren't a single MedDRA PT (e.g. "Assault")
+            const exactCalls = stillMissing.map(term =>
+              this.getLexaproReportsCount(term, drug).pipe(
+                map((count): [string, number] => [term, count])
+              )
+            );
+
+            return forkJoin(exactCalls).pipe(
+              tap((resolvedEntries) => {
+                this.setStatsEntries(resolvedEntries);
+                this.progressSignal.set(100);
+              }),
+              map(() => true)
+            );
           })
         );
-      }),
-      catchError((err) => {
-        if (err?.status !== 404) {
-          console.error('Failed to load lexapro reaction counts', err);
-        }
-        // fill stats with zeros as a fallback
-        this.searchTerms.forEach(term => this.stats.set(term, 0));
-        this.loading = false;
-        return of(null);
       })
     );
   }
