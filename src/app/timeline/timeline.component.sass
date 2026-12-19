@@ -1,66 +1,427 @@
-.timeline-container 
-  max-width: 800px
-  margin: 0 auto
-  padding: 20px
-  font-family: “Helvetica Neue”, Arial, sans-serif
-  color: #222
+$navy-deep: #0b2239
+$accent-blue: #0b5a8a
+$accent-hover: #08476e
+$accent-soft: #eef5fa
+$crimson: #a61c1c
+$crimson-hover: #861515
+$crimson-soft: #fdf4f4
+$surface: #ffffff
+$surface-subtle: #f7f9fb
+$ink: #162636
+$ink-secondary: #2e4154
+$ink-muted: #52667a
+$hairline: #dce4ec
+$hairline-strong: #c5d2df
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
+.tl-editorial
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  color: $ink
+  background: $surface
+  padding: clamp(1.5rem, 3.8vw, 3rem) clamp(1.25rem, 4vw, 3.25rem)
+  border: 1px solid rgba(11, 34, 57, 0.08)
+  box-shadow: 0 8px 28px rgba(11, 34, 57, 0.06)
+  border-radius: 10px
 
-.timeline-container h2 
-  font-size: 1.8rem
-  color: #003366
-  border-bottom: 2px solid #003366
-  padding-bottom: 4px
+  h1
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.95rem, 3.8vw, 2.7rem)
+    color: $navy-deep
+    letter-spacing: -0.015em
+    line-height: 1.15
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.85rem
 
-.legal-framework
-  background-color: #f5f5f5
-  padding: 20px
-  margin: 20px 0
-  border-left: 4px solid #003366
-  border-radius: 4px
-  
   h2
-    margin-top: 0
-    font-size: 1.6rem
-    color: #003366
-  
-  p
-    line-height: 1.6
-    margin-bottom: 12px
-  
-  ul
-    line-height: 1.6
-    margin-left: 20px
-    
-    li
-      margin-bottom: 10px
-      
-      strong
-        color: #003366
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.32rem, 2.2vw, 1.6rem)
+    color: $navy-deep
+    line-height: 1.24
+    text-align: left
+    text-wrap: balance
+    margin: 0
 
-.timeline-list 
+.num
+  font-variant-numeric: tabular-nums
+
+.tl-header
+  padding-bottom: 1.75rem
+  border-bottom: 1px solid $hairline
+  margin-bottom: 1.75rem
+
+.tl-header-top
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1.25rem
+  flex-wrap: wrap
+  margin-bottom: 0.9rem
+
+.tl-kicker
+  display: inline-flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.4rem
+  font-size: 0.79rem
+  font-weight: 600
+  letter-spacing: 0.025em
+  color: $ink-muted
+
+.tl-sep
+  color: $hairline-strong
+
+.tl-donate-cta
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.45rem
+  min-height: 40px
+  padding: 0 18px
+  border-radius: 6px
+  background: $crimson
+  color: #ffffff
+  font-size: 0.86rem
+  font-weight: 700
+  letter-spacing: 0.02em
+  text-decoration: none
+  white-space: nowrap
+  flex-shrink: 0
+  transition: background-color 150ms $ease-out, transform 150ms $ease-out
+  mat-icon
+    font-size: 18px
+    width: 18px
+    height: 18px
+  &:hover
+    background: $crimson-hover
+    color: #ffffff
+    transform: translateY(-1px)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.tl-deck
+  font-size: clamp(1rem, 1.6vw, 1.1rem)
+  line-height: 1.66
+  color: $ink-secondary
+  max-width: 72ch
+  margin: 0 0 1.5rem
+
+.tl-kpi-strip
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  border-top: 1px solid $hairline
+  padding-top: 1.15rem
+
+.tl-kpi-cell
+  padding-right: 1rem
+  display: flex
+  flex-direction: column
+  gap: 0.3rem
+  & + &
+    padding-left: 1rem
+    border-left: 1px solid $hairline
+
+.tl-kpi-value
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+  font-size: clamp(1.22rem, 2vw, 1.5rem)
+  font-weight: 700
+  color: $navy-deep
+  line-height: 1.15
+
+.tl-kpi-alert .tl-kpi-value
+  color: $crimson
+
+.tl-kpi-label
+  font-size: 0.8rem
+  line-height: 1.45
+  color: $ink-muted
+
+.tl-controls
+  display: flex
+  flex-direction: column
+  gap: 0.9rem
+  margin-bottom: 2.25rem
+
+.tl-filter-group
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.4rem
+  padding: 0.35rem
+  background: $surface-subtle
+  border: 1px solid $hairline
+  border-radius: 8px
+
+.tl-filter-btn
+  display: inline-flex
+  align-items: center
+  gap: 0.45rem
+  min-height: 40px
+  padding: 0 14px
+  border-radius: 6px
+  border: 1px solid transparent
+  background: transparent
+  color: $ink-secondary
+  font-family: inherit
+  font-size: 0.84rem
+  font-weight: 600
+  white-space: nowrap
+  cursor: pointer
+  transition: background-color 140ms $ease-out, color 140ms $ease-out, border-color 140ms $ease-out
+  &:hover
+    color: $navy-deep
+    background: rgba(11, 34, 57, 0.04)
+  &.active
+    background: $navy-deep
+    color: #ffffff
+    .tl-filter-count
+      color: rgba(255, 255, 255, 0.8)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.tl-filter-count
+  font-size: 0.78rem
+  font-weight: 600
+  color: $ink-muted
+
+.tl-era-jumps
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.4rem 0.9rem
+  font-size: 0.84rem
+
+.tl-jump-label
+  font-weight: 600
+  color: $ink-muted
+
+.tl-jump-link
+  color: $accent-blue
+  font-weight: 600
+  text-decoration: none
+  padding: 0.2rem 0
+  border-bottom: 1px solid transparent
+  transition: border-color 140ms $ease-out, color 140ms $ease-out
+  &:hover
+    color: $accent-hover
+    border-bottom-color: $accent-hover
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.tl-filter-status
+  font-size: 0.85rem
+  color: $ink-muted
+  strong
+    color: $navy-deep
+
+.tl-eras
+  display: flex
+  flex-direction: column
+  gap: 2.5rem
+
+.tl-era
+  scroll-margin-top: 120px
+
+.tl-era-header
+  padding-bottom: 0.85rem
+  border-bottom: 1px solid $hairline-strong
+  margin-bottom: 0.25rem
+
+.tl-era-meta
+  display: inline-flex
+  align-items: center
+  gap: 0.4rem
+  font-size: 0.8rem
+  font-weight: 700
+  letter-spacing: 0.04em
+  color: $accent-blue
+  margin-bottom: 0.35rem
+
+.tl-list
   list-style: none
-  margin: 20px 0
+  margin: 0
   padding: 0
 
-  li 
-    margin-bottom: 12px
-    line-height: 1.5
+.tl-item
+  display: grid
+  grid-template-columns: minmax(165px, 210px) minmax(0, 1fr)
+  gap: 0.6rem 1.75rem
+  padding: 1.25rem 0
+  border-bottom: 1px solid $hairline
 
-    strong 
-      color: #003366
-    
-  
-.conclusion 
-  margin-top: 24px
-  font-size: 1.1rem
-  background: linear-gradient(to bottom, #f9f9f9, #f0f0f0)
-  padding: 12px
-  border-left: 4px solid #cc0000
+.tl-item-alert
+  background: $crimson-soft
+  margin: 0 -0.85rem
+  padding: 1.25rem 0.85rem
+  border-radius: 6px
+  border-bottom: 1px solid rgba(166, 28, 28, 0.16)
+  .tl-date
+    color: $crimson
 
-.timeline-image
-  max-width: 100%
-  height: auto
-  margin-bottom: 1rem
-  border-radius: 4px
+.tl-date-col
+  display: flex
+  flex-direction: column
+  gap: 0.22rem
+  padding-top: 0.1rem
 
+.tl-date
+  font-size: 0.94rem
+  font-weight: 700
+  color: $navy-deep
+  line-height: 1.35
+
+.tl-cat-label
+  font-size: 0.76rem
+  font-weight: 600
+  color: $ink-muted
+  line-height: 1.35
+
+.tl-body-col
+  display: flex
+  flex-direction: column
+  gap: 0.55rem
+
+.tl-event-text
+  margin: 0
+  font-size: 0.99rem
+  line-height: 1.68
+  color: $ink
+  max-width: 70ch
+  strong
+    color: $navy-deep
+    font-weight: 600
+
+.tl-context
+  margin: 0
+  font-size: 0.9rem
+  line-height: 1.58
+  color: $ink-secondary
+  max-width: 68ch
+
+.tl-citations
+  margin: 0
+  font-size: 0.8rem
+  font-weight: 600
+  letter-spacing: 0.015em
+  color: $ink-muted
+  line-height: 1.5
+
+.tl-exhibit
+  margin: 0.35rem 0 0
+  padding: 0.95rem 1.15rem
+  background: $surface-subtle
+  border: 1px solid $hairline
+  border-radius: 6px
+  max-width: 68ch
+  p
+    margin: 0 0 0.55rem
+    font-size: 0.9rem
+    line-height: 1.6
+    color: $ink-secondary
+  footer
+    display: flex
+    align-items: center
+    flex-wrap: wrap
+    gap: 0.35rem
+    font-size: 0.82rem
+    color: $ink-muted
+
+.tl-summary-panel
+  margin-top: 2.75rem
+  padding: 1.6rem clamp(1.25rem, 3vw, 2rem)
+  background: $surface-subtle
+  border: 1px solid $hairline-strong
+  border-radius: 8px
+  h2
+    margin-bottom: 0.65rem
+  p
+    margin: 0 0 1.25rem
+    font-size: 1rem
+    line-height: 1.72
+    color: $ink
+    max-width: 72ch
+    strong
+      color: $navy-deep
+      font-weight: 700
+
+.tl-summary-kicker
+  font-size: 0.78rem
+  font-weight: 700
+  letter-spacing: 0.04em
+  color: $crimson
+  margin-bottom: 0.4rem
+
+.tl-summary-links
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.65rem 1.25rem
+  padding-top: 1rem
+  border-top: 1px solid $hairline
+
+.tl-archive-link
+  display: inline-flex
+  align-items: center
+  gap: 0.3rem
+  min-height: 40px
+  font-size: 0.86rem
+  font-weight: 600
+  color: $accent-blue
+  text-decoration: none
+  white-space: nowrap
+  transition: color 140ms $ease-out
+  mat-icon
+    font-size: 16px
+    width: 16px
+    height: 16px
+    transition: transform 140ms $ease-out
+  &:hover
+    color: $accent-hover
+    mat-icon
+      transform: translateX(2px)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+@media (max-width: 900px)
+  .tl-kpi-strip
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 1rem 0
+  .tl-kpi-cell:nth-child(3)
+    padding-left: 0
+    border-left: 0
+  .tl-kpi-cell:nth-child(3),
+  .tl-kpi-cell:nth-child(4)
+    padding-top: 0.9rem
+    border-top: 1px solid $hairline
+
+@media (max-width: 680px)
+  .tl-kpi-strip
+    grid-template-columns: 1fr
+    gap: 0
+  .tl-kpi-cell
+    padding: 0.85rem 0
+    & + &
+      padding-left: 0
+      border-left: 0
+      border-top: 1px solid $hairline
+  .tl-item
+    grid-template-columns: 1fr
+    gap: 0.45rem
+  .tl-filter-btn
+    min-height: 44px
+
+@media (prefers-reduced-motion: reduce)
+  .tl-donate-cta,
+  .tl-filter-btn,
+  .tl-jump-link,
+  .tl-archive-link,
+  .tl-archive-link mat-icon
+    transition: none
+    &:hover
+      transform: none

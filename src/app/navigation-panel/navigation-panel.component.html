@@ -9,6 +9,16 @@
             </a>
 
             <div class="banner-actions">
+                <button
+                    type="button"
+                    class="search-trigger"
+                    aria-label="Search site archive"
+                    (click)="openSearch()">
+                    <mat-icon aria-hidden="true">search</mat-icon>
+                    <span class="search-label">Search</span>
+                    <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+                </button>
+
                 <a
                     class="share-button"
                     [href]="facebookShareUrl"
@@ -151,3 +161,5 @@
         </div>
     </nav>
 </header>
+
+<app-site-search [open]="searchOpen" (closed)="closeSearch()"></app-site-search>

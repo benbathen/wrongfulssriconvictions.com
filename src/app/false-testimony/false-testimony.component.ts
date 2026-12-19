@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { PdfViewerComponent } from 'ng2-pdf-viewer';
+import { PdfReaderComponent } from '../shared/pdf-reader.component';
 import { FaersServiceService } from '../faers-service.service';
 
 @Component({
   selector: 'app-false-testimony',
-  imports: [RouterModule, MatTooltipModule, PdfViewerComponent],
+  imports: [RouterModule, MatTooltipModule, PdfReaderComponent],
   templateUrl: './false-testimony.component.html',
   styleUrls: ['./false-testimony.component.sass']
 })

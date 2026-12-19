@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnIn
 import { Route, Router, RouterModule, NavigationStart, NavigationEnd, NavigationError } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { FaersServiceService } from '../faers-service.service';
+import { SiteSearchComponent } from '../shared/site-search.component';
 
 const SITE_URL = 'https://www.wrongfulssriconvictions.com';
 
@@ -73,13 +74,13 @@ const MENU_ROUTE_GROUPS: Record<string, string[]> = {
 
 @Component({
   selector: 'app-navigation-panel',
-  imports: [RouterModule, MatIconModule],
+  imports: [RouterModule, MatIconModule, SiteSearchComponent],
   templateUrl: './navigation-panel.component.html',
   styleUrls: ['./navigation-panel.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:click)': 'onDocumentClick($event)',
-    '(document:keydown.escape)': 'onEscapeKey()'
+    '(document:keydown)': 'onGlobalKeydown($event)'
   }
 })
 export class NavigationPanelComponent implements OnInit {
@@ -90,6 +91,7 @@ export class NavigationPanelComponent implements OnInit {
   public subtitleArray: string[];
   public cell = false;
   public mobileMenuOpen = false;
+  public searchOpen = false;
   public openMenuKey: string | null = null;
   public activeMenuKey: string | null = 'litigation';
   public facebookShareUrl =
@@ -102,7 +104,7 @@ export class NavigationPanelComponent implements OnInit {
     private cdr: ChangeDetectorRef
   ) {
     this.subtitleArray = [
-      'Getting Patients Addicted To An Amphetimine Like Stimulant That Causes Mania, Acute Psychosis, Homicidal Ideation, Aggression And Hostility, And Imprisonment Or Death Wont Cheer Anybody Up',
+      'Getting Patients Addicted To An Amphetamine-Like Stimulant That Causes Mania, Acute Psychosis, Homicidal Ideation, Aggression And Hostility, And Imprisonment Or Death Won’t Cheer Anybody Up',
       'Second Operator:  Police department.  Crespi:  Yeah.  I just killed my two daughters.  Operator:  You just what? Crespi:  I just killed my two daughters. -David Crespi 911 Phone Call Transcript',
       "These Are Real People. You Know, These Murders And Things Are Senseless. It's Time To Put A Stop To It.   -Tucker Moneymaker 1991 Fda Hearing On The Safety And Efficacy Of Ssri Antidepressants",
       "After Being On Prozac For 21 Days, My Wife Shot And Killed Both Of These Two Boys Right Here. She Turned The Gun To Herself And Shot Herself Twice. Now She's In Jail For Murder. -Tucker Moneymaker Fda Hearing 1991",
@@ -173,8 +175,30 @@ export class NavigationPanelComponent implements OnInit {
     }
   }
 
-  onEscapeKey() {
+  onGlobalKeydown(event: KeyboardEvent) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.openSearch();
+      return;
+    }
+    if (event.key === 'Escape') {
+      this.closeAllMenus();
+      this.closeSearch();
+    }
+  }
+
+  openSearch() {
     this.closeAllMenus();
+    this.searchOpen = true;
+    this.cdr.markForCheck();
+  }
+
+  closeSearch() {
+    if (!this.searchOpen) {
+      return;
+    }
+    this.searchOpen = false;
+    this.cdr.markForCheck();
   }
 
   toggleMobileMenu() {

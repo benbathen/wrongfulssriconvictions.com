@@ -2,19 +2,19 @@
 
 /* Global styles and shared utilities */
 :root
-    --font-sans: Roboto, "Helvetica Neue", Arial, sans-serif
-    --font-display: Impact, "Arial Black", sans-serif
-    --color-warn: #c62828
-    --color-primary: #04537b
-    --color-accent: #1899dc
-    --color-text: #0e2b38
-    --color-muted: #6b6b6b
+    --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif
+    --color-warn: #a61c1c
+    --color-primary: #0b5a8a
+    --color-accent: #0b5a8a
+    --color-text: #162636
+    --color-muted: #52667a
     --color-bg: #ffffff
-    --color-card-bg: #f7fafc
+    --color-card-bg: #f7f9fb
     --container-max: 1200px
-    --card-radius: 6px
-    --shadow-1: 0 5px 12px rgba(0, 0, 0, 0.12)
-    --shadow-2: 0 8px 20px rgba(0, 0, 0, 0.16)
+    --card-radius: 8px
+    --shadow-1: 0 6px 20px rgba(11, 34, 57, 0.06)
+    --shadow-2: 0 10px 26px rgba(11, 34, 57, 0.1)
 
 $sm: 600px
 $md: 900px
@@ -162,46 +162,61 @@ table
 
 .title
     display: block
-    font-weight: 800
-    font-style: italic
-    font-size: clamp(22px, 4.2vw, 40px)
+    font-family: var(--font-display)
+    font-weight: 700
+    font-style: normal
+    font-size: clamp(1.75rem, 3.4vw, 2.45rem)
     line-height: 1.2
-    margin: clamp(10px, 2.5vw, 24px) auto
-    color: var(--color-warn)
-    text-align: center
-    -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.05)
-    text-shadow: 2px 5px 5px rgba(0, 0, 0, 0.35)
-    padding: 0.5rem 0.75rem
+    letter-spacing: -0.015em
+    margin: 0 0 1.25rem 0
+    padding: 0 0 0.85rem 0
+    border-bottom: 1px solid #dce4ec
+    color: #0b2239
+    text-align: left
+    text-wrap: balance
+    text-shadow: none
 
 .card
     background: #fff
+    border: 1px solid #dce4ec
     border-radius: var(--card-radius)
     box-shadow: var(--shadow-1)
-    padding: clamp(12px, 2.5vw, 20px)
+    padding: clamp(14px, 2.5vw, 22px)
 
 .btn
-    display: inline-block
-    padding: 10px 16px
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: 0.4rem
+    min-height: 40px
+    padding: 0 16px
     border-radius: 6px
+    font-family: var(--font-sans)
+    font-size: 0.88rem
     font-weight: 600
     text-align: center
+    text-decoration: none
     cursor: pointer
-    transition: background-color .2s, box-shadow .2s, transform .2s
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease
 
 .btn-primary
-    background: linear-gradient(to bottom, var(--color-primary), #064867)
-    color: #fff
+    background: #0b2239
+    color: #ffffff
+    border: 1px solid #0b2239
     &:hover
-        background: linear-gradient(to bottom, #064867, #0a4a5c)
-        box-shadow: var(--shadow-2)
+        background: #0b5a8a
+        border-color: #0b5a8a
+        color: #ffffff
         transform: translateY(-1px)
 
 .btn-accent
-    background: linear-gradient(to bottom, var(--color-accent), #0f86c2)
-    color: #fff
+    background: #0b5a8a
+    color: #ffffff
+    border: 1px solid #0b5a8a
     &:hover
-        background: linear-gradient(to bottom, #0f86c2, #0d7ab5)
-        box-shadow: var(--shadow-2)
+        background: #08476e
+        border-color: #08476e
+        color: #ffffff
         transform: translateY(-1px)
 
 ul, ol

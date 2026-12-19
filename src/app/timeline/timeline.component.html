@@ -1,221 +1,177 @@
-<section class="introduction-article timeline-article">
-  <div class="donate">
-    <a class="btn btn-accent" href="https://gofund.me/996dab80" target="_blank" rel="noopener">DONATE</a>
+<article class="introduction-article tl-editorial">
+  <header class="tl-header">
+    <div class="tl-header-top">
+      <div class="tl-kicker">
+        <span>Evidentiary Chronology</span>
+        <span class="tl-sep" aria-hidden="true">&middot;</span>
+        <span>People v. Bathen</span>
+        <span class="tl-sep" aria-hidden="true">&middot;</span>
+        <span class="num">1991&ndash;2024</span>
+        <span class="tl-sep" aria-hidden="true">&middot;</span>
+        <span>BPC &middot; CCR tit. 16 &middot; APA Ethics (2017)</span>
+      </div>
+
+      <a
+        class="tl-donate-cta"
+        href="https://gofund.me/996dab80"
+        target="_blank"
+        rel="noopener noreferrer">
+        <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+        <span>Support Legal Defense</span>
+      </a>
+    </div>
+
+    <h1>Timeline &mdash; People v. Bathen &amp; Key Milestones</h1>
+
+    <p class="tl-deck">
+      A chronological evidentiary record connecting federal FDA antidepressant warnings,
+      documented California&ndash;Massachusetts psychotherapy records, criminal trial and habeas
+      proceedings, and subsequent SSRI-linked tragedies. Cross-reference full transcript citations
+      on <a class="site-link" routerLink="/false-testimony">False Testimony</a>.
+    </p>
+
+    <div class="tl-kpi-strip" role="region" aria-label="Chronology summary metrics">
+      <div class="tl-kpi-cell">
+        <span class="tl-kpi-value num">1991&ndash;2004</span>
+        <span class="tl-kpi-label">FDA advisory hearings culminating in SSRI black-box warnings</span>
+      </div>
+      <div class="tl-kpi-cell">
+        <span class="tl-kpi-value num">2004&ndash;2009</span>
+        <span class="tl-kpi-label">San Diego therapy, Boston relocation &amp; cross-state phone records</span>
+      </div>
+      <div class="tl-kpi-cell">
+        <span class="tl-kpi-value num">2017&ndash;2021</span>
+        <span class="tl-kpi-label">PC &sect; 422 trial conviction, CVS records &amp; federal habeas review</span>
+      </div>
+      <div class="tl-kpi-cell tl-kpi-alert">
+        <span class="tl-kpi-value num">11 mo, 22 days</span>
+        <span class="tl-kpi-label">Interval from CA Attorney General refusal to Milpitas tragedy</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Category Filter Toolbar -->
+  <div class="tl-controls" role="region" aria-label="Filter timeline entries">
+    <div class="tl-filter-group" role="tablist" aria-label="Event category filter">
+      @for (opt of filters; track opt.id) {
+        <button
+          type="button"
+          role="tab"
+          class="tl-filter-btn"
+          [class.active]="activeFilter() === opt.id"
+          [attr.aria-selected]="activeFilter() === opt.id"
+          (click)="setFilter(opt.id)">
+          <span>{{ opt.label }}</span>
+          <span class="tl-filter-count num">{{ countFor(opt.id) }}</span>
+        </button>
+      }
+    </div>
+
+    @if (activeFilter() === 'all') {
+      <nav class="tl-era-jumps" aria-label="Jump to historical era">
+        <span class="tl-jump-label">Jump to era:</span>
+        @for (era of filteredEras(); track era.id) {
+          <a class="tl-jump-link num" [href]="'#' + era.id">{{ era.span }}</a>
+        }
+      </nav>
+    } @else {
+      <div class="tl-filter-status">
+        Showing <strong class="num">{{ visibleEventCount() }}</strong> recorded milestones
+      </div>
+    }
   </div>
 
-  <h1>Timeline — People v. Bathen &amp; Key Milestones</h1>
-  <p class="legal-citation-note">Citations: BPC; CCR tit. 16; APA Ethics (2017). Cross-refs: <a
-      routerLink="/false-testimony">False Testimony</a>.</p>
-  <ul class="timeline-list">
-    <li>
-      <strong>{{ '1991-09-20' | date:'MMMM d, y' }}</strong> – FDA Psychopharmacologic Drug Advisory Committee (PDAC)
-      holds a hearing on reports of suicidality associated with fluoxetine (Prozac).
-      Context: Early recognition that SSRIs can provoke suicidality and behavioral toxicity.
-    </li>
+  <!-- Chronological Era Sections -->
+  <div class="tl-eras">
+    @for (era of filteredEras(); track era.id) {
+      <section class="tl-era" [id]="era.id" [attr.aria-labelledby]="era.id + '-heading'">
+        <div class="tl-era-header">
+          <div class="tl-era-meta">
+            <span class="tl-era-index num">{{ era.index }}</span>
+            <span class="tl-sep" aria-hidden="true">/</span>
+            <span class="tl-era-span num">{{ era.span }}</span>
+          </div>
+          <h2 [id]="era.id + '-heading'">{{ era.title }}</h2>
+        </div>
 
-    <li>
-      <strong>{{ '2004-02-02' | date:'MMMM d, y' }}</strong> – FDA joint meeting of PDAC and Pediatric Subcommittee on
-      “Suicidality in Pediatric Patients Being Treated With Antidepressant Medications.”
-    </li>
+        <ol class="tl-list">
+          @for (ev of era.events; track ev.id) {
+            <li class="tl-item" [class.tl-item-alert]="ev.alert">
+              <div class="tl-date-col">
+                <time class="tl-date num">{{ ev.dateLabel }}</time>
+                <span class="tl-cat-label">{{ ev.categoryLabel }}</span>
+              </div>
 
-    <li>
-      <strong>{{ '2004-09-13' | date:'MMMM d, y' }}</strong> – FDA convenes another joint PDAC/Advisory Committee
-      meeting to review antidepressant-linked suicidality risk data.
-      Ongoing federal concern that SSRIs can destabilize mood/behavior.
-    </li>
+              <div class="tl-body-col">
+                <p class="tl-event-text">
+                  @for (seg of ev.segments; track $index) {
+                    @if (seg.route) {
+                      <a class="site-link" [routerLink]="seg.route">{{ seg.text }}</a>
+                    } @else if (seg.strong) {
+                      <strong>{{ seg.text }}</strong>
+                    } @else {
+                      {{ seg.text }}
+                    }
+                  }
+                </p>
 
-    <li>
-      <strong>{{ '2004-10-15' | date:'MMMM d, y' }}</strong> – FDA issues black-box warnings for increased risk of
-      suicidal thinking and behavior in children and adolescents treated with antidepressant medications (including
-      Prozac).
-      FDA codifies suicidality risk; later ignored in trial narratives.
-    </li>
+                @if (ev.contextNote) {
+                  <p class="tl-context">{{ ev.contextNote }}</p>
+                }
 
-    <li>
-      <strong>{{ '2004-10-20' | date:'MMMM d, y' }}</strong> – <a class="site-link" routerLink="/carolyn-jacobs">Dr. Carolyn Jacobs</a> first begins treating Benjamin Bathen
-      in San Diego; she reportedly tells him: <strong>“I have a moral and ethical obligation to make sure you are taking
-        this medication.”</strong>
-      Early framing: medication compliance emphasized; SSRI risks downplayed. <strong>(Consent/avoid harm: 16 CCR §
-        1397.60; APA § 3.10; BPC § 2936)</strong>
-    </li>
+                @if (ev.citations) {
+                  <p class="tl-citations">{{ ev.citations }}</p>
+                }
 
-    <li>
-      <strong>{{ '2005-07-18' | date:'MMMM d, y' }}</strong> – Bathen begins work at Disney Online in Burbank,
-      California.
-      Employment establishes California residence during early therapy years.
-      <blockquote class="exhibit-quote">Disney Online HR Verification (VeriSafeJobs): “Hire Date: 07/18/2005 …
-        City/State/Zip: Burbank, CA 91504 … Separation Date: 03/01/2008.” — Confirms California employment and the March
-        2008 separation aligning with relocation. <em>Transcript cross-ref:</em> see <a class="site-link" routerLink="/false-testimony">False
-          Testimony</a> for page–line cites.</blockquote>
-    </li>
+                @if (ev.exhibit) {
+                  <blockquote class="tl-exhibit">
+                    <p>{{ ev.exhibit.quote }}</p>
+                    <footer>
+                      <span>Transcript cross-reference:</span>
+                      <a class="site-link" [routerLink]="ev.exhibit.crossRefRoute">
+                        {{ ev.exhibit.crossRefLabel }}
+                      </a>
+                    </footer>
+                  </blockquote>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+  </div>
 
-    <li>
-      <strong>{{ '2008-03-01' | date:'MMMM d, y' }}</strong> – Bathen relocates to Boston, Massachusetts (supporting
-      records from employers and housing show he was leaving the state).
-      Transition: out-of-state residency; interstate-practice and licensure issues begin.
-    </li>
+  <!-- Closing Accountability Finding (Properly Inside Article Container) -->
+  <section class="tl-summary-panel" aria-labelledby="tl-summary-heading">
+    <div class="tl-summary-kicker">Regulatory Accountability Finding</div>
+    <h2 id="tl-summary-heading">11 Months &amp; 22 Days After Refusal to Act</h2>
+    <p>
+      It was approximately <strong>11 months and 22 days</strong> after the
+      <a class="site-link" routerLink="/rob-bonta">California Attorney General&rsquo;s Office</a>
+      refused to act (<span class="num">January 22, 2024</span>) that the Pham / Nguyen
+      murder&ndash;suicide occurred (<span class="num">December 14, 2024</span>), underscoring how
+      regulatory refusal to investigate can allow further SSRI-related tragedies to unfold
+      unchecked.
+    </p>
 
-    <li>
-      <strong>{{ '2008-03-10' | date:'MMMM d, y' }}</strong> – Bathen starts work at Harmonix Music Systems in Boston,
-      Massachusetts.
-      Confirms full-time residence/work in Massachusetts.
-      <blockquote class="exhibit-quote">Harmonix HR Letter: “Employment Dates: 03/10/2008 – 12/10/2009 … Job Title:
-        Senior Artist … 40 Broad Street, 7th Floor, Boston, MA 02109.” — Establishes residence and employment in
-        Massachusetts beginning March 10, 2008. <em>Transcript cross-ref:</em> see <a class="site-link" routerLink="/false-testimony">False
-          Testimony</a> for page–line cites.</blockquote>
-    </li>
-
-    <li>
-      <strong>{{ '2008-04-25' | date:'MMMM d, y' }}</strong> – Email from Bathen to Jacobs subject: “In computer science
-      at UMASS Boston!! living in Massachusetts.”
-      Confirms Jacobs knew of Massachusetts relocation; care continued.
-    </li>
-
-    <li>
-      <strong>{{ '2008-04-26' | date:'MMMM d, y' }}</strong> – Dr. Jacobs emails Bathen regarding appointments, using
-      her California contact information while he is in Massachusetts.
-      Evidence of ongoing cross-state services. <strong>(Unprofessional conduct: BPC § 2960; Competence: APA § 2.01;
-        Telehealth: 16 CCR § 1399.110)</strong>
-      <blockquote class="exhibit-quote">“Let’s set an appointment — I can do a phone session.” — Email from Dr. Jacobs
-        acknowledging continued treatment while the patient is living in Massachusetts (April 26, 2008). <em>Transcript
-          cross-ref:</em> see <a class="site-link" routerLink="/false-testimony">False Testimony</a> for page–line cites.</blockquote>
-    </li>
-
-    <li>
-      <strong>{{ '2008-04-28' | date:'MMMM d, y' }}</strong> – Calendar entry / email references a May 13 “(phone)”
-      appointment with Dr. Jacobs.
-      Explicit scheduled phone appointment despite out-of-state residency.
-    </li>
-
-    <li>
-      <strong>{{ '2008-05-13' | date:'MMMM d, y' }}</strong> – Cross-state phone therapy session between Dr. Jacobs
-      (California) and Bathen (Massachusetts).
-      First post-relocation phone session; licensure/documentation duties implicated. <strong>(BPC § 2960(p); BPC §
-        2919; APA § 6.01)</strong>
-      <blockquote class="exhibit-quote">“(phone) — May 13” — Calendar/email notation confirming a scheduled phone
-        therapy session while Bathen resided in Massachusetts (May 13, 2008). <span class="transcript-cite">(Transcript
-          pp. ___:___–___)</span> <em>Cross-ref:</em> <a class="site-link" routerLink="/false-testimony">False Testimony</a>.</blockquote>
-    </li>
-
-    <li>
-      <strong>{{ '2008-06-27' | date:'MMMM d, y' }}</strong> – Email from Bathen to Jacobs requesting a “phone
-      consultation.”
-      “Phone consultation” language reflects continuing provider–patient relationship.
-    </li>
-
-    <li>
-      <strong>{{ '2008-07-01' | date:'MMMM d, y' }}</strong> – Jacobs offers July 1–10 as possible appointment times for
-      another phone session while Bathen remains an active patient in Massachusetts.
-      Offered multiple dates for another phone session; care pattern continues. <strong>(BPC § 2960(n); PC § 118; APA §
-        5.01)</strong>
-    </li>
-
-    <li>
-      <strong>{{ '2008-07-10' | date:'MMMM d, y' }}</strong> – Scheduled phone session occurs during this July 1–10
-      window while Bathen is an out-of-state patient.
-      Continued psychotherapy services while out-of-state. <strong>(Records: BPC § 2919; APA § 6.01; Termination: APA §
-        10.10)</strong>
-      <blockquote class="exhibit-quote">“July 1–10 works for me for a phone session.” — Email series from Dr. Jacobs
-        offering dates for another phone therapy session; follow-up confirms July 10 (July 2008). <span
-          class="transcript-cite">(Transcript pp. ___:___–___)</span> <em>Cross-ref:</em> <a
-          routerLink="/false-testimony">False Testimony</a>.</blockquote>
-    </li>
-
-    <li>
-      <strong>{{ '2008-09-01' | date:'MMMM d, y' }}</strong> – Fall 2008: “We can continue to try to make this
-      arrangement work.” Ongoing emails and a ~40-minute Sept 24 phone session confirm continuing cross-state care.
-      <blockquote class="exhibit-quote">Sprint bill close-up shows ~40-minute call on Sept 24, 2008 (not a full hour).
-        <em>Cross-ref:</em> <a class="site-link" routerLink="/false-testimony">False Testimony</a>.</blockquote>
-    </li>
-
-    <li>
-      <strong>{{ '2017-06-04' | date:'MMMM d, y' }}</strong> – First charged voicemail (Count 1) recorded and later used
-      at trial.
-    </li>
-    <li>
-      <strong>{{ '2017-07-03' | date:'MMMM d, y' }}</strong> – Second charged voicemail (Count 2).
-    </li>
-    <li>
-      <strong>{{ '2017-07-05' | date:'MMMM d, y' }}</strong> – Third charged voicemail (Count 3).
-    </li>
-    <li>
-      <strong>{{ '2018-01-28' | date:'MMMM d, y' }}</strong> – CVS Pharmacy (Virginia) dispenses escitalopram 10 mg to
-      Bathen.
-    </li>
-    <li>
-      <strong>{{ '2018-03-17' | date:'MMMM d, y' }}</strong> – Second CVS fill of escitalopram 10 mg.
-    </li>
-    <li>
-      <strong>{{ '2018-06-11' | date:'MMMM d, y' }}</strong> – Jury verdict; subsequent probation report (July 19, 2018)
-      states Dr. Jacobs “had not heard from him since he moved to Massachusetts,” contradicted by 2008 records.
-    </li>
-
-    <li>
-      <strong>June 2018</strong> – Bathen is convicted in California of three counts of <a class="site-link" routerLink="/law">Penal Code § 422</a> criminal threats — conviction rests largely on the voicemail content and Dr. Jacobs’s testimony.
-    </li>
-
-    <li>
-      <strong>2008–2009:</strong> Phone records corroborate multiple carriers and sessions (Sprint, AT&amp;T) associated
-      with Dr. Jacobs; entries include “(phone)” notes and calendar confirmations.
-    </li>
-    <li>
-      <strong>2008–2009:</strong> CVPD (Petray) investigation notes, including Jacobs’s statements about termination and
-      fear, alongside email evidence of continued contact.
-    </li>
-
-    <li>
-      <strong>2017:</strong> DA filings and motions in limine; protective orders and court minutes reflect the
-      progression to trial.
-    </li>
-    <li>
-      <strong>2018:</strong> Court minutes (June 6–19, 2018) and verdict; restitution discussion; Jacobs’s victim impact
-      claims.
-    </li>
-    <li>
-      <strong>Post-trial:</strong> U.S. District Court judge references <a class="site-link" routerLink="/state-habeas-petition">habeas petition</a>; ruling notes counsel
-      performance and medical/forensic context not constitutionally presented.
-    </li>
-    <li>
-      <strong>{{ '2024-01-22' | date:'MMMM d, y' }}</strong> – California Attorney General’s Office declines action.
-    </li>
-    <li>
-      <strong>{{ '2024-12-14' | date:'MMMM d, y' }}</strong> – Plan/Nygren murder‑suicide occurs ~11 months and 22 days
-      later; highlights regulatory failure to investigate SSRI‑linked risks.
-    </li>
-    <li>
-      <strong>{{ '2020-10-20' | date:'MMMM d, y' }}</strong> – Federal <a class="site-link" routerLink="/state-habeas-petition">habeas petition</a> filed (S.D. Cal.), raising claims
-      of ineffective assistance, medication‑induced behavioral toxicity, and exclusion of prescription evidence.
-    </li>
-    <li>
-      <strong>{{ '2021-10-05' | date:'MMMM d, y' }}</strong> – U.S. District Judge denies habeas; rules counsel
-      performance not constitutionally deficient despite medical/prescription evidence.
-    </li>
-    <li>
-      <strong>{{ '2023-01-24' | date:'MMMM d, y' }}</strong> – Duxbury, MA: <a class="site-link" routerLink="/patients/lindsay-clancy">Lindsay Clancy</a> allegedly murders her
-      children and attempts suicide; recent psychiatric medications include an SSRI.
-    </li>
-    <li>
-      <strong>{{ '2023-08-04' | date:'MMMM d, y' }}</strong> – Poll to San Diego County prosecutors: multiple “No”
-      responses to whether Bathen was guilty of three counts of <a class="site-link" routerLink="/law">PC 422</a>.
-    </li>
-    <li>
-      <strong>{{ '2024-08-01' | date:'MMMM d, y' }}</strong> – Twelve‑year‑old <a class="site-link" routerLink="/london-gadd">London Gadd</a> dies by suicide in Michigan
-      three weeks after being prescribed fluoxetine (Prozac).
-    </li>
-    <li>
-      <strong>{{ '2024-12-14' | date:'MMMM d, y' }}</strong> – Vinh Nguyen allegedly murders his wife Betty Pham and
-      their children in Milpitas, CA; later discovered {{ '2024-12-17' | date:'MMMM d, y' }}; authorities report SSRI
-      use.
-    </li>
-    <li>
-      <strong>{{ '2024-12-17' | date:'MMMM d, y' }}</strong> – Discovery of Nguyen, Pham, and their children in Milpitas
-      home — highlighting human cost of insufficient SSRI scrutiny.
-    </li>
-
-  </ul>
-
-</section>
-
-<section class="timeline-summary">
-  <p><strong>It was ~ 11 months and 22 days after the California Attorney General’s Office refused to act ({{ '2024-01-22' | date:'MMMM d, y' }}) that the Pham / Nguyen murder‑suicide occurred ({{ '2024-12-14' | date:'MMMM d, y' }}), underscoring how regulatory refusal to investigate can allow further SSRI‑related tragedies to unfold unchecked.</strong></p>
-</section>
+    <div class="tl-summary-links">
+      <a class="tl-archive-link" routerLink="/false-testimony">
+        <span>False Testimony Exhibits</span>
+        <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+      </a>
+      <a class="tl-archive-link" routerLink="/rob-bonta">
+        <span>California Attorney General Record</span>
+        <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+      </a>
+      <a class="tl-archive-link" routerLink="/web-poll">
+        <span>Prosecutor Web Poll</span>
+        <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+      </a>
+      <a class="tl-archive-link" routerLink="/fda-statistics">
+        <span>FDA FAERS Data</span>
+        <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+      </a>
+    </div>
+  </section>
+</article>

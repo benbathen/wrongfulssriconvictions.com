@@ -1,20 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PdfViewerComponent } from 'ng2-pdf-viewer';
+import { PdfReaderComponent } from '../shared/pdf-reader.component';
 
 @Component({
   selector: 'app-dna-evidence',
-  imports: [PdfViewerComponent, RouterLink],
+  imports: [PdfReaderComponent, RouterLink],
   templateUrl: './dna-evidence.component.html',
-  styleUrls: ['./dna-evidence.component.sass']
+  styleUrls: ['./dna-evidence.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DnaEvidenceComponent implements OnInit {
-
-  eikelenboomPath = "/assets/pdf/CYP_450_DNA_ANALYSIS_EIKELENBOOM.pdf";
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class DnaEvidenceComponent {}

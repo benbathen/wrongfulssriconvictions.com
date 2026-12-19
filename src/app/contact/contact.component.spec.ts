@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { ContactComponent } from './contact.component';
 
@@ -8,9 +9,9 @@ describe('ContactComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ContactComponent ]
-    })
-    .compileComponents();
+      imports: [ContactComponent],
+      providers: [provideRouter([])]
+    }).compileComponents();
   });
 
   beforeEach(() => {

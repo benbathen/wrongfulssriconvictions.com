@@ -1,15 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { PdfReaderComponent } from '../shared/pdf-reader.component';
 
 @Component({
   selector: 'app-transcript',
+  imports: [PdfReaderComponent, RouterLink],
   templateUrl: './transcript.component.html',
-  styleUrls: ['./transcript.component.sass']
+  styleUrls: ['./transcript.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TranscriptComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class TranscriptComponent {}

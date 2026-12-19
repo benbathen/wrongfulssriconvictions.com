@@ -39,6 +39,21 @@
                 "input": "public/assets/aistudio",
                 "output": "assets/aistudio"
               },
+              {
+                "glob": "Toxicology__1__1aaead56.pdf",
+                "input": "public/assets/aistudio",
+                "output": "assets/aistudio"
+              },
+              {
+                "glob": "Cyproheptadine_Antidote_Facts_5b109c5f.pdf",
+                "input": "public/assets/aistudio",
+                "output": "assets/aistudio"
+              },
+              {
+                "glob": "MDHHS_Ethical_Guidlines_-_November_30_2021_FINAL_12-6-21_49b737c8.pdf",
+                "input": "public/assets/aistudio",
+                "output": "assets/aistudio"
+              },
               "src/robots.txt",
               "src/sitemap.xml",
               "src/.htaccess"

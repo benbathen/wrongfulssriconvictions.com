@@ -1,73 +1,115 @@
 $small: 600px
 $tablet: 768px
-$midGrey: #333
 
-// Shared Introduction Article styles — import this into page-level component SASS
+// Unified Editorial Article Shell — shared across all site pages
 .introduction-article
-  --accent: #c0392b
-  --muted: #777
+  --accent: #0b5a8a
+  --crimson: #a61c1c
+  --navy: #0b2239
+  --ink: #162636
+  --ink-secondary: #2e4154
+  --muted: #52667a
+  --hairline: #dce4ec
   --bg: #ffffff
-  --panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
+  --panel-shadow: 0 8px 28px rgba(11, 34, 57, 0.06)
 
-  font-family: Arial, sans-serif
-  line-height: 1.75
-  color: #222
-  width: min(calc(100% - 2rem), 980px)
-  max-width: 980px
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  line-height: 1.72
+  color: var(--ink)
+  width: min(calc(100% - 2rem), 1040px)
+  max-width: 1040px
   margin: 2rem auto
-  padding: clamp(1.1rem, 3.5vw, 2.25rem)
-  background: linear-gradient(to bottom, var(--bg), #f9f9f9)
+  padding: clamp(1.35rem, 3.8vw, 2.85rem) clamp(1.2rem, 4vw, 3.1rem)
+  background: var(--bg)
+  border: 1px solid rgba(11, 34, 57, 0.08)
   box-shadow: var(--panel-shadow)
   border-radius: 10px
   overflow-wrap: break-word
 
   h1
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
     font-weight: 700
-    font-size: clamp(1.45rem, 4vw, 2.2rem)
-    color: #111
-    margin: 0 0 0.75rem 0
-    line-height: 1.18
-    text-align: center
+    font-size: clamp(1.85rem, 3.6vw, 2.55rem)
+    color: var(--navy)
+    letter-spacing: -0.015em
+    margin: 0 0 1rem 0
+    line-height: 1.16
+    text-align: left
+    text-wrap: balance
 
   h2
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
     font-weight: 700
-    font-size: clamp(1.2rem, 3vw, 1.45rem)
-    margin: 1.25rem 0 0.75rem 0
-    text-align: center
+    font-size: clamp(1.3rem, 2.4vw, 1.65rem)
+    color: var(--navy)
+    margin: 1.75rem 0 0.85rem 0
+    line-height: 1.25
+    text-align: left
+    text-wrap: balance
 
   h3
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
     font-weight: 700
-    font-size: clamp(1.02rem, 2.4vw, 1.15rem)
-    margin: 0.9rem 0 0.5rem 0
-    text-align: center
+    font-size: clamp(1.08rem, 2vw, 1.25rem)
+    color: var(--navy)
+    margin: 1.25rem 0 0.55rem 0
+    line-height: 1.3
+    text-align: left
 
   p.lead
-    font-size: clamp(0.98rem, 2vw, 1.08rem)
-    color: #444
-    border-left: 5px solid var(--accent)
-    padding-left: 1rem
-    margin-bottom: 1rem
-    font-style: italic
+    font-size: clamp(1rem, 1.7vw, 1.1rem)
+    color: var(--ink-secondary)
+    padding: 0.9rem 0
+    border-top: 1px solid var(--hairline)
+    border-bottom: 1px solid var(--hairline)
+    margin: 0 0 1.25rem 0
+    max-width: 72ch
 
   p
-    margin-bottom: 1rem
-    font-size: clamp(0.96rem, 1.8vw, 1.04rem)
-    color: #2b2b2b
+    margin: 0 0 1.05rem 0
+    font-size: clamp(0.97rem, 1.6vw, 1.04rem)
+    color: var(--ink-secondary)
+    line-height: 1.74
 
+  // Clean editorial donate wrapper (replaces legacy green box)
   .donate
-    text-align: center
-    margin-left: auto !important
-    margin-right: auto !important
-    margin-bottom: 12px
-    margin-top: 0px
-    font-size: 12pt
-    font-weight: bold
-    margin: 5px
-    border-radius: 5px
-    background-color: green
-    color: white
-    width: min(200px, 100%)
+    display: flex
+    justify-content: flex-end
+    align-items: center
+    margin: 0 0 1.25rem 0
+    padding: 0
+    background: transparent
+    width: 100%
+
+    a,
+    .btn,
+    .btn-accent
+      display: inline-flex
+      align-items: center
+      justify-content: center
+      gap: 0.45rem
+      min-height: 40px
+      padding: 0 18px
+      border-radius: 6px
+      background: #a61c1c
+      color: #ffffff
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+      font-size: 0.86rem
+      font-weight: 700
+      letter-spacing: 0.02em
+      text-decoration: none
+      white-space: nowrap
+      box-shadow: none
+      transition: background-color 150ms ease, transform 150ms ease
+
+      &:hover
+        background: #861515
+        color: #ffffff
+        transform: translateY(-1px)
+
+      &:focus-visible
+        outline: 2px solid #0b5a8a
+        outline-offset: 2px
 
   .float-figure
     width: clamp(160px, 28%, 320px)
@@ -76,6 +118,7 @@ $midGrey: #333
       display: block
       width: 100%
       height: auto
+      border-radius: 6px
     figcaption
       font-size: 0.85rem
       color: var(--muted)
@@ -98,11 +141,15 @@ $midGrey: #333
       max-width: min(320px, 100%)
       width: 100%
       height: auto
+      border-radius: 6px
 
   @media (max-width: $tablet)
     width: calc(100% - 1.25rem)
     margin: 1rem auto
     border-radius: 8px
+
+    .donate
+      justify-content: flex-start
 
     .float-figure,
     figure.float-figure,
@@ -116,4 +163,4 @@ $midGrey: #333
   @media (max-width: $small)
     width: calc(100% - 0.75rem)
     margin: 0.75rem auto
-    padding: 1rem 0.9rem
+    padding: 1.15rem 1rem

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { TimelineComponent } from './timeline.component';
 
@@ -8,9 +9,9 @@ describe('TimelineComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TimelineComponent ]
-    })
-    .compileComponents();
+      imports: [TimelineComponent],
+      providers: [provideRouter([])]
+    }).compileComponents();
   });
 
   beforeEach(() => {

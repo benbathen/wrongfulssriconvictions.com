@@ -1,68 +1,112 @@
+<article class="introduction-article fda-detailed-reports-article">
+  <h1 class="title">FDA FAERS Detailed Lexapro &amp; SSRI Case Reports</h1>
 
+  <blockquote>
+    "By 10:50 my husband called me screaming that ███████████ had shot himself in the head. We firmly
+    belief the escitalopram affected his brain so severely and quickly that he went totally out of
+    his right mind. He was dead when he arrived at the hospital." —
+    <a class="site-link" routerLink="/fda-statistics">FAERS</a> ADE Case ID: 8500148
+  </blockquote>
 
-<section class="introduction-article fda-detailed-reports-article">
-    <h1>FDA FAERS Detailed Lexapro &amp; SSRI Case Reports</h1>
-    <p class="title">"By 10:50 my husband called me screaming that ███████████ had shot himself in the head.  We firmly belief the escitalopram affected his brain so severely and quickly
-        that he went totally out of his right mind. He was dead when he arrived at the hospital." -<a class="site-link" routerLink="/fda-statistics">FAERS</a> ADE CASEID:
-        8500148</p>
-    <img class="gunshot" src="/assets/images/FDA_detailed_reports/Lexapro/8500148_page_02.png" alt="FDA FAERS adverse event report case 8500148 page 2 narrative regarding escitalopram" loading="lazy" />
-    <p>Andrew Thibault filed a pro se Freedom of Information Act Request lawsuit when the U.S. Food and Drug
-        Administration
-        either refused to release or else released in full redacted form the Detailed Adverse Drug Event Reports of
-        adverse
-        reactions including the term homicide. The lawsuit took three years to complete forcing the release of the
-        detailed
-        narrative reports shortly after the last incident Mr. Bathen was incarcerated for. With no warning in the
-        medication
-        guide including the terms
-        Homicide, <a class="site-link" routerLink="/akathisia">Akathisia</a>, Tardive Dyskenisia or Acute Psychosis there is no way for any patient to know the full
-        extent
-        of the dangerous side effects of SSRI antidepressants when they are recommended by therapists, many of whom do
-        not
-        have adequate medical training to discuss medication with a patient and do not perform the required monitoring.
-    </p>
+  <figure class="my-6">
+    <img
+      class="gunshot"
+      src="/assets/images/FDA_detailed_reports/Lexapro/8500148_page_02.png"
+      alt="FDA FAERS adverse event report case 8500148 page 2 narrative regarding escitalopram"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    />
+  </figure>
 
-    <div class="grid-container" *ngFor="let image of imageArray; index as i">
-        <img class="grid-item" src='/assets/images/FDA_detailed_reports/Lexapro/{{image}}'
-            alt="FDA FAERS Lexapro adverse event narrative report exhibit {{i + 1}}"
-            loading="lazy"
-            (click)="displayRecord($event)" />
+  <p>
+    Andrew Thibault filed a pro se Freedom of Information Act Request lawsuit when the U.S. Food and
+    Drug Administration either refused to release or released in fully redacted form the Detailed
+    Adverse Drug Event Reports of adverse reactions including the term homicide. The lawsuit took
+    three years to complete, forcing the release of the detailed narrative reports shortly after the
+    last incident Mr. Bathen was incarcerated for. With no warning in the medication guide including
+    the terms Homicide, <a class="site-link" routerLink="/akathisia">Akathisia</a>,
+    <a class="site-link" routerLink="/tardive-dyskinesia">Tardive Dyskinesia</a>, or Acute
+    Psychosis, there is no way for any patient to know the full extent of the dangerous side effects
+    of SSRI antidepressants when they are recommended by therapists—many of whom do not have
+    adequate medical training to discuss medication with a patient and do not perform the required
+    monitoring.
+  </p>
+
+  <h2>Released FAERS Narrative Exhibits (Click Any Page to Enlarge)</h2>
+  <div class="my-4">
+    @for (image of imageArray; track image + $index) {
+      <div class="grid-container">
+        <img
+          class="grid-item cursor-pointer"
+          [src]="'/assets/images/FDA_detailed_reports/Lexapro/' + image"
+          [alt]="'FDA FAERS Lexapro adverse event narrative report exhibit ' + ($index + 1)"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          (click)="openDetail(image)"
+        />
+      </div>
+    }
+  </div>
+
+  @if (showDetail()) {
+    <div
+      class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged FDA FAERS adverse event report"
+      (click)="closeDetail()"
+    >
+      <div class="relative max-w-4xl max-h-[90vh] overflow-auto bg-white rounded-xl p-2 shadow-xl" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="sticky top-2 float-right z-10 px-3 py-1 rounded-lg bg-[#0b2239] text-white text-xs font-semibold hover:bg-[#0b5a8a] cursor-pointer"
+          (click)="closeDetail()"
+        >
+          Close
+        </button>
+        <img
+          class="w-full h-auto block"
+          [src]="detailSource()"
+          alt="Enlarged FDA FAERS Lexapro detailed adverse event report"
+          referrerpolicy="no-referrer"
+        />
+      </div>
     </div>
+  }
 
-    <div class="shadow">
-        <div id="detailSource" *ngIf="showDetail">
-            <img class="detailImage" src="{{detailSource}}" alt="Enlarged FDA FAERS Lexapro detailed adverse event report" (click)="displayRecord($event)" />
-        </div>
-    </div>
+  <h2>FOIA Lawsuit Filing — Andrew Thibault v. FDA</h2>
+  <app-pdf-reader
+    src="/assets/pdf/Andrew_Thibault_searchable.pdf"
+    title="Andrew Thibault FOIA Litigation Record (Searchable PDF)"
+    subtitle="Federal Freedom of Information Act lawsuit compelling release of FAERS homicide narratives"
+  />
 
-    <pdf-viewer class='pdf'  src="/assets/pdf/Andrew_Thibault_searchable.pdf"
-        [original-size]="false" [fit-to-page]="true" [show-all]="true" [render-text]="true"
-        style="height: 900px; width: 100%">
-    </pdf-viewer>
+  <h2>FDA Pediatric Safety Review — Lexapro (Escitalopram)</h2>
+  <p>
+    The FDA does not perform routine post-market narrative reviews of adverse drug event reports
+    for adults; however, it published a review of adverse drug event reports for pediatric use of
+    Lexapro (escitalopram). The report documents multiple accounts of children showing signs of
+    hostility, aggression, and violent behavior after being treated with Lexapro (escitalopram).
+  </p>
+  <app-pdf-reader
+    src="/assets/pdf/Lexapro_Pediatric_Safety_Review.pdf"
+    title="FDA Lexapro Pediatric Safety Review"
+    subtitle="Center for Drug Evaluation and Research post-market review"
+  />
 
-        <div>
-            <p>The FDA does not perform any review of adverse drug event reports for Adults, however they did publish a
-                review of adverse drug event reports for pediatric use of Lexapro(escitalopram). The report contains multiple
-                accounts of
-                children showing signs of hostility, aggression, and violent behavior after being treated with Lexapro(escitalopram)
-            </p>
-            <pdf-viewer class='pdf'  src="/assets/pdf/Lexapro_Pediatric_Safety_Review.pdf"
-                [original-size]="false" [fit-to-page]="true" [show-all]="true" [render-text]="true"
-                style="height: 900px; width: 100%"></pdf-viewer>
-        </div>
-
-        <div>
-            <p>Initially the FDA did not respond to Freedom of Information at requests for detailed narrative adverse
-                drug
-                event reports for reactions of Homicide, Suicide, and other acts of violence where the patient was
-                prescribed Lexapro, or Escitalopram. After about six months they agreed to send 10 reports at a time.
-                The
-                second response included <a class="site-link" routerLink="/fda-statistics">FAERs</a> Case ID: 8500148 The patients was issued generic escitalopram, the same
-                medication as Benjamin Bathen and <a class="site-link" routerLink="/patients/elias-joubran">Elias Joubran</a>.</p>
-            <pdf-viewer class='pdf'  src="/assets/pdf/fda_foia_response/20001205_enc_400.pdf"
-                [original-size]="false" [fit-to-page]="true" [show-all]="true" [render-text]="true"
-                style="height: 900px; width: 100%">
-
-</pdf-viewer>
-        </div>
-    </section>
+  <h2>FDA FOIA Response — Lexapro / Escitalopram Homicide &amp; Suicide Narratives</h2>
+  <p>
+    Initially, the FDA did not respond to Freedom of Information Act requests for detailed narrative
+    adverse drug event reports involving homicide, suicide, and other acts of violence where the
+    patient was prescribed Lexapro or escitalopram. After about six months, the agency agreed to
+    release 10 reports at a time. The second response included
+    <a class="site-link" routerLink="/fda-statistics">FAERS</a> Case ID: 8500148. The patient was
+    issued generic escitalopram—the same medication as Benjamin Bathen and
+    <a class="site-link" routerLink="/patients/elias-joubran">Elias Joubran</a>.
+  </p>
+  <app-pdf-reader
+    src="/assets/pdf/fda_foia_response/20001205_enc_400.pdf"
+    title="FDA FOIA Narrative Release — Batch 20001205"
+    subtitle="Including FAERS Case ID 8500148 (generic escitalopram)"
+  />
+</article>

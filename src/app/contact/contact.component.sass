@@ -1,29 +1,617 @@
-$small: 500px
+$navy-deep: #0b2239
+$accent-blue: #0b5a8a
+$accent-hover: #08476e
+$accent-soft: #eef5fa
+$crimson: #a61c1c
+$crimson-soft: #fdf4f4
+$surface: #ffffff
+$surface-subtle: #f7f9fb
+$ink: #162636
+$ink-secondary: #2e4154
+$ink-muted: #52667a
+$hairline: #dce4ec
+$hairline-strong: #c5d2df
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
-.contactinfo
-    display: block
-    height: auto
-    padding: 2vw
-    background-color: white
-    text-align: center
-    margin: 0 auto
-    margin-top: 2vw
-    margin-bottom: 2vw
-    @media screen and (max-width: $small) 
-        max-width: 100%
-        margin: 0px
+.contact-editorial
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  color: $ink
+  background: $surface
+  padding: clamp(1.5rem, 3.8vw, 3rem) clamp(1.25rem, 4vw, 3.25rem)
+  border: 1px solid rgba(11, 34, 57, 0.08)
+  box-shadow: 0 8px 28px rgba(11, 34, 57, 0.06)
+  border-radius: 10px
 
-p
-    display: block
+  h1
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.95rem, 3.8vw, 2.7rem)
+    color: $navy-deep
+    letter-spacing: -0.015em
+    line-height: 1.15
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.85rem
 
-.quote
-    font-weight: bolder
+  h2
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.28rem, 2.2vw, 1.56rem)
+    color: $navy-deep
+    line-height: 1.25
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.85rem
 
-.pdf
-    display: block
-    margin: 0 auto
-    width: 100%
-    max-width: 100%
-    box-sizing: border-box
-    @media screen and (max-width: $small) 
-        width: 100%
+  h3
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: 1.05rem
+    color: $navy-deep
+    line-height: 1.3
+    margin: 0 0 0.65rem
+
+.num
+  font-variant-numeric: tabular-nums
+
+.ct-header
+  padding-bottom: 1.75rem
+  border-bottom: 1px solid $hairline
+  margin-bottom: 2.25rem
+
+.ct-header-top
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1.25rem
+  flex-wrap: wrap
+  margin-bottom: 0.9rem
+
+.ct-kicker
+  display: inline-flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.4rem
+  font-size: 0.79rem
+  font-weight: 600
+  letter-spacing: 0.025em
+  color: $ink-muted
+
+.ct-sep
+  color: $hairline-strong
+
+.ct-jump-cta
+  display: inline-flex
+  align-items: center
+  gap: 0.4rem
+  min-height: 40px
+  padding: 0 15px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface
+  color: $navy-deep
+  font-size: 0.84rem
+  font-weight: 600
+  text-decoration: none
+  white-space: nowrap
+  flex-shrink: 0
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 17px
+    width: 17px
+    height: 17px
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.ct-deck
+  font-size: clamp(1rem, 1.6vw, 1.1rem)
+  line-height: 1.66
+  color: $ink-secondary
+  max-width: 72ch
+  margin: 0 0 1.5rem
+
+.ct-kpi-strip
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  border-top: 1px solid $hairline
+  padding-top: 1.15rem
+
+.ct-kpi-cell
+  padding-right: 1.15rem
+  display: flex
+  flex-direction: column
+  gap: 0.3rem
+  & + &
+    padding-left: 1.15rem
+    border-left: 1px solid $hairline
+
+.ct-kpi-value
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem)
+  font-weight: 700
+  color: $navy-deep
+  line-height: 1.18
+
+.ct-kpi-alert .ct-kpi-value
+  color: $crimson
+
+.ct-kpi-label
+  font-size: 0.82rem
+  line-height: 1.46
+  color: $ink-muted
+
+.ct-main-grid
+  display: grid
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr)
+  gap: clamp(2rem, 4vw, 3rem)
+  align-items: start
+
+.ct-prose-col
+  display: flex
+  flex-direction: column
+  gap: 1.85rem
+
+.ct-section
+  p
+    font-size: 1rem
+    line-height: 1.74
+    color: $ink-secondary
+    max-width: 70ch
+    margin: 0 0 1.1rem
+    &:last-child
+      margin-bottom: 0
+
+.ct-disputed
+  margin: 0
+  padding: 1.35rem 0
+  border-top: 1px solid $hairline-strong
+  border-bottom: 1px solid $hairline-strong
+  blockquote
+    margin: 0
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-style: italic
+    font-size: clamp(1.08rem, 1.75vw, 1.24rem)
+    line-height: 1.54
+    color: $navy-deep
+    max-width: 62ch
+
+.ct-disputed-kicker
+  font-size: 0.78rem
+  font-weight: 700
+  letter-spacing: 0.03em
+  color: $crimson
+  margin-bottom: 0.55rem
+
+.ct-composer-head
+  margin-bottom: 0.9rem
+  h2
+    margin-bottom: 0.35rem
+  p
+    font-size: 0.9rem
+    color: $ink-muted
+    margin: 0
+
+.ct-prompt-list
+  display: flex
+  flex-direction: column
+  gap: 0.45rem
+  margin-bottom: 1.15rem
+
+.ct-prompt-option
+  display: grid
+  grid-template-columns: 24px minmax(0, 1fr)
+  gap: 0.65rem
+  align-items: start
+  width: 100%
+  padding: 0.75rem 0.9rem
+  border-radius: 6px
+  border: 1px solid $hairline
+  background: $surface
+  color: $ink-secondary
+  font-family: inherit
+  font-size: 0.88rem
+  line-height: 1.5
+  text-align: left
+  cursor: pointer
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  &:hover
+    border-color: $accent-blue
+    background: $surface-subtle
+  &.active
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $navy-deep
+    font-weight: 600
+    .ct-prompt-num
+      color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.ct-prompt-num
+  font-size: 0.78rem
+  font-weight: 700
+  color: $ink-muted
+  padding-top: 0.1rem
+
+.ct-preview
+  border: 1px solid $hairline
+  border-radius: 8px
+  overflow: hidden
+  background: $surface-subtle
+
+.ct-preview-bar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem
+  padding: 0.6rem 0.9rem
+  border-bottom: 1px solid $hairline
+  font-size: 0.78rem
+  font-weight: 700
+  letter-spacing: 0.03em
+  color: $ink-muted
+
+.ct-copy-inline
+  display: inline-flex
+  align-items: center
+  gap: 0.35rem
+  min-height: 34px
+  padding: 0 10px
+  border-radius: 5px
+  border: 1px solid $hairline-strong
+  background: $surface
+  color: $navy-deep
+  font-family: inherit
+  font-size: 0.78rem
+  font-weight: 600
+  cursor: pointer
+  white-space: nowrap
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 15px
+    width: 15px
+    height: 15px
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.ct-preview-body
+  margin: 0
+  padding: 1rem
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  font-size: 0.87rem
+  line-height: 1.62
+  color: $ink-secondary
+  white-space: pre-wrap
+  word-break: break-word
+
+.ct-sidebar
+  display: flex
+  flex-direction: column
+  gap: 1.5rem
+
+.ct-contact-card,
+.ct-related-box
+  padding: 1.35rem
+  background: $surface-subtle
+  border: 1px solid $hairline-strong
+  border-radius: 8px
+
+.ct-card-kicker
+  font-size: 0.76rem
+  font-weight: 700
+  letter-spacing: 0.03em
+  color: $accent-blue
+  margin-bottom: 0.4rem
+
+.ct-contact-card h2
+  font-size: 1.2rem
+  margin-bottom: 0.25rem
+
+.ct-card-unit
+  margin: 0 0 1rem
+  font-size: 0.9rem
+  font-weight: 600
+  color: $ink-secondary
+
+.ct-address-list
+  margin: 0 0 1.2rem
+
+.ct-address-row
+  display: flex
+  flex-direction: column
+  gap: 0.15rem
+  padding: 0.6rem 0
+  border-top: 1px solid $hairline
+  &:last-child
+    padding-bottom: 0
+  dt
+    font-size: 0.74rem
+    font-weight: 600
+    letter-spacing: 0.03em
+    color: $ink-muted
+  dd
+    margin: 0
+    font-size: 0.92rem
+    line-height: 1.48
+    color: $ink
+
+.ct-email-link
+  color: $accent-blue
+  font-weight: 600
+  text-decoration: underline
+  text-underline-offset: 2px
+  &:hover
+    color: $accent-hover
+
+.ct-card-actions
+  display: flex
+  flex-direction: column
+  gap: 0.55rem
+
+.ct-btn-primary,
+.ct-btn-secondary
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.45rem
+  min-height: 44px
+  padding: 0 16px
+  border-radius: 6px
+  font-family: inherit
+  font-size: 0.88rem
+  font-weight: 600
+  text-decoration: none
+  white-space: nowrap
+  cursor: pointer
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 18px
+    width: 18px
+    height: 18px
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.ct-btn-primary
+  background: $navy-deep
+  border: 1px solid $navy-deep
+  color: #ffffff
+  &:hover
+    background: $accent-blue
+    border-color: $accent-blue
+    color: #ffffff
+
+.ct-btn-secondary
+  background: $surface
+  border: 1px solid $hairline-strong
+  color: $navy-deep
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+
+.ct-side-nav
+  display: flex
+  flex-direction: column
+
+.ct-side-link
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.5rem
+  min-height: 42px
+  padding: 0.45rem 0.2rem
+  border-top: 1px solid $hairline
+  color: $ink
+  font-size: 0.89rem
+  font-weight: 600
+  text-decoration: none
+  transition: color 140ms $ease-out
+  &:first-child
+    border-top: 0
+  mat-icon
+    font-size: 18px
+    width: 18px
+    height: 18px
+    color: $ink-muted
+    transition: transform 140ms $ease-out, color 140ms $ease-out
+  &:hover
+    color: $accent-blue
+    mat-icon
+      color: $accent-blue
+      transform: translateX(2px)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.ct-pdf-section
+  margin-top: 2.75rem
+  padding-top: 2rem
+  border-top: 1px solid $hairline-strong
+  scroll-margin-top: 110px
+
+.ct-pdf-header
+  display: flex
+  align-items: flex-end
+  justify-content: space-between
+  gap: 0.75rem 1.25rem
+  flex-wrap: wrap
+  margin-bottom: 1rem
+  h2
+    margin-bottom: 0
+
+.ct-pdf-kicker
+  font-size: 0.78rem
+  font-weight: 600
+  letter-spacing: 0.03em
+  color: $ink-muted
+  margin-bottom: 0.3rem
+
+.ct-pdf-actions
+  display: inline-flex
+  align-items: center
+  gap: 0.5rem
+  flex-wrap: wrap
+
+.ct-pdf-btn
+  display: inline-flex
+  align-items: center
+  gap: 0.35rem
+  min-height: 40px
+  padding: 0 14px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface
+  color: $navy-deep
+  font-size: 0.84rem
+  font-weight: 600
+  text-decoration: none
+  white-space: nowrap
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 16px
+    width: 16px
+    height: 16px
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.ct-reader
+  border: 1px solid $hairline-strong
+  border-radius: 8px
+  overflow: hidden
+  background: $surface
+
+.ct-reader-toolbar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem
+  flex-wrap: wrap
+  padding: 0.65rem 1rem
+  background: $surface-subtle
+  border-bottom: 1px solid $hairline
+
+.ct-toolbar-group
+  display: inline-flex
+  align-items: center
+  gap: 0.4rem
+
+.ct-tool-btn,
+.ct-zoom-btn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  min-height: 36px
+  min-width: 36px
+  padding: 0 8px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface
+  color: $ink
+  font-family: inherit
+  font-size: 0.82rem
+  font-weight: 600
+  cursor: pointer
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 18px
+    width: 18px
+    height: 18px
+  &:hover:not(:disabled)
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:disabled
+    opacity: 0.45
+    cursor: not-allowed
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.ct-page-indicator
+  font-size: 0.84rem
+  font-weight: 600
+  color: $ink-secondary
+  padding: 0 0.35rem
+
+.ct-reader-stage
+  position: relative
+  background: #edf1f5
+  min-height: 540px
+
+.ct-pdf-viewer
+  display: block
+  width: 100%
+  height: clamp(520px, 74vh, 820px)
+
+.ct-reader-status
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  gap: 0.75rem
+  padding: 3rem 1.5rem
+  text-align: center
+  color: $ink-secondary
+  font-size: 0.92rem
+  p
+    margin: 0
+    max-width: 48ch
+
+.ct-spin
+  animation: ct-rotate 1s linear infinite
+
+@keyframes ct-rotate
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
+
+@media (max-width: 960px)
+  .ct-main-grid
+    grid-template-columns: 1fr
+
+@media (max-width: 720px)
+  .ct-kpi-strip
+    grid-template-columns: 1fr
+  .ct-kpi-cell
+    padding: 0.85rem 0
+    & + &
+      padding-left: 0
+      border-left: 0
+      border-top: 1px solid $hairline
+  .ct-tool-btn,
+  .ct-zoom-btn
+    min-height: 44px
+    min-width: 44px
+
+@media (prefers-reduced-motion: reduce)
+  .ct-jump-cta,
+  .ct-prompt-option,
+  .ct-copy-inline,
+  .ct-btn-primary,
+  .ct-btn-secondary,
+  .ct-side-link,
+  .ct-side-link mat-icon,
+  .ct-pdf-btn,
+  .ct-tool-btn,
+  .ct-zoom-btn
+    transition: none
+  .ct-spin
+    animation: none

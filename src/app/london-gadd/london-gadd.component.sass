@@ -1,278 +1,674 @@
-// Improved styling for the London Gadd article
-.london-gadd-article
-  // color tokens
-  --accent: #c0392b
-  --muted: #777
-  --bg: #ffffff
-  --panel-shadow: 0 10px 30px rgba(22, 28, 36, 0.06)
+.lg-dossier
+  --ink: #0b2239
+  --body: #1f2e3d
+  --muted: #52667a
+  --steel: #0b5a8a
+  --crimson: #a61c1c
+  --line: #dce4ec
+  --tint: #f7f9fb
+  --paper: #ffffff
 
-  font-family: 'Georgia', 'Times New Roman', serif
+  max-width: 1020px
+  margin: 1.75rem auto 3rem
+  padding: clamp(1.5rem, 4vw, 3.25rem)
+  background: var(--paper)
+  border: 1px solid var(--line)
+  border-radius: 8px
+  box-shadow: 0 6px 24px rgba(11, 34, 57, 0.06)
+  color: var(--body)
+  font-family: var(--font-sans)
   line-height: 1.75
-  color: #222
-  max-width: 980px
-  margin: 2.5rem auto
-  padding: 2.25rem
-  background: linear-gradient(to bottom, var(--bg), #f9f9f9)
-  box-shadow: var(--panel-shadow)
-  border-radius: 10px
-  transition: transform 180ms ease, box-shadow 180ms ease
 
-  &:hover
-    transform: translateY(-3px)
+.num
+  font-variant-numeric: tabular-nums
 
-  // Header block
-  .article-header
-    text-align: center
-    margin-bottom: 1.5rem
+// Masthead
+.lg-masthead
+  padding-bottom: 1.5rem
+  border-bottom: 1px solid var(--line)
+  margin-bottom: 1.75rem
 
-    h1
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-      font-weight: 700
-      font-size: 2.4rem
-      color: #111
-      margin: 0
-      line-height: 1.12
-
-    .dateline
-      margin-top: 0.5rem
-      font-size: 0.95rem
-      color: var(--muted)
-
-  // Hero image with caption
-  figure.hero
-    margin: 1.25rem 0 2rem 0
-    display: block
-
-    img
-      width: 100%
-      height: auto
-      border-radius: 6px
-      display: block
-      box-shadow: 0 6px 22px rgba(0,0,0,0.12)
-
-    figcaption
-      margin-top: 0.5rem
-      font-size: 0.9rem
-      color: var(--muted)
-      text-align: center
-
-  // Content paragraphs
-  p
-    margin-bottom: 1.25rem
-    font-size: 1.075rem
-    color: #2b2b2b
-
-  // Main title styling (ensure applied even without .article-header wrapper)
   h1
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+    font-family: var(--font-display)
+    font-size: clamp(2.1rem, 4.4vw, 3.1rem)
     font-weight: 700
-    font-size: 2.6rem
-    color: #111
-    margin: 0 0 1rem 0
-    line-height: 1.15
-    text-align: center
+    line-height: 1.12
+    letter-spacing: -0.02em
+    color: var(--ink)
+    margin: 0.4rem 0 0.85rem
 
-  // Lead paragraph to orient the reader
-  p.lead
-    font-size: 1.18rem
-    color: #444
-    border-left: 5px solid var(--accent)
-    padding-left: 1rem
-    margin-bottom: 1.5rem
-    font-style: italic
+.lg-kicker
+  font-size: 0.76rem
+  font-weight: 700
+  letter-spacing: 0.14em
+  text-transform: uppercase
+  color: var(--crimson)
+  margin: 0
 
-  h2
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-    font-size: 1.65rem
-    color: var(--accent)
-    margin-top: 2rem
-    margin-bottom: 0.75rem
-    padding-bottom: 0.25rem
-    border-bottom: 1px solid #f1f1f1
-    text-align: center
+.lg-deck
+  font-size: 1.1rem
+  line-height: 1.65
+  color: var(--muted)
+  max-width: 74ch
+  margin: 0 0 1.4rem
 
-  h3
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
-    font-size: 1.35rem
-    color: #2c3e50
-    margin-top: 1.75rem
-    margin-bottom: 0.6rem
+// Section Jump Navigation
+.lg-jump-nav
+  display: flex
+  flex-wrap: wrap
+  gap: 0.45rem
+  padding-top: 1rem
+  border-top: 1px solid #ebf0f5
+
+  a
+    display: inline-flex
+    align-items: center
+    gap: 0.35rem
+    padding: 0.42rem 0.78rem
+    font-size: 0.84rem
     font-weight: 600
-    text-align: center
+    color: var(--ink)
+    background: var(--tint)
+    border: 1px solid var(--line)
+    border-radius: 5px
+    text-decoration: none
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease
 
-  // Inline image used later in article
-  img.inline
+    mat-icon
+      font-size: 16px
+      width: 16px
+      height: 16px
+      color: var(--steel)
+
+    &:hover
+      background: #eef5fa
+      border-color: var(--steel)
+      color: var(--steel)
+
+// Forensic Accession Strip
+.lg-metrics
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  border: 1px solid var(--line)
+  border-radius: 6px
+  overflow: hidden
+  margin: 0 0 2rem
+  background: var(--tint)
+
+.lg-metric-cell
+  padding: 1rem 1.1rem
+  display: flex
+  flex-direction: column
+  gap: 0.25rem
+  border-right: 1px solid var(--line)
+  border-top: 2px solid transparent
+
+  &:last-child
+    border-right: 0
+
+  &.tone-crimson
+    border-top-color: var(--crimson)
+    .lg-metric-value
+      color: var(--crimson)
+
+  &.tone-navy
+    border-top-color: var(--ink)
+
+  &.tone-steel
+    border-top-color: var(--steel)
+    .lg-metric-value
+      color: var(--steel)
+
+.lg-metric-label
+  font-size: 0.72rem
+  font-weight: 700
+  letter-spacing: 0.08em
+  text-transform: uppercase
+  color: var(--muted)
+
+.lg-metric-value
+  font-family: var(--font-display)
+  font-size: 1.2rem
+  line-height: 1.25
+  color: var(--ink)
+
+.lg-metric-detail
+  font-size: 0.8rem
+  line-height: 1.45
+  color: var(--muted)
+
+// Hero & Figures
+.lg-hero
+  margin: 0 0 2.25rem
+  text-align: center
+
+  img
+    width: 100%
+    max-height: 540px
+    object-fit: cover
+    object-position: center 22%
+    border-radius: 6px
+    border: 1px solid var(--line)
     display: block
-    max-width: 56%
-    height: auto
-    border-radius: 6px
-    margin: 2rem auto
-    box-shadow: 0 6px 18px rgba(0,0,0,0.1)
 
-  // Floating image figures that wrap with text
-  .float-group
-    // contain floats
-    &:after
-      content: ""
-      display: table
-      clear: both
-
-  figure.float-figure
-    width: clamp(220px, 32%, 360px)
-    margin: 0.25rem 1rem 0.75rem 1rem
-    border-radius: 6px
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
-    overflow: hidden
-
-    &.float-left
-      float: left
-      shape-outside: margin-box
-
-    &.float-right
-      float: right
-      shape-outside: margin-box
-
-    img
-      display: block
-      width: 100%
-      height: auto
-
-    figcaption
-      font-size: 0.9rem
-      color: var(--muted)
-      text-align: center
-      padding: 0.4rem 0.6rem 0.6rem
-
-    &.sm
-      width: clamp(160px, 26%, 280px)
-      margin: 0.25rem 0.9rem 0.65rem 0.9rem
-
-  // Bullet list styled as callouts
-  ul
-    margin: 1.25rem 0
-    padding-left: 0
-    list-style: none
-
-    li
-      background: #fbfbfb
-      border-left: 4px solid var(--accent)
-      padding: 0.9rem 1rem
-      border-radius: 6px
-      font-size: 1.03rem
-      color: #2d2d2d
-
-      strong
-        color: #16202a
-
-  // Data callout for FAERS statistics (moved from inline styles)
-  .fda-statistics
-    background: linear-gradient(to bottom, #fff3cd, #fef8e1)
-    border-left: 4px solid #ffc107
-    padding: 15px
-    margin: 20px 0
-    clear: both
-
-    h3
-      margin-top: 0
-      color: #856404
-      text-align: center
-      font-size: 1.3rem
-
-    p:last-of-type
-      margin-bottom: 0
-
-  // Timeline/info callout (moved from inline styles)
-  .timeline-callout
-    background: linear-gradient(to bottom, #eef6ff, #e3f2fd)
-    border-left: 4px solid #2f6fba
-    padding: 14px
-    margin: 20px 0
-    clear: both
-
-    h3
-      margin-top: 0
-      color: #2f6fba
-      text-align: center
-      font-size: 1.3rem
-
-    p:last-of-type
-      margin-bottom: 0
-
-  // FDA black-box warning callout (moved from inline styles)
-  .warning-callout
-    background: linear-gradient(to bottom, #fff3cd, #fef8e1)
-    border-left: 4px solid #ffc107
-    padding: 14px
-    margin: 20px 0
-    clear: both
-
-    h3
-      margin-top: 0
-      color: #856404
-      text-align: center
-      font-size: 1.3rem
-
-    p:first-of-type
-      margin-bottom: 8px
-
-    p:last-of-type
-      margin: 0
-
-  // Compact footnotes: smaller, italic, one-line each
-  .footnotes
-    font-size: 0.9rem
+  figcaption
+    margin-top: 0.65rem
+    font-family: var(--font-display)
     font-style: italic
-    color: #555
-    white-space: nowrap
-    overflow-x: auto
-    -webkit-overflow-scrolling: touch
-    margin-top: 0.75rem
+    font-size: 0.9rem
+    color: var(--muted)
 
-    sup
-      font-size: 0.85em
-      vertical-align: super
-      margin-right: .25rem
+.lg-inline-figure
+  margin: 2rem auto
+  max-width: 540px
+  text-align: center
 
-  footer
-    margin-top: 2.75rem
-    padding-top: 1.5rem
-    border-top: 1px solid #eee
-    font-size: 0.95rem
+  img
+    width: 100%
+    border-radius: 6px
+    border: 1px solid var(--line)
+    display: block
+
+  figcaption
+    margin-top: 0.55rem
+    font-family: var(--font-display)
+    font-style: italic
+    font-size: 0.88rem
+    color: var(--muted)
+
+.lg-float-group::after
+  content: ''
+  display: table
+  clear: both
+
+.lg-float
+  width: clamp(200px, 28%, 290px)
+  margin: 0.35rem 0 1rem
+  border: 1px solid var(--line)
+  border-radius: 6px
+  overflow: hidden
+  background: var(--tint)
+
+  &.lg-float-right
+    float: right
+    margin-left: 1.5rem
+
+  &.lg-float-left
+    float: left
+    margin-right: 1.5rem
+
+  img
+    width: 100%
+    display: block
+
+  figcaption
+    padding: 0.45rem 0.65rem
+    font-family: var(--font-display)
+    font-style: italic
+    font-size: 0.84rem
     color: var(--muted)
     text-align: center
 
-  small
-    display: block
-    line-height: 1.6
+// Sections & Prose
+.lg-section
+  margin: 2.75rem 0 0
+  padding-top: 2rem
+  border-top: 1px solid var(--line)
+  scroll-margin-top: 84px
 
-  // Responsive tweaks
-  @media (min-width: 900px)
-    .london-gadd-article
-      padding: 3rem
+  &:first-of-type
+    margin-top: 0
+    padding-top: 0
+    border-top: 0
 
-    .article-header h1
-      font-size: 2.8rem
+  p
+    margin: 0 0 1.2rem
+    font-size: 1.02rem
+    color: var(--body)
 
-    h1
-      font-size: 2.8rem
+  h2
+    font-family: var(--font-display)
+    font-size: clamp(1.5rem, 2.8vw, 2rem)
+    font-weight: 700
+    line-height: 1.2
+    color: var(--ink)
+    margin: 0.35rem 0 0.75rem
 
-    h2
-      font-size: 1.8rem
+  h3
+    font-family: var(--font-display)
+    font-size: 1.24rem
+    font-weight: 700
+    color: var(--ink)
+    margin: 1.5rem 0 0.65rem
 
-    h3
-      font-size: 1.5rem
+.lg-dropcap::first-letter
+  font-family: var(--font-display)
+  font-size: 3.35rem
+  font-weight: 700
+  line-height: 0.88
+  float: left
+  margin: 0.25rem 0.6rem 0 0
+  color: var(--ink)
 
-  @media (max-width: 720px)
-    figure.float-figure
-      float: none !important
-      width: 100%
-      margin: 0.75rem 0
+.lg-section-head
+  margin-bottom: 1.5rem
 
-  @media (max-width: 520px)
-    .london-gadd-article
-      margin: 1rem
-      padding: 1.25rem
+.lg-section-num
+  display: inline-block
+  font-size: 0.74rem
+  font-weight: 700
+  letter-spacing: 0.14em
+  text-transform: uppercase
+  color: var(--steel)
 
-    .article-header h1
-      font-size: 1.6rem
+.lg-section-intro
+  color: var(--muted) !important
+  max-width: 72ch
+  margin-bottom: 0 !important
 
+// Footnotes
+.lg-footnotes
+  margin: 1.5rem 0 2rem
+  padding: 1rem 1.25rem 1rem 2.2rem
+  border-top: 1px solid var(--line)
+  border-bottom: 1px solid var(--line)
+  background: var(--tint)
+  font-size: 0.88rem
+  line-height: 1.6
+  color: var(--muted)
+
+  li
+    margin: 0.35rem 0
+
+// FAERS + Warning Callout Pair
+.lg-callout-grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1.25rem
+  margin: 1.75rem 0 0
+
+.lg-callout-box
+  padding: 1.25rem 1.35rem
+  border: 1px solid var(--line)
+  border-radius: 6px
+  background: var(--tint)
+
+  &.lg-callout-faers
+    border-top: 2px solid var(--steel)
+
+  &.lg-callout-warning
+    border-top: 2px solid var(--crimson)
+    background: #fdf8f8
+
+.lg-callout-head
+  display: flex
+  align-items: center
+  gap: 0.5rem
+  margin-bottom: 0.75rem
+
+  mat-icon
+    font-size: 20px
+    width: 20px
+    height: 20px
+    color: var(--crimson)
+
+  h3
+    margin: 0
+    font-size: 1.05rem
+    font-family: var(--font-sans)
+    font-weight: 700
+
+.lg-callout-faers .lg-callout-head mat-icon
+  color: var(--steel)
+
+.lg-faers-stat
+  display: flex
+  align-items: baseline
+  flex-wrap: wrap
+  gap: 0.55rem
+  margin: 0 0 0.6rem !important
+
+  strong
+    font-family: var(--font-display)
+    font-size: 2.15rem
+    line-height: 1
+    color: var(--crimson)
+
+  span
+    font-size: 0.94rem
+    font-weight: 600
+    color: var(--ink)
+
+.lg-callout-note
+  font-size: 0.88rem !important
+  color: var(--muted) !important
+  margin: 0 !important
+
+// Two-Column Record Cards & Definition Lists
+.lg-two-col,
+.lg-analysis-grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1.25rem
+  margin: 1.25rem 0 1.75rem
+
+.lg-record-card,
+.lg-analysis-card
+  padding: 1.25rem 1.35rem
+  border: 1px solid var(--line)
+  border-radius: 6px
+  background: var(--paper)
+
+  h3
+    margin-top: 0
+
+.lg-analysis-card
+  background: var(--tint)
+
+  h3
+    font-size: 1.08rem
+    margin: 0 0 0.65rem
+    color: var(--ink)
+
+  p
+    font-size: 0.95rem
+    line-height: 1.65
+    margin-bottom: 0.75rem
+
+    &:last-child
+      margin-bottom: 0
+
+.lg-record-title
+  display: flex
+  align-items: center
+  gap: 0.5rem
+  padding-bottom: 0.75rem
+  margin-bottom: 0.85rem
+  border-bottom: 1px solid var(--line)
+
+  mat-icon
+    font-size: 20px
+    width: 20px
+    height: 20px
+    color: var(--steel)
+
+  h3
+    margin: 0
+    font-size: 1.08rem
+
+.lg-dl
+  margin: 0
+
+.lg-dl-row
+  padding: 0.55rem 0
+  border-bottom: 1px solid #eef2f6
+
+  &:last-child
+    border-bottom: 0
+    padding-bottom: 0
+
+  dt
+    font-size: 0.74rem
+    font-weight: 700
+    letter-spacing: 0.08em
+    text-transform: uppercase
+    color: var(--muted)
+    margin-bottom: 0.15rem
+
+  dd
+    margin: 0
+    font-size: 0.94rem
+    line-height: 1.5
+    color: var(--body)
+
+.lg-highlight-crimson
+  color: var(--crimson) !important
+  font-weight: 700
+
+// Data & Timeline Tables
+.lg-subsection
+  margin-top: 1.75rem
+
+.lg-table-wrap
+  width: 100%
+  overflow-x: auto
+  border: 1px solid var(--line)
+  border-radius: 6px
+  background: var(--paper)
+  margin: 1rem 0 1.25rem
+
+.lg-table
+  width: 100%
+  border-collapse: collapse
+  font-size: 0.92rem
+  line-height: 1.55
+
+  th
+    background: #0b2239
+    color: #ffffff
+    font-size: 0.75rem
+    font-weight: 700
+    letter-spacing: 0.07em
+    text-transform: uppercase
+    text-align: left
+    padding: 0.78rem 0.9rem
+    white-space: nowrap
+
+  td
+    padding: 0.8rem 0.9rem
+    border-bottom: 1px solid #e6edf3
+    vertical-align: top
+    color: var(--body)
+
+  tbody tr:last-child td
+    border-bottom: 0
+
+  tbody tr.row-critical
+    background: #fdf4f4
+
+  tbody tr.row-positive
+    background: #f5f9fc
+
+  tbody tr.sev-critical
+    background: #fdf6f6
+
+  tbody tr.sev-warning
+    background: #fcfaf4
+
+.lg-cell-sub
+  display: block
+  font-size: 0.8rem
+  color: var(--muted)
+  margin-top: 0.15rem
+
+.lg-status-cell
+  white-space: nowrap
+
+.lg-status-label
+  font-size: 0.78rem
+  font-weight: 700
+  letter-spacing: 0.05em
+  text-transform: uppercase
+
+  &.status-critical
+    color: var(--crimson)
+
+  &.status-positive
+    color: var(--steel)
+
+  &.status-benign
+    color: #6b5514
+
+  &.status-negative
+    color: #1d5e3a
+
+.lg-time-cell
+  white-space: nowrap
+  font-weight: 700
+  color: var(--ink)
+
+// Forensic Note
+.lg-forensic-note
+  display: flex
+  align-items: flex-start
+  gap: 0.75rem
+  padding: 1rem 1.2rem
+  border: 1px solid #e7c5c5
+  border-radius: 6px
+  background: #fdf6f6
+  font-size: 0.93rem
+  line-height: 1.65
+
+  mat-icon
+    flex-shrink: 0
+    margin-top: 0.15rem
+    color: var(--crimson)
+
+// Tabbed PDF Exhibits
+.lg-exhibit-tabs
+  display: flex
+  flex-wrap: wrap
+  gap: 0.5rem
+  margin: 0 0 1rem
+
+  button
+    display: inline-flex
+    align-items: center
+    gap: 0.45rem
+    padding: 0.62rem 1rem
+    border: 1px solid var(--line)
+    border-radius: 6px
+    background: var(--tint)
+    color: var(--ink)
+    font-family: var(--font-sans)
+    font-size: 0.88rem
+    font-weight: 600
+    cursor: pointer
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease
+
+    mat-icon
+      font-size: 18px
+      width: 18px
+      height: 18px
+      color: var(--steel)
+
+    &:hover
+      background: #eef5fa
+      border-color: var(--steel)
+
+    &.active
+      background: var(--ink)
+      border-color: var(--ink)
+      color: #ffffff
+
+      mat-icon
+        color: #ffffff
+
+.lg-exhibit-stage
+  margin-bottom: 1rem
+
+.lg-privacy-note
+  display: flex
+  align-items: flex-start
+  gap: 0.6rem
+  padding: 0.85rem 1rem
+  border: 1px solid var(--line)
+  border-radius: 6px
+  background: var(--tint)
+  font-size: 0.86rem !important
+  line-height: 1.55
+  color: var(--muted) !important
+  margin: 0 !important
+
+  mat-icon
+    flex-shrink: 0
+    font-size: 18px
+    width: 18px
+    height: 18px
+    margin-top: 0.1rem
+    color: var(--muted)
+
+// Clean Lists & Pull Quote
+.lg-list,
+.lg-compact-list,
+.lg-ref-list
+  list-style: none
+  margin: 1rem 0 1.4rem
+  padding: 0
+
+  li
+    padding: 0.65rem 0
+    border-bottom: 1px solid #eef2f6
+    font-size: 0.98rem
+    line-height: 1.65
+
+    &:last-child
+      border-bottom: 0
+
+.lg-compact-list li
+  font-size: 0.92rem
+  padding: 0.5rem 0
+
+.lg-ref-list li
+  font-size: 0.92rem
+  color: var(--muted)
+
+  strong
+    color: var(--ink)
+
+.lg-pullquote
+  margin: 2rem 0
+  padding: 1.5rem 0
+  border-top: 1px solid var(--ink)
+  border-bottom: 1px solid var(--line)
+
+  p
+    font-family: var(--font-display)
+    font-style: italic
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem)
+    line-height: 1.55
+    color: var(--ink)
+    margin: 0
+
+// Responsive Breakpoints
+@media (max-width: 900px)
+  .lg-metrics
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+  .lg-metric-cell
+    border-bottom: 1px solid var(--line)
+
+    &:nth-child(2n)
+      border-right: 0
+
+    &:nth-last-child(-n+2)
+      border-bottom: 0
+
+  .lg-callout-grid,
+  .lg-two-col,
+  .lg-analysis-grid
+    grid-template-columns: 1fr
+
+@media (max-width: 680px)
+  .lg-dossier
+    margin: 0.75rem
+    padding: 1.25rem
+
+  .lg-metrics
+    grid-template-columns: 1fr
+
+  .lg-metric-cell
+    border-right: 0
+    border-bottom: 1px solid var(--line)
+
+    &:last-child
+      border-bottom: 0
+
+  .lg-float
+    float: none !important
+    width: 100%
+    margin: 1rem 0 !important
+
+  .lg-exhibit-tabs button
+    width: 100%
+    justify-content: flex-start

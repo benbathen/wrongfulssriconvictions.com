@@ -523,20 +523,11 @@
         </figcaption>
       </figure>
 
-      <div class="doc-exhibit">
-        <div class="doc-exhibit-header">
-          <span class="doc-exhibit-title">
-            <mat-icon aria-hidden="true">description</mat-icon>
-            <span>FDA Approved Lexapro Medication Guide (PDF)</span>
-          </span>
-          <a class="doc-link" [href]="medicationguide" target="_blank" rel="noopener noreferrer">
-            <span>Open PDF</span>
-            <mat-icon aria-hidden="true">open_in_new</mat-icon>
-          </a>
-        </div>
-        <object data="/assets/pdf/Lexapro_Medication_Guide.pdf" type="application/pdf" class="pdf"
-          aria-label="Lexapro Medication Guide PDF"></object>
-      </div>
+      <app-pdf-reader
+        src="/assets/pdf/Lexapro_Medication_Guide.pdf"
+        title="FDA Approved Lexapro Medication Guide"
+        subtitle="Official FDA-approved patient medication guide for escitalopram"
+      />
     </div>
   </section>
 
@@ -553,7 +544,7 @@
           these cases</a> continue to enable pharmaceutical companies and the FDA to allow incidents like the one in the
         <a class="site-link" routerLink="/fda-detailed-reports">FDA detailed report</a> below, in which an adult male
         kills all of his children and then commits suicide by firearm, to occur on a national and global scale. Why? They
-        want their <a class="site-link" routerLink="/judicial-analysis">judgements to be final</a>, and they will be for
+        want their <a class="site-link" routerLink="/judicial-analysis">judgments to be final</a>, and they will be for
         patients who continue to take SSRI antidepressants with no warning.</p>
     </div>
 

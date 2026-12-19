@@ -129,7 +129,11 @@
 
   <div class="evidence-section">
     <h3>Dr. Jacobs' Sworn Testimony:</h3>
-    <object data="/assets/pdf/false_testimony/jacobs_testimony.pdf" type="application/pdf" class="pdf"></object>
+    <app-pdf-reader
+      src="/assets/pdf/false_testimony/jacobs_testimony.pdf"
+      title="Dr. Carolyn Jacobs — Sworn Trial Testimony Excerpt"
+      subtitle="San Diego Superior Court Reporter's Transcript"
+    />
     <img src="/assets/pdf/false_testimony/jacobsTestimony.png" alt="Court transcript excerpt of Dr. Jacobs's sworn testimony regarding therapy termination" loading="lazy" />
     <img src="/assets/pdf/false_testimony/Jacobs_Testimony_september.jpg" alt="Sworn trial testimony excerpt stating relocation occurred in September 2008" loading="lazy" />
   </div>
@@ -143,7 +147,11 @@
       continue to try to make it work" shows that she intended to continue the illegal interstate telephonic sessions.
     </p>
 
-    <object data="/assets/pdf/false_testimony/continueToMakeItWork.pdf" type="application/pdf" class="pdf"></object>
+    <app-pdf-reader
+      src="/assets/pdf/false_testimony/continueToMakeItWork.pdf"
+      title="September 2008 Email Exhibit — 'Continue to Try to Make It Work'"
+      subtitle="Contemporaneous scheduling email contradicting sworn testimony"
+    />
   </div>
 
   <div class="prosecutor-complicity">
@@ -204,16 +212,28 @@
         out of state in September 2008 is demonstrably false.</strong></p>
 
     <h4>Employment Records:</h4>
-    <object data="/assets/pdf/DisneyEmploymentDates.pdf" type="application/pdf" class="pdf"></object>
-    <pdf-viewer class="pdf" src="/assets/pdf/false_testimony/Harmonix_Employment_Verification.pdf"></pdf-viewer>
+    <app-pdf-reader
+      src="/assets/pdf/DisneyEmploymentDates.pdf"
+      title="Walt Disney Company Employment Verification"
+      subtitle="Separation date March 1, 2008 — Los Angeles, CA"
+    />
+    <app-pdf-reader
+      src="/assets/pdf/false_testimony/Harmonix_Employment_Verification.pdf"
+      title="Harmonix Music Systems Employment Verification"
+      subtitle="On-site employment beginning March 10, 2008 — Cambridge / Boston, MA"
+    />
   </div>
 
 
   <div class="evidence-section">
     <h3>Phone Records Prove the Illegal Sessions Occurred:</h3>
     <p>The phone records confirm that the telephone therapy sessions did in fact take place as scheduled.</p>
-    <img src="/assets/pdf/false_testimony/phone_record_closeup.jpg" alt="Close-up of September 2008 telephone billing record confirming cross-state call" loading="lazy" />
-    <object data="/assets/pdf/175272052-2008-09-25.pdf" type="application/pdf" class="pdf"></object>
+    <img src="/assets/pdf/false_testimony/phone_record_closeup.jpg" alt="Close-up of September 2008 telephone billing record confirming cross-state call" loading="lazy" referrerpolicy="no-referrer" />
+    <app-pdf-reader
+      src="/assets/pdf/175272052-2008-09-25.pdf"
+      title="Telephone Billing Record — September 2008"
+      subtitle="Call detail verification of cross-state telephonic sessions"
+    />
   </div>
 
   <div class="law-violation">
@@ -232,7 +252,11 @@
     <p class="penalty">Deliberately making false statements under oath in the state of California is punishable by
       <strong>up to four years in prison</strong>.
     </p>
-    <object data="/assets/pdf/false_testimony/California_Perjury.pdf" type="application/pdf" class="pdf"></object>
+    <app-pdf-reader
+      src="/assets/pdf/false_testimony/California_Perjury.pdf"
+      title="California Perjury Statute — Penal Code Reference"
+      subtitle="Felony statutory elements and sentencing framework"
+    />
   </div>
 
   <div class="grid-container">
@@ -334,33 +358,33 @@
     telephonic sessions she continued to direct Mr. Bathen to take the SSRI antidepressant Lexapro which eventually
     resulted in the psychotic reaction captured on the confidential voicemail box. It is imperative during this type
     of life threatening adverse drug reaction that the medical professionals recognize what is happening to the
-    patient and take them off of the medication. It is Innapropriate for a therapist to be terrified in this
+    patient and take them off of the medication. It is inappropriate for a therapist to be terrified in this
     situation
     because with the <a class="site-link" routerLink="/fda-statistics">FDA statistics</a> clearly showing in excess of {{ service.getStat('Completed suicide')?.toLocaleString() ?? '…' }} suicides
     and
     only {{ service.getStat('Homicide')?.toLocaleString() ?? '…' }} homicides as a result of
     treatment with Lexapro and escitalopram it is exponentially more likely that the person who will die in these
-    adverse drug reactions is the patient, not the doctor located <span routerLink="/immediate">2600 miles away</span>.
+    adverse drug reactions is the patient, not the doctor located <a class="site-link" routerLink="/immediate">2,600 miles away</a>.
     Furthermore the emails show that
     Dr. Jacobs was fully aware of the fact that the patient was located on the other side of North
     America and
     could not carry out the <a class="site-link" routerLink="/immediate">immediate prospect</a> of harm.</p>
-  <p><a href="https://www.sdcda.org/office/meet-da">Summer Stephan</a>, is the goal of the San Diego District Attorney's
+  <p><a href="https://www.sdcda.org/office/meet-da" target="_blank" rel="noopener noreferrer">Summer Stephan</a>, is the goal of the San Diego District Attorney's
     office to make sure that unlicensed medical
     practitioners continue to
-    promote the use of amphetimine like stimulants that cause Suicide, Homicide and other acts of violence in places
-    like Chula Vista? Are your assistant district attorney's committed to soliciting false testimony during felony
-    trial proceedings? Is the university of Massachusetts Boston in Southern California? Where did those emails come
-    <span routerLink="/frim">FRIM</span>? Chula Vista, CA the same place where Dr. Jacobs continues to recommend the
+    promote the use of amphetamine-like stimulants that cause Suicide, Homicide and other acts of violence in places
+    like Chula Vista? Are your assistant district attorneys committed to soliciting false testimony during felony
+    trial proceedings? Is the University of Massachusetts Boston in Southern California? Where did those emails come
+    <a class="site-link" routerLink="/frim">FRIM</a>? Chula Vista, CA—the same place where Dr. Jacobs continues to recommend the
     medication that
     caused these
     incidents.
   </p>
   <div class="grid-container">
-    <img class="grid-item" src="/assets/images/jacobs_emails/San_Diego_District_Attorneys_Office.jpg" alt="San Diego District Attorney's Office statement exhibit" loading="lazy" />
-    <img class="grid-item" src="/assets/images/jacobs_emails/continuetomakeitwork.png" alt="September 2008 email exhibit stating we can continue to try to make this arrangement work" loading="lazy" />
+    <img class="grid-item" src="/assets/images/jacobs_emails/San_Diego_District_Attorneys_Office.jpg" alt="San Diego District Attorney's Office statement exhibit" loading="lazy" referrerpolicy="no-referrer" />
+    <img class="grid-item" src="/assets/images/jacobs_emails/continuetomakeitwork.png" alt="September 2008 email exhibit stating we can continue to try to make this arrangement work" loading="lazy" referrerpolicy="no-referrer" />
   </div>
-  <p>The San Diego District Attorney's website further's the narrative that therapy was terminated appropriately when
+  <p>The San Diego District Attorney's website furthers the narrative that therapy was terminated appropriately when
     Mr. Bathen moved out of
     state, it was not. The email record validated and authenticated shows that Dr. Jacobs knew Mr. Bathen
     had

@@ -1,20 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { PdfReaderComponent } from '../shared/pdf-reader.component';
 
 @Component({
   selector: 'app-frim',
-  imports: [RouterModule],
+  imports: [RouterModule, PdfReaderComponent],
   templateUrl: './frim.component.html',
-  styleUrls: ['./frim.component.sass']
+  styleUrls: ['./frim.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FrimComponent implements OnInit {
-
-  jpgPath = "/assets/pdf/FRIM.JPG"
-  path ="/assets/pdf/Ben Bathen. Discovery. Cell Tower Maps.pdf"
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class FrimComponent {}

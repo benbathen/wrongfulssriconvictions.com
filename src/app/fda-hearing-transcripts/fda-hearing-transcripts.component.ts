@@ -1,17 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { PdfViewerComponent } from 'ng2-pdf-viewer';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { PdfReaderComponent } from '../shared/pdf-reader.component';
 
 @Component({
   selector: 'app-fda-hearing-transcripts',
-  imports: [PdfViewerComponent],
+  imports: [PdfReaderComponent, RouterLink],
   templateUrl: './fda-hearing-transcripts.component.html',
-  styleUrls: ['./fda-hearing-transcripts.component.sass']
+  styleUrls: ['./fda-hearing-transcripts.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FdaHearingTranscriptsComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class FdaHearingTranscriptsComponent {}

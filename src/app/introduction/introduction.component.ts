@@ -5,6 +5,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { FaersServiceService } from '../faers-service.service';
+import { PdfReaderComponent } from '../shared/pdf-reader.component';
 
 export interface LightboxExhibit {
   src: string;
@@ -14,7 +15,7 @@ export interface LightboxExhibit {
 
 @Component({
   selector: 'app-introduction',
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, MatTooltipModule, MatIconModule],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule, MatTooltipModule, MatIconModule, PdfReaderComponent],
   templateUrl: './introduction.component.html',
   styleUrls: ['./introduction.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
