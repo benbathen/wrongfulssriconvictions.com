@@ -173,7 +173,7 @@ export class JudicialAnalysisComponent implements OnInit {
     const reactions = ['Homicide', 'Completed suicide'];
     const end = this.formatToday();
 
-    const mkFilter = (start: string) => `receivedate:[${start}+TO+${end}]`;
+    const mkFilter = (start: string) => `receivedate:[${start} TO ${end}]`;
 
     const drugs = ['fluoxetine','paroxetine','citalopram','escitalopram','fluvoxamine','sertraline','venlafaxine','duloxetine'];
 

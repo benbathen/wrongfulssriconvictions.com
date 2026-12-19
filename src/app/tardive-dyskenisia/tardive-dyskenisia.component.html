@@ -1,209 +1,462 @@
-<section class="introduction-article tardive-article">
-    <div class="donate"><a class="btn btn-accent" href="https://gofund.me/996dab80" target="_blank" rel="noopener">DONATE</a></div>
+<article class="introduction-article td-editorial" id="td-top">
+  <!-- Editorial Header -->
+  <header class="td-header">
+    <div class="td-header-top">
+      <div class="td-kicker">
+        <span>Clinical Documentation</span>
+        <span class="td-sep" aria-hidden="true">·</span>
+        <span>Iatrogenic Movement Disorder</span>
+        <span class="td-sep" aria-hidden="true">·</span>
+        <span>OpenFDA FAERS Record</span>
+      </div>
+
+      <a
+        class="td-donate-cta"
+        href="https://gofund.me/996dab80"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+        <span>Donate</span>
+      </a>
+    </div>
+
     <h1>Tardive Dyskinesia</h1>
 
-    <div class="media-strip" aria-label="Tardive Dyskinesia video highlights">
-        <video controls autoplay muted loop>
-            <source src="../../assets/videos/Kaitlyn_Webb/Kaitlyn_Web.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-
-        <video controls autoplay muted loop>
-            <source src="../assets/videos/Bathen_Tardive_Dyskinesia.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-
-        <video controls autoplay muted loop>
-            <source src="../../assets/videos/Joey_Marino/Joey_Marino_01.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-
-        <video controls autoplay muted loop>
-            <source src="../../assets/videos/Joey_Marino/Joey_Marino_03.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-
-        <video controls autoplay muted loop>
-            <source src="../../assets/videos/Joey_Marino/Joey_Marino_02.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-    </div>
-    <div class="td-stats" aria-label="OpenFDA counts for TD with VMAT inhibitors">
-        <strong>OpenFDA reports with reaction "Tardive dyskinesia":</strong>
-        <span>Austedo: {{ austedoTD === null ? '—' : (austedoTD | number) }}</span>
-        <span>Ingrezza: {{ ingrezzaTD === null ? '—' : (ingrezzaTD | number) }}</span>
-        <em *ngIf="hasThousands">(counts are in the thousands)</em>
-    </div>
-
-    <div class="reactions-grid">
-        <div class="reactions-panel" *ngIf="austedoTop?.length">
-            <h3>Most reported reactions — Austedo</h3>
-            <ul>
-                <li *ngFor="let r of austedoTop">
-                    <span class="term">{{ r.term }}</span>
-                    <span class="count">{{ r.count | number }}</span>
-                </li>
-            </ul>
-        </div>
-        <div class="reactions-panel" *ngIf="ingrezzaTop?.length">
-            <h3>Most reported reactions — Ingrezza</h3>
-            <ul>
-                <li *ngFor="let r of ingrezzaTop">
-                    <span class="term">{{ r.term }}</span>
-                    <span class="count">{{ r.count | number }}</span>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <p>Tardive dyskinesia is a drug-induced neurological syndrome in which a person’s own medications damage the
-        dopamine pathways that coordinate movement, leaving them with relentless, involuntary motions of the face,
-        tongue, jaw, neck, trunk, and limbs that they cannot turn off or hide. “Tardive” means delayed: it usually
-        appears only after months or years on the drug, often after the dose is raised or the drug is changed, and it
-        can persist or even worsen after the medication is stopped.<sup>1,2</sup> In medical terms it is an iatrogenic
-        injury – harm caused by treatment itself – and not a feature of the original psychiatric condition.</p>
-
-    <p>Classically, tardive dyskinesia (TD) has been linked to antipsychotic or “neuroleptic” drugs that block dopamine
-        receptors in the brain; these drugs have been prescribed to millions for schizophrenia, bipolar disorder,
-        depression, insomnia, anxiety, and even behavioral problems in children and older adults. Over time, the brain
-        responds to chronic dopamine blockade by becoming hypersensitive and dysregulated, and the result is a
-        constellation of movement disorders – grimacing, lip-smacking, tongue thrusting, jaw clenching, shoulder jerks,
-        trunk rocking, toe curling, pelvic thrusts, gasping or grunting vocal tics – that can become nearly
-        continuous.<sup>1,2</sup></p>
-
-    <p>Modern research has made it clear that TD is not limited to old-style neuroleptics. Several other medications can
-        trigger identical or “TD-like” syndromes, including newer antipsychotics, anti-nausea drugs, and antidepressants
-        — particularly the selective serotonin reuptake inhibitors (SSRIs) like escitalopram (Lexapro) and fluoxetine
-        (Prozac).<sup>3–5</sup> Case reports describe full-blown tardive dyskinesia emerging in patients treated with
-        escitalopram, sometimes in combination with other drugs, with abnormal facial and limb movements that persisted
-        even after the SSRI was discontinued.<sup>3,4</sup> A broader review of SSRI-induced movement disorders
-        documents dyskinesia, dystonia, parkinsonism, akathisia, and related syndromes in people whose only major
-        exposure was an antidepressant, with the mechanism thought to involve serotonin-mediated suppression of dopamine
-        and downstream injury to motor circuits.<sup>5,6</sup></p>
-
-    <p>These movement disorders arise on top of the already well-documented psychological toxicities of SSRIs and other
-        antidepressants. Internal pharmacovigilance studies and independent reviews show that by forcing an artificial
-        change in serotonin and other neurotransmitters, antidepressants can provoke akathisia (a state of inner torment
-        and motor restlessness), agitation, emotional blunting, suicidal and violent impulses, hallucinations, and manic
-        or psychotic reactions in susceptible people. The “Antidepressant Psychological and Cognitive Adverse Drug
-        Reactions” compilations emphasize that these are not harmless “side effects” but iatrogenic adverse-drug
-        reactions directly caused by the way these medications disrupt neural signaling. For patients with genetic
-        variants that slow drug metabolism in the CYP450 system, the risk of toxicity is even higher, because standard
-        doses lead to far higher brain and blood levels than expected.</p>
-
-    <p>For people living with TD, the condition is often unbearable. The movements are not just cosmetic tics; they
-        interfere with chewing, swallowing, breathing, speaking, walking, and even the ability to sit or lie still. Many
-        describe biting their tongue and cheeks until they bleed, jaw and neck pain from constant clenching or twisting,
-        and a sense that their own body is attacking them. The movements continue through the night, shattering sleep.
-        They make eating dangerous – food can be aspirated into the lungs – and they make simple tasks like drinking
-        from a cup or brushing teeth almost impossible without spills and injuries. The physical pain is constant, but
-        the humiliation and social isolation can be worse: strangers stare, people assume the person is “on drugs,”
-        drunk, or mentally impaired, and eye contact, friendships, work, and intimacy all become incredibly
-        difficult.<sup>1,2</sup></p>
-
-    <figure class="float-figure float-left sm">
-        <video controls muted loop title="Kaitlynn Webb">
-            <source src="../../assets/videos/Kaitlyn_Webb/Kaitlyn_Web.mp4" type="video/mp4">
-        </video>
-        <figcaption>Kaitlynn Webb</figcaption>
-    </figure>
-    <p>That is the shared reality in the videos you reference. Kaitlynn Webb is the young person whose body is wracked
-        by involuntary movements after exposure to psychiatric drugs; her youth makes the contrast especially stark – a
-        child or young adult who should be able to run, dance, and live freely instead trapped in a body that will not
-        obey. Benjamin Bathen is the dark-haired man whose TD followed years of antidepressant exposure, including
-        escitalopram (Lexapro) prescribed for depression. Independent forensic testing later showed that Benjamin
-        carried multiple CYP450 gene variants that leave him unable to metabolize escitalopram at a normal rate; expert
-        analysis concluded that he was suffering severe neurotoxicity from accumulated drug levels, with symptoms of
-        akathisia and other neurological injury.<sup>genetic-testing report</sup> That same toxic burden can also set
-        the stage for movement disorders; SSRIs are now recognized as capable of producing extrapyramidal symptoms,
-        akathisia, and in rare but devastating cases even TD—especially in those with impaired metabolism or
-        polypharmacy.<sup>3–6</sup></p>
-
-    <figure class="float-figure float-right sm">
-        <video controls muted loop title="Joey Marino">
-            <source src="../../assets/videos/Joey_Marino/Joey_Marino_01.mp4" type="video/mp4">
-        </video>
-        <figcaption>Joey Marino</figcaption>
-    </figure>
-    <p>Joey Marino is the bald man in the chair, an actor who worked on the television show <i>E.R.</i> alongside George
-        Clooney and Anthony Edwards. Years after that success, he was prescribed the atypical antipsychotic Seroquel
-        (quetiapine) “just” for anxiety; he then developed devastating tardive dyskinesia, dystonia, and akathisia that
-        progressively disabled him. In interviews and public statements, Joey explained that he had never been warned
-        that a drug given for anxiety could permanently wreck his ability to control his own body. He used his acting
-        skills to perform the famous “I am not an animal” monologue from <i>The Elephant Man</i>, because he felt that
-        TD had reduced him, in the eyes of others, to something less than human – a spectacle rather than a person.
-        Advocacy pieces and tributes describe how he spent roughly a decade battling severe TD, largely in an
-        assisted-living setting, before dying in early 2024; his friends and supporters have been explicit that his
-        death cannot be understood as “peaceful,” but as the predictable result of unrelieved, medically-caused torture
-        that he could no longer endure.</p>
-
-    <p>Stories like Kaitlynn’s, Benjamin’s, and Joey’s are heartbreaking, but they are not random strokes of fate. TD is
-        a known complication of dopamine-blocking and other psychotropic drugs. Large reference works and clinical
-        reviews describe it as a chronic, often permanent condition: for many patients, even when the offending drug is
-        stopped promptly, the movements do not fully resolve, and in a substantial minority they persist for life or
-        even worsen over time.<sup>1,2</sup> Some partial improvement may occur in the first few years after drug
-        withdrawal, but waiting and hoping rarely produces a cure.</p>
-
-    <p>The newer VMAT-inhibitor drugs – deutetrabenazine (brand name Austedo and valbenazine (brand name Ingrezza) – are
-        heavily marketed as “treatments” for TD, but even their own clinical trials and prescribing information
-        acknowledge that they only reduce the severity of movements while the person is taking them; they do not repair
-        the underlying injury to dopamine receptors, and TD typically returns if the drug is stopped. These medications
-        deplete dopamine further, and both carry serious risks, including boxed warnings about increased depression and
-        suicidal thoughts and behavior in vulnerable patients. They can cause parkinsonism (slowness, rigidity, tremor),
-        sedation, and other neurological side effects that may feel like a second movement disorder layered on top of
-        the first. Patient-reported data and adverse-event databases include many cases in which people developed
-        worsened dyskinesias or new movement problems while on these drugs, underscoring that they are at best
-        symptomatic patches and at worst additional sources of harm.</p>
-
-    <p>One of the most unbearable aspects of tardive dyskinesia is that patients are almost never properly warned.
-        Informed-consent discussions before starting SSRIs, antipsychotics, or “adjunct” antipsychotics for depression
-        or anxiety usually cover nausea, weight gain, sexual dysfunction, and maybe “restlessness,” but rarely mention
-        permanent movement disorders, akathisia, or drug-induced suicidality and aggression. Independent psychiatrists
-        and consumer-safety activists have documented for decades that many clinicians minimize or deny the risk of
-        severe neurological and behavioral reactions even when patients present with classic symptoms. As a result,
-        countless people like Joey took medications under the impression that they were safe and reversible, without any
-        realistic understanding that they might lose control of their own faces, voices, and bodies for the rest of
-        their lives.</p>
-
-    <figure class="float-figure float-left sm">
-        <video controls muted loop title="Benjamin Bathen">
-            <source src="../assets/videos/Bathen_Tardive_Dyskinesia.mp4" type="video/mp4">
-        </video>
-        <figcaption>Benjamin Bathen</figcaption>
-    </figure>
-    <p>For Benjamin specifically, the combination of an SSRI that is mainly cleared by CYP2C19, CYP2D6, and CYP3A4 with
-        a genetic profile showing severely reduced activity in all three pathways created a perfect storm. That same
-        toxic burden is likely what caused his severe neurotoxicity, and that toxic burden can also set the stage for
-        movement disorders; SSRIs are now recognized as capable of producing extrapyramidal symptoms, akathisia, and in
-        rare but devastating cases even TD—especially in those with impaired metabolism or
-        polypharmacy.<sup>genetic-testing report</sup></p>
-
-    <p>When you put all of this together, TD is unbearable not just because of its visible symptoms, but because of what
-        it represents: a life-altering, often permanent injury inflicted by medications that were supposed to help,
-        without adequate warning, without genuine informed consent, and without a true cure. Kaitlynn, Benjamin, and
-        Joey are three human faces of that reality. Their involuntary movements tell the same story in different bodies
-        – a story of trust betrayed, of a medical system that still treats TD as a footnote instead of a catastrophe,
-        and of patients and families left to navigate a lifelong disability with little more than symptomatic drugs that
-        may themselves deepen the harm. Any honest discussion of SSRIs, neuroleptics, and other dopamine-disrupting
-        medications must start by acknowledging that tardive dyskinesia is real, that it can be caused by these drugs —
-        including antidepressants — and that once it appears, there is, as of now, no reliable way to make it go away.
+    <p class="td-deck">
+      Drug-induced neurological injury affecting dopamine motor pathways — documented through clinical
+      patient footage, OpenFDA adverse-event reports on VMAT-2 inhibitors, and peer-reviewed
+      pharmacovigilance literature.
     </p>
 
-    <p>Special thanks to Joey Marino, for being brave enough to allow us to present these videos in the hopes of
-        preventing further iatrogenic harm to others. Tardive Dyskenisia patients generally seclude themselves to avoid
-        being ridiculed, but Joey has been brave enough to present what is happening to him publicly. Please make a
-        small donation to his <a href="https://www.gofundme.com/f/fecxu-joeys-fundraiser">gofundme</a> page to help
-        cover the cost of his medical treatments.</p>
+    <nav class="td-toc" aria-label="Jump to sections">
+      @for (section of sections; track section.id) {
+        <button type="button" class="td-toc-btn" (click)="scrollTo(section.id)">
+          <mat-icon aria-hidden="true">{{ section.icon }}</mat-icon>
+          <span>{{ section.label }}</span>
+        </button>
+      }
+    </nav>
+  </header>
 
-    <div class="footnotes" aria-label="References">
-        <p><sup>1</sup> “Medication-Induced Tardive Dyskinesia: A Review and Update,” Cornett et al., 2017. <i>Tremor and
-                Other Hyperkinetic Movements</i>.</p>
-        <p><sup>2</sup> “Tardive Dyskinesia,” <i>Cleveland Clinic</i> patient-information page.</p>
-        <p><sup>3</sup> “Tardive Dyskinesia‐like Syndrome Due to Drugs that do not Block Dopamine Receptors,” D’Abreu et
-            al., 2018.</p>
-        <p><sup>4</sup> “Tardive dyskinesia associated with long-term administration of escitalopram and itopride in major
-            depressive disorder,” Park et al., 2009.</p>
-        <p><sup>5</sup> “Selective Serotonin Reuptake Inhibitors and Tardive Dyskinesia: A Case Report of Escitalopram Use
-            in a Cardiac and Liver Transplant Patient,” Fischer et al., 2020.</p>
-        <p><sup>6</sup> “Movement disorders associated with serotonergic agents,” Leo RJ, 1996.</p>
+  <!-- Section 1: Video Documentation Gallery -->
+  <section class="td-section" id="td-videos">
+    <div class="td-section-head">
+      <h2>Documented Patient Footage</h2>
+      <span class="td-section-meta">5 Silent Clinical Clips · Muted Playback</span>
     </div>
-</section>
+
+    <div class="td-video-grid" aria-label="Tardive Dyskinesia video highlights">
+      @for (clip of videoHighlights; track clip.id) {
+        <figure class="td-video-card">
+          <div class="td-video-stage">
+            <video controls autoplay muted loop playsinline preload="metadata" [title]="clip.patient">
+              <source [src]="clip.src" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <figcaption class="td-video-caption">
+            <strong class="td-video-patient">{{ clip.patient }}</strong>
+            <span class="td-video-desc">{{ clip.caption }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <!-- Section 2: OpenFDA FAERS VMAT-Inhibitor Data -->
+  <section class="td-section" id="td-faers">
+    <div class="td-section-head td-section-head-alert">
+      <h2>OpenFDA Adverse Event Record: VMAT-2 Inhibitors</h2>
+      <span class="td-section-meta">Source: OpenFDA FAERS Live Database</span>
+    </div>
+
+    <div class="td-kpi-strip" aria-label="OpenFDA counts for TD with VMAT inhibitors">
+      <div class="td-kpi-card">
+        <span class="td-kpi-eyebrow">Austedo (deutetrabenazine)</span>
+        <span class="td-kpi-value num">
+          @if (loadingCounts()) {
+            …
+          } @else if (austedoTD() !== null) {
+            {{ austedoTD() | number }}
+          } @else {
+            —
+          }
+        </span>
+        <span class="td-kpi-label">OpenFDA reports citing reaction "Tardive dyskinesia"</span>
+      </div>
+
+      <div class="td-kpi-card">
+        <span class="td-kpi-eyebrow">Ingrezza (valbenazine)</span>
+        <span class="td-kpi-value num">
+          @if (loadingCounts()) {
+            …
+          } @else if (ingrezzaTD() !== null) {
+            {{ ingrezzaTD() | number }}
+          } @else {
+            —
+          }
+        </span>
+        <span class="td-kpi-label">OpenFDA reports citing reaction "Tardive dyskinesia"</span>
+      </div>
+
+      <div class="td-kpi-card td-kpi-card-alert">
+        <span class="td-kpi-eyebrow">Combined VMAT-Inhibitor Reports</span>
+        <span class="td-kpi-value num">
+          @if (loadingCounts()) {
+            …
+          } @else if (combinedTD() !== null) {
+            {{ combinedTD() | number }}
+          } @else {
+            —
+          }
+        </span>
+        <span class="td-kpi-label">
+          @if (hasThousands()) {
+            Reported TD events number in the thousands across drugs marketed to treat TD
+          } @else {
+            Combined OpenFDA reports citing tardive dyskinesia
+          }
+        </span>
+      </div>
+    </div>
+
+    @if (austedoTop().length || ingrezzaTop().length) {
+      <div class="td-reactions-grid">
+        @if (austedoTop().length) {
+          <div class="td-reactions-panel">
+            <div class="td-panel-head">
+              <h3>Most Reported Reactions — Austedo</h3>
+              <span class="td-panel-sub">deutetrabenazine · Top {{ austedoTop().length }}</span>
+            </div>
+            <ul class="td-reactions-list">
+              @for (r of austedoTop(); track r.term) {
+                <li class="td-reaction-row">
+                  <div class="td-reaction-meta">
+                    <span class="td-reaction-term">{{ r.term }}</span>
+                    <span class="td-reaction-count num">{{ r.count | number }}</span>
+                  </div>
+                  <div class="td-bar-track" aria-hidden="true">
+                    <div
+                      class="td-bar-fill"
+                      [style.width.%]="barPercent(r.count, austedoMax())"
+                    ></div>
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (ingrezzaTop().length) {
+          <div class="td-reactions-panel">
+            <div class="td-panel-head">
+              <h3>Most Reported Reactions — Ingrezza</h3>
+              <span class="td-panel-sub">valbenazine · Top {{ ingrezzaTop().length }}</span>
+            </div>
+            <ul class="td-reactions-list">
+              @for (r of ingrezzaTop(); track r.term) {
+                <li class="td-reaction-row">
+                  <div class="td-reaction-meta">
+                    <span class="td-reaction-term">{{ r.term }}</span>
+                    <span class="td-reaction-count num">{{ r.count | number }}</span>
+                  </div>
+                  <div class="td-bar-track" aria-hidden="true">
+                    <div
+                      class="td-bar-fill td-bar-fill-alt"
+                      [style.width.%]="barPercent(r.count, ingrezzaMax())"
+                    ></div>
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    } @else if (loadingReactions()) {
+      <div class="td-loading-note">
+        <mat-icon class="td-spin" aria-hidden="true">progress_activity</mat-icon>
+        <span>Loading live OpenFDA adverse-reaction tables for Austedo and Ingrezza…</span>
+      </div>
+    }
+  </section>
+
+  <!-- Section 3: Clinical Overview & SSRI Neurotoxicity -->
+  <section class="td-section" id="td-overview">
+    <div class="td-section-head">
+      <h2>Clinical Overview &amp; SSRI-Induced Movement Injury</h2>
+      <span class="td-section-meta">Iatrogenic Mechanism &amp; CYP450 Risk</span>
+    </div>
+
+    <div class="td-prose">
+      <p>
+        Tardive dyskinesia is a drug-induced neurological syndrome in which a person’s own medications
+        damage the dopamine pathways that coordinate movement, leaving them with relentless,
+        involuntary motions of the face, tongue, jaw, neck, trunk, and limbs that they cannot turn off
+        or hide. “Tardive” means delayed: it usually appears only after months or years on the drug,
+        often after the dose is raised or the drug is changed, and it can persist or even worsen after
+        the medication is stopped.<sup>1,2</sup> In medical terms it is an iatrogenic injury – harm
+        caused by treatment itself – and not a feature of the original psychiatric condition.
+      </p>
+
+      <p>
+        Classically, tardive dyskinesia (TD) has been linked to antipsychotic or “neuroleptic” drugs
+        that block dopamine receptors in the brain; these drugs have been prescribed to millions for
+        schizophrenia, bipolar disorder, depression, insomnia, anxiety, and even behavioral problems
+        in children and older adults. Over time, the brain responds to chronic dopamine blockade by
+        becoming hypersensitive and dysregulated, and the result is a constellation of movement
+        disorders – grimacing, lip-smacking, tongue thrusting, jaw clenching, shoulder jerks, trunk
+        rocking, toe curling, pelvic thrusts, gasping or grunting vocal tics – that can become nearly
+        continuous.<sup>1,2</sup>
+      </p>
+
+      <p>
+        Modern research has made it clear that TD is not limited to old-style neuroleptics. Several
+        other medications can trigger identical or “TD-like” syndromes, including newer antipsychotics,
+        anti-nausea drugs, and antidepressants — particularly the selective serotonin reuptake
+        inhibitors (SSRIs) like escitalopram (Lexapro) and fluoxetine (Prozac).<sup>3–5</sup> Case
+        reports describe full-blown tardive dyskinesia emerging in patients treated with escitalopram,
+        sometimes in combination with other drugs, with abnormal facial and limb movements that
+        persisted even after the SSRI was discontinued.<sup>3,4</sup> A broader review of SSRI-induced
+        movement disorders documents dyskinesia, dystonia, parkinsonism, akathisia, and related
+        syndromes in people whose only major exposure was an antidepressant, with the mechanism
+        thought to involve serotonin-mediated suppression of dopamine and downstream injury to motor
+        circuits.<sup>5,6</sup>
+      </p>
+
+      <p>
+        These movement disorders arise on top of the already well-documented psychological toxicities
+        of SSRIs and other antidepressants. Internal pharmacovigilance studies and independent reviews
+        show that by forcing an artificial change in serotonin and other neurotransmitters,
+        antidepressants can provoke <a routerLink="/akathisia">akathisia</a> (a state of inner torment
+        and motor restlessness), agitation, emotional blunting, suicidal and violent impulses,
+        hallucinations, and manic or psychotic reactions in susceptible people. The “Antidepressant
+        Psychological and Cognitive Adverse Drug Reactions” compilations emphasize that these are not
+        harmless “side effects” but iatrogenic adverse-drug reactions directly caused by the way these
+        medications disrupt neural signaling. For patients with genetic variants that slow drug
+        metabolism in the <a routerLink="/dna-evidence">CYP450 system</a>, the risk of toxicity is
+        even higher, because standard doses lead to far higher brain and blood levels than expected.
+      </p>
+
+      <p>
+        For people living with TD, the condition is often unbearable. The movements are not just
+        cosmetic tics; they interfere with chewing, swallowing, breathing, speaking, walking, and even
+        the ability to sit or lie still. Many describe biting their tongue and cheeks until they
+        bleed, jaw and neck pain from constant clenching or twisting, and a sense that their own body
+        is attacking them. The movements continue through the night, shattering sleep. They make
+        eating dangerous – food can be aspirated into the lungs – and they make simple tasks like
+        drinking from a cup or brushing teeth almost impossible without spills and injuries. The
+        physical pain is constant, but the humiliation and social isolation can be worse: strangers
+        stare, people assume the person is “on drugs,” drunk, or mentally impaired, and eye contact,
+        friendships, work, and intimacy all become incredibly difficult.<sup>1,2</sup>
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 4: Patient Accounts & Prognosis -->
+  <section class="td-section" id="td-accounts">
+    <div class="td-section-head">
+      <h2>Human Accounts: Kaitlynn, Benjamin &amp; Joey</h2>
+      <span class="td-section-meta">Lived Impact, VMAT Risks &amp; Informed Consent</span>
+    </div>
+
+    <!-- Patient Feature 1: Kaitlynn Webb & Benjamin Bathen -->
+    <div class="td-patient-feature">
+      <figure class="td-feature-media">
+        <div class="td-feature-stage">
+          <video controls muted loop playsinline preload="metadata" title="Kaitlynn Webb">
+            <source src="/assets/videos/Kaitlyn_Webb/Kaitlyn_Web.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption>Kaitlynn Webb</figcaption>
+      </figure>
+      <div class="td-feature-copy">
+        <p>
+          That is the shared reality in the videos you reference. Kaitlynn Webb is the young person
+          whose body is wracked by involuntary movements after exposure to psychiatric drugs; her
+          youth makes the contrast especially stark – a child or young adult who should be able to
+          run, dance, and live freely instead trapped in a body that will not obey. Benjamin Bathen is
+          the dark-haired man whose TD followed years of antidepressant exposure, including
+          escitalopram (Lexapro) prescribed for depression. Independent forensic testing later showed
+          that Benjamin carried multiple <a routerLink="/dna-evidence">CYP450 gene variants</a> that
+          leave him unable to metabolize escitalopram at a normal rate; expert analysis concluded that
+          he was suffering severe neurotoxicity from accumulated drug levels, with symptoms of
+          akathisia and other neurological injury.<sup>genetic-testing report</sup> That same toxic
+          burden can also set the stage for movement disorders; SSRIs are now recognized as capable of
+          producing extrapyramidal symptoms, akathisia, and in rare but devastating cases even
+          TD—especially in those with impaired metabolism or polypharmacy.<sup>3–6</sup>
+        </p>
+      </div>
+    </div>
+
+    <!-- Patient Feature 2: Joey Marino -->
+    <div class="td-patient-feature td-patient-feature-reverse">
+      <figure class="td-feature-media">
+        <div class="td-feature-stage">
+          <video controls muted loop playsinline preload="metadata" title="Joey Marino">
+            <source src="/assets/videos/Joey_Marino/Joey_Marino_01.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption>Joey Marino</figcaption>
+      </figure>
+      <div class="td-feature-copy">
+        <p>
+          Joey Marino is the bald man in the chair, an actor who worked on the television show
+          <i>E.R.</i> alongside George Clooney and Anthony Edwards. Years after that success, he was
+          prescribed the atypical antipsychotic Seroquel (quetiapine) “just” for anxiety; he then
+          developed devastating tardive dyskinesia, dystonia, and akathisia that progressively
+          disabled him. In interviews and public statements, Joey explained that he had never been
+          warned that a drug given for anxiety could permanently wreck his ability to control his own
+          body. He used his acting skills to perform the famous “I am not an animal” monologue from
+          <i>The Elephant Man</i>, because he felt that TD had reduced him, in the eyes of others, to
+          something less than human – a spectacle rather than a person. Advocacy pieces and tributes
+          describe how he spent roughly a decade battling severe TD, largely in an assisted-living
+          setting, before dying in early 2024; his friends and supporters have been explicit that his
+          death cannot be understood as “peaceful,” but as the predictable result of unrelieved,
+          medically-caused torture that he could no longer endure.
+        </p>
+      </div>
+    </div>
+
+    <div class="td-prose">
+      <p>
+        Stories like Kaitlynn’s, Benjamin’s, and Joey’s are heartbreaking, but they are not random
+        strokes of fate. TD is a known complication of dopamine-blocking and other psychotropic drugs.
+        Large reference works and clinical reviews describe it as a chronic, often permanent
+        condition: for many patients, even when the offending drug is stopped promptly, the movements
+        do not fully resolve, and in a substantial minority they persist for life or even worsen over
+        time.<sup>1,2</sup> Some partial improvement may occur in the first few years after drug
+        withdrawal, but waiting and hoping rarely produces a cure.
+      </p>
+
+      <p>
+        The newer VMAT-inhibitor drugs – deutetrabenazine (brand name Austedo) and valbenazine (brand
+        name Ingrezza) – are heavily marketed as “treatments” for TD, but even their own clinical
+        trials and prescribing information acknowledge that they only reduce the severity of movements
+        while the person is taking them; they do not repair the underlying injury to dopamine
+        receptors, and TD typically returns if the drug is stopped. These medications deplete dopamine
+        further, and both carry serious risks, including boxed warnings about increased depression and
+        suicidal thoughts and behavior in vulnerable patients. They can cause parkinsonism (slowness,
+        rigidity, tremor), sedation, and other neurological side effects that may feel like a second
+        movement disorder layered on top of the first. Patient-reported data and adverse-event
+        databases include many cases in which people developed worsened dyskinesias or new movement
+        problems while on these drugs, underscoring that they are at best symptomatic patches and at
+        worst additional sources of harm.
+      </p>
+
+      <p>
+        One of the most unbearable aspects of tardive dyskinesia is that patients are almost never
+        properly warned. Informed-consent discussions before starting SSRIs, antipsychotics, or
+        “adjunct” antipsychotics for depression or anxiety usually cover nausea, weight gain, sexual
+        dysfunction, and maybe “restlessness,” but rarely mention permanent movement disorders,
+        akathisia, or drug-induced suicidality and aggression. Independent psychiatrists and
+        consumer-safety activists have documented for decades that many clinicians minimize or deny
+        the risk of severe neurological and behavioral reactions even when patients present with
+        classic symptoms. As a result, countless people like Joey took medications under the
+        impression that they were safe and reversible, without any realistic understanding that they
+        might lose control of their own faces, voices, and bodies for the rest of their lives.
+      </p>
+    </div>
+
+    <!-- Patient Feature 3: Benjamin Bathen CYP450 -->
+    <div class="td-patient-feature">
+      <figure class="td-feature-media">
+        <div class="td-feature-stage">
+          <video controls muted loop playsinline preload="metadata" title="Benjamin Bathen">
+            <source src="/assets/videos/Bathen_Tardive_Dyskinesia.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption>Benjamin Bathen</figcaption>
+      </figure>
+      <div class="td-feature-copy">
+        <p>
+          For Benjamin specifically, the combination of an SSRI that is mainly cleared by CYP2C19,
+          CYP2D6, and CYP3A4 with a genetic profile showing severely reduced activity in all three
+          pathways created a perfect storm. That same toxic burden is likely what caused his severe
+          neurotoxicity, and that toxic burden can also set the stage for movement disorders; SSRIs
+          are now recognized as capable of producing extrapyramidal symptoms, akathisia, and in rare
+          but devastating cases even TD—especially in those with impaired metabolism or
+          polypharmacy.<sup>genetic-testing report</sup>
+        </p>
+      </div>
+    </div>
+
+    <div class="td-prose">
+      <p>
+        When you put all of this together, TD is unbearable not just because of its visible symptoms,
+        but because of what it represents: a life-altering, often permanent injury inflicted by
+        medications that were supposed to help, without adequate warning, without genuine informed
+        consent, and without a true cure. Kaitlynn, Benjamin, and Joey are three human faces of that
+        reality. Their involuntary movements tell the same story in different bodies – a story of
+        trust betrayed, of a medical system that still treats TD as a footnote instead of a
+        catastrophe, and of patients and families left to navigate a lifelong disability with little
+        more than symptomatic drugs that may themselves deepen the harm. Any honest discussion of
+        SSRIs, neuroleptics, and other dopamine-disrupting medications must start by acknowledging
+        that tardive dyskinesia is real, that it can be caused by these drugs — including
+        antidepressants — and that once it appears, there is, as of now, no reliable way to make it go
+        away.
+      </p>
+    </div>
+
+    <!-- Tribute & Fundraiser Callout -->
+    <aside class="td-tribute-callout" aria-label="In memory of Joey Marino">
+      <h3>In Recognition of Joey Marino</h3>
+      <p>
+        Special thanks to Joey Marino, for being brave enough to allow us to present these videos in
+        the hopes of preventing further iatrogenic harm to others. Tardive Dyskinesia patients
+        generally seclude themselves to avoid being ridiculed, but Joey has been brave enough to
+        present what is happening to him publicly. Please make a small donation to his GoFundMe page
+        to help cover the cost of his medical treatments.
+      </p>
+      <div class="td-tribute-actions">
+        <a
+          class="td-action-primary"
+          href="https://www.gofundme.com/f/fecxu-joeys-fundraiser"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+          <span>Visit Joey's GoFundMe</span>
+        </a>
+        <a
+          class="td-action-secondary"
+          href="https://gofund.me/996dab80"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <mat-icon aria-hidden="true">favorite_border</mat-icon>
+          <span>Support Wrongful SSRI Convictions</span>
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Section 5: Clinical References -->
+  <section class="td-section" id="td-references">
+    <div class="td-section-head">
+      <h2>Clinical References</h2>
+      <span class="td-section-meta num">6 Peer-Reviewed &amp; Clinical Sources</span>
+    </div>
+
+    <ol class="td-ref-list" aria-label="References">
+      <li>
+        “Medication-Induced Tardive Dyskinesia: A Review and Update,” Cornett et al., 2017.
+        <i>Tremor and Other Hyperkinetic Movements</i>.
+      </li>
+      <li>“Tardive Dyskinesia,” <i>Cleveland Clinic</i> patient-information page.</li>
+      <li>
+        “Tardive Dyskinesia-like Syndrome Due to Drugs that do not Block Dopamine Receptors,” D’Abreu
+        et al., 2018.
+      </li>
+      <li>
+        “Tardive dyskinesia associated with long-term administration of escitalopram and itopride in
+        major depressive disorder,” Park et al., 2009.
+      </li>
+      <li>
+        “Selective Serotonin Reuptake Inhibitors and Tardive Dyskinesia: A Case Report of Escitalopram
+        Use in a Cardiac and Liver Transplant Patient,” Fischer et al., 2020.
+      </li>
+      <li>“Movement disorders associated with serotonergic agents,” Leo RJ, 1996.</li>
+    </ol>
+  </section>
+</article>

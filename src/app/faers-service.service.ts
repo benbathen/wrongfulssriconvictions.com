@@ -449,18 +449,16 @@ export class FaersServiceService {
     // Build base params: drug search plus optional extra search filters (e.g., date range)
     let searchBase = `(${drug})`;
     if (extraSearch && extraSearch.trim()) {
-      searchBase = `${searchBase} AND (${extraSearch.trim()})`;
+      const normalizedExtra = extraSearch.trim().replace(/\+TO\+/gi, ' TO ');
+      searchBase = `${searchBase} AND (${normalizedExtra})`;
     }
 
-    let params = new HttpParams()
+    const params = new HttpParams()
       .set('search', searchBase)
       .set('count', 'patient.reaction.reactionmeddrapt.exact')
       .set('limit', '1000');
 
-    const key = environment.openFdaApiKey;
-    if (key) params = params.set('api_key', key);
-
-    return this.httpClient.get<any>('https://api.fda.gov/drug/event.json', { params }).pipe(
+    return this.getOpenFda<any>(params).pipe(
       map(resp => {
         const results: Array<{ term: string, count: number }> = resp?.results || [];
         // Normalize API result terms to UPPERCASE and trim whitespace

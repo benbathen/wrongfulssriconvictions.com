@@ -8,9 +8,8 @@ describe('JudicialMisconductComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ JudicialMisconductComponent ]
-    })
-    .compileComponents();
+      imports: [JudicialMisconductComponent]
+    }).compileComponents();
   });
 
   beforeEach(() => {

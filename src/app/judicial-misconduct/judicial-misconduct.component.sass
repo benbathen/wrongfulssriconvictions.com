@@ -1,438 +1,819 @@
-.jm-page
-  background: #f2f5fb
-  padding: 18px 0 40px
+$navy-deep: #0b2239
+$accent-blue: #0b5a8a
+$accent-hover: #08476e
+$accent-soft: #eef5fa
+$crimson: #a61c1c
+$crimson-soft: #fdf4f4
+$surface: #ffffff
+$surface-subtle: #f7f9fb
+$ink: #162636
+$ink-secondary: #2e4154
+$ink-muted: #52667a
+$hairline: #dce4ec
+$hairline-strong: #c5d2df
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
-  // keep gutters consistent with the rest of the site
-  .jm-main
-    max-width: 1280px
-    margin: 0 auto
-    padding: 0 18px
+.jm-editorial
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  color: $ink
+  background: $surface
+  padding: clamp(1.5rem, 3.8vw, 3rem) clamp(1.25rem, 4vw, 3.25rem)
+  border: 1px solid rgba(11, 34, 57, 0.08)
+  box-shadow: 0 8px 28px rgba(11, 34, 57, 0.06)
+  border-radius: 10px
 
-  // Sticky jump nav
-  .jm-controls
-    position: sticky
-    top: 0
-    z-index: 20
-    padding: 10px 0
-    backdrop-filter: blur(8px)
-
-    &__card
-      max-width: 1280px
-      margin: 0 auto
-      padding: 14px 16px
-      border-radius: 16px
-      background: rgba(255, 255, 255, 0.92)
-      border: 1px solid rgba(0, 0, 0, 0.06)
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10)
-
-    &__kicker
-      font-size: 0.85rem
-      color: rgba(0, 0, 0, 0.65)
-      letter-spacing: 0.02em
-
-    &__title
-      margin: 6px 0 2px
-      font-size: 1.6rem
-      line-height: 1.1
-      font-weight: 800
-
-    &__subtitle
-      margin: 8px 0 8px
-      color: rgba(0, 0, 0, 0.70)
-
-    &__actions
-      display: flex
-      flex-wrap: wrap
-      gap: 8px
-
-  .jm-btn
-    appearance: none
-    border: 1px solid rgba(0, 0, 0, 0.12)
-    background: #fff
-    color: rgba(0, 0, 0, 0.85)
-    padding: 8px 10px
-    border-radius: 10px
+  h1
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
     font-weight: 700
-    cursor: pointer
-    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease
+    font-size: clamp(1.95rem, 3.8vw, 2.75rem)
+    color: $navy-deep
+    letter-spacing: -0.015em
+    line-height: 1.15
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.85rem
 
-    &:hover
-      transform: translateY(-1px)
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12)
+  h2
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.38rem, 2.4vw, 1.72rem)
+    color: $navy-deep
+    text-align: left
+    text-wrap: balance
+    margin: 0
+    line-height: 1.24
 
-    &:active
-      transform: translateY(0px)
+  h3
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.14rem, 1.9vw, 1.32rem)
+    color: $navy-deep
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.9rem
+    line-height: 1.3
 
-  // Main article
-  .jm-article
-    background: #ffffff
-    border-radius: 18px
-    border: 1px solid rgba(0, 0, 0, 0.06)
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.12)
-    padding: 26px 30px
-    margin-top: 14px
+.num
+  font-variant-numeric: tabular-nums
 
-    // global typography
+.jm-header
+  padding-bottom: 1.75rem
+  border-bottom: 1px solid $hairline
+  margin-bottom: 2.25rem
+
+.jm-kicker
+  display: inline-flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.45rem
+  font-size: 0.8rem
+  font-weight: 600
+  letter-spacing: 0.03em
+  color: $ink-muted
+  margin-bottom: 0.85rem
+
+.jm-sep
+  color: $hairline-strong
+
+.jm-deck
+  font-size: clamp(1.04rem, 1.7vw, 1.18rem)
+  line-height: 1.62
+  color: $ink-secondary
+  max-width: 72ch
+  margin: 0 0 1.5rem
+  font-weight: 500
+
+.jm-toc
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 0.5rem
+
+.jm-toc-btn
+  display: inline-flex
+  align-items: center
+  gap: 0.4rem
+  min-height: 38px
+  padding: 0 13px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface-subtle
+  color: $navy-deep
+  font-family: inherit
+  font-size: 0.84rem
+  font-weight: 600
+  white-space: nowrap
+  cursor: pointer
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 17px
+    width: 17px
+    height: 17px
+    color: $accent-blue
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.jm-dossier-grid
+  display: grid
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr)
+  gap: 1.5rem
+  align-items: stretch
+  margin-bottom: 2.75rem
+
+.jm-judge-card
+  display: grid
+  grid-template-columns: 152px minmax(0, 1fr)
+  gap: 1.25rem
+  align-items: start
+  padding: 1.35rem
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+
+.jm-portrait-frame
+  margin: 0
+  border-radius: 6px
+  overflow: hidden
+  border: 1px solid $hairline
+  background: $surface
+  img
+    display: block
+    width: 100%
+    height: auto
+    object-fit: cover
+
+.jm-judge-info
+  display: flex
+  flex-direction: column
+  gap: 0.75rem
+
+.jm-eyebrow
+  font-size: 0.76rem
+  font-weight: 700
+  letter-spacing: 0.04em
+  color: $accent-blue
+
+.jm-judge-name
+  font-family: 'Playfair Display', Georgia, serif
+  font-size: 1.3rem
+  font-weight: 700
+  color: $navy-deep
+  line-height: 1.2
+  margin: 0
+
+.jm-meta-list
+  margin: 0
+  padding: 0
+  border-top: 1px solid $hairline
+
+.jm-meta-item
+  display: grid
+  grid-template-columns: 108px minmax(0, 1fr)
+  gap: 0.25rem 0.75rem
+  padding: 0.5rem 0
+  border-bottom: 1px solid rgba(220, 228, 236, 0.75)
+  font-size: 0.87rem
+  line-height: 1.45
+  &:last-child
+    border-bottom: 0
+    padding-bottom: 0
+  dt
+    font-weight: 700
+    color: $navy-deep
+  dd
+    margin: 0
+    color: $ink-secondary
+
+.jm-section
+  margin: 0 0 3.25rem
+  scroll-margin-top: 1.5rem
+  &:last-of-type
+    margin-bottom: 2.25rem
+
+.jm-section-head
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.5rem 1.5rem
+  flex-wrap: wrap
+  padding-bottom: 0.75rem
+  border-bottom: 1px solid $hairline
+  margin-bottom: 1.65rem
+
+.jm-section-head-alert
+  border-bottom-color: #e6d1d1
+  h2
+    color: $crimson
+
+.jm-section-meta
+  font-size: 0.82rem
+  font-weight: 600
+  color: $ink-muted
+
+.jm-prose
+  max-width: 72ch
+  margin-bottom: 1.75rem
+  p
+    margin: 0 0 1.2rem
     font-size: 1.02rem
-    line-height: 1.68
-    color: rgba(0, 0, 0, 0.88)
+    line-height: 1.76
+    color: $ink-secondary
+    text-align: left
+    &:last-child
+      margin-bottom: 0
+  strong
+    color: $ink
+    font-weight: 700
+  a
+    color: $accent-blue
+    font-weight: 600
+    text-decoration: underline
+    text-underline-offset: 2px
+    &:hover
+      color: $accent-hover
 
-    /* Force left alignment for article body content and descendants */
-    text-align: left !important
+.jm-exhibit-card
+  margin: 0 0 2rem
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+  overflow: hidden
+  display: flex
+  flex-direction: column
 
-    & *
-      text-align: left !important
+.jm-dossier-grid .jm-exhibit-card
+  margin-bottom: 0
 
-    /* Keep headings centered */
-    h1, h2, h3
-      text-align: center !important
+.jm-exhibit-solo
+  max-width: 760px
 
-    a
-      color: #0b57d0
-      text-decoration: none
-      border-bottom: 1px solid rgba(11, 87, 208, 0.22)
+.jm-exhibit-pair
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1.35rem
+  margin: 0 0 2rem
+  .jm-exhibit-card
+    margin: 0
 
-      &:hover
-        border-bottom-color: rgba(11, 87, 208, 0.55)
+.jm-exhibit-trigger
+  display: block
+  width: 100%
+  padding: 1rem
+  border: 0
+  background: $surface
+  cursor: zoom-in
+  text-align: center
+  flex: 1
+  transition: background-color 140ms $ease-out
+  img
+    display: block
+    max-width: 100%
+    max-height: 520px
+    width: auto
+    height: auto
+    margin: 0 auto
+    border-radius: 4px
+    border: 1px solid rgba(11, 34, 57, 0.08)
+    object-fit: contain
+  &:hover
+    background: #fcfdff
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: -2px
 
-    p
-      margin: 0 0 14px
+.jm-exhibit-tall img
+  max-height: 460px
 
-    ul, ol
-      margin: 0 0 16px 22px
+.jm-exhibit-caption
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1rem
+  padding: 0.75rem 1rem
+  border-top: 1px solid $hairline
+  background: $surface-subtle
+  font-size: 0.84rem
+  line-height: 1.45
+  color: $ink-secondary
 
-    h1, h2, h3, h4
-      color: rgba(0, 0, 0, 0.92)
-      line-height: 1.15
+.jm-exhibit-label
+  font-weight: 700
+  color: $navy-deep
+  margin-right: 0.35rem
 
-    h3
-      margin: 18px 0 10px
-      font-size: 1.25rem
+.jm-zoom-hint
+  display: inline-flex
+  align-items: center
+  gap: 0.25rem
+  font-size: 0.78rem
+  font-weight: 600
+  color: $accent-blue
+  white-space: nowrap
+  flex-shrink: 0
+  mat-icon
+    font-size: 16px
+    width: 16px
+    height: 16px
 
-    // legacy layout wrappers converted from Stripo tables
+// Impeachment / Perjury Comparison Matrix
+.jm-table-shell
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface
+  overflow: hidden
+  margin-bottom: 1.85rem
 
-      /* Ensure article text is left-aligned (override table align attributes)
-         Keep headings centered (titles should remain centered) */
-      p, ul, ol, div, section, span, a, td, th, figcaption, blockquote, li
-        text-align: left !important
+.jm-table-bar
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.5rem 1rem
+  flex-wrap: wrap
+  padding: 0.9rem 1.25rem
+  background: $surface-subtle
+  border-bottom: 1px solid $hairline
 
-      /* Headings remain centered */
-      h1, h2, h3
-        text-align: center !important
+.jm-table-title
+  font-family: 'Playfair Display', Georgia, serif
+  font-size: 1.05rem
+  font-weight: 700
+  color: $navy-deep
 
-      /* Override legacy helper classes and inline align attributes */
-      .jm-align-center, [align="center"]
-        text-align: left !important
-      display: block
-      width: 100%
-      max-width: 100%
+.jm-table-note
+  font-size: 0.8rem
+  color: $ink-muted
 
-    .jm-align-center
-      text-align: center
+.jm-table-scroll
+  width: 100%
+  overflow-x: auto
 
-    .jm-align-right
-      text-align: right
-
-    // Images
-    .jm-img
-      display: block
-      height: auto
-      max-width: 100%
-      border-radius: 14px
-      border: 1px solid rgba(0, 0, 0, 0.10)
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14)
-      background: #fff
-
-    /* Portrait specific: keep portrait stacked with caption underneath */
-    .jm-portrait
-      display: flex
-      flex-direction: column
-      align-items: center
-      text-align: center
-
-      &__img
-        float: none !important
-        margin: 0 auto 10px auto
-        width: 220px
-        max-width: 38%
-        height: auto
-        border-radius: 8px
-
-      &__caption
-        margin-top: 6px
-        font-size: 0.95rem
-        color: rgba(0,0,0,0.8)
-
-      &__meta
-        font-size: 0.9rem
-        color: rgba(0,0,0,0.65)
-        margin-top: 4px
-
-    /* Judicial card: left-floating portrait card with credentials underneath */
-    .jm-judicial-card
-      float: left
-      width: 260px
-      max-width: 34%
-      background: #fff
-      padding: 12px
-      margin: 0 18px 18px 0
-      border-radius: 12px
-      border: 1px solid rgba(0, 0, 0, 0.06)
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08)
-      display: flex
-      flex-direction: column
-      align-items: flex-start
-      text-align: left
-
-      img
-        display: block
-        width: 220px
-        max-width: 100%
-        height: auto
-        border-radius: 8px
-        margin: 0 0 10px 0
-
-      .jm-portrait__caption
-        margin: 0
-        font-weight: 800
-        font-size: 0.98rem
-        color: rgba(0,0,0,0.92)
-
-      .jm-portrait__meta
-        margin-top: 6px
-        font-size: 0.9rem
-        color: rgba(0,0,0,0.65)
-
-    /* Modifier: use when portrait should behave as a compact left card */
-    .jm-portrait--card
-      display: block
-      align-items: flex-start
-      text-align: left
-      float: left
-      margin: 0 18px 18px 0
-      width: 260px
-
-
-    .jm-img-float
-      width: min(360px, 46%)
-      max-width: 360px
-
-    .jm-float-right
-      float: right
-      margin: 4px 0 14px 18px
-
-    .jm-float-left
-      float: left
-      margin: 4px 18px 14px 0
-
-    .jm-img-block
-      margin: 18px auto
-      max-width: 980px
-
-    /* Video card: thumbnail with metadata block */
-    .jm-video-card
-      display: flex
-      gap: 18px
-      align-items: flex-start
-      background: #fff
-      border-radius: 12px
-      padding: 14px
-      border: 1px solid rgba(0,0,0,0.06)
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06)
-      margin: 12px 0
-
-      .jm-video-thumb
-        flex: 0 0 270px
-        display: block
-
-        img
-          width: 100%
-          height: auto
-          border-radius: 10px
-          display: block
-
-      .jm-video-meta
-        flex: 1 1 auto
-        min-width: 180px
-
-        .jm-meta-row
-          display: flex
-          gap: 12px
-          padding: 6px 0
-          border-bottom: 1px dashed rgba(0,0,0,0.04)
-
-          &:last-child
-            border-bottom: none
-
-        .jm-meta-label
-          font-weight: 800
-          width: 120px
-          color: rgba(0,0,0,0.8)
-
-        .jm-meta-value
-          color: rgba(0,0,0,0.76)
-
-    @media (max-width: 860px)
-      .jm-video-card
-        flex-direction: column
-        .jm-video-thumb
-          flex: 0 0 auto
-          width: 100%
-        .jm-video-meta
-          .jm-meta-label
-            width: auto
-
-    /* Share bar: tidy row of share buttons at article bottom */
-    .jm-share-bar
-      display: inline-flex
-      gap: 10px
-      align-items: center
-      justify-content: center
-      background: #f7f8fb
-      padding: 10px 14px
-      border-radius: 10px
-      border: 1px solid rgba(0,0,0,0.04)
-      margin: 18px auto 6px
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6)
-
-      .jm-share-item
-        display: inline-flex
-        align-items: center
-        justify-content: center
-        width: 44px
-        height: 44px
-        background: #fff
-        border-radius: 8px
-        box-shadow: 0 6px 18px rgba(0,0,0,0.06)
-        border: 1px solid rgba(0,0,0,0.04)
-        cursor: pointer
-        transition: transform 140ms ease, box-shadow 140ms ease
-        overflow: hidden
-        padding: 6px
-
-        &:hover
-          transform: translateY(-3px)
-          box-shadow: 0 12px 30px rgba(0,0,0,0.12)
-
-        svg
-          display: block
-          width: 22px
-          height: 22px
-
-      .jm-share-copy
-        display: inline-flex
-        gap: 6px
-        padding: 6px 10px
-
-        .jm-copy-label
-          font-size: 0.85rem
-          color: rgba(0,0,0,0.6)
-
-    // Section titles (keep the "perjury" section loud but readable)
-    .jm-section-title
-      margin: 22px 0 14px
-      padding: 0
-      font-size: 1.9rem
-      font-weight: 900
+.jm-impeachment-table
+  width: 100%
+  border-collapse: collapse
+  table-layout: fixed
+  font-size: 0.93rem
+  line-height: 1.62
+  thead th
+    background: $navy-deep
+    color: #ffffff
+    font-size: 0.84rem
+    font-weight: 700
+    text-align: left
+    padding: 0.95rem 1.15rem
+    vertical-align: bottom
+    border-bottom: 1px solid $navy-deep
+    width: 50%
+  tbody tr
+    border-bottom: 1px solid $hairline
+    &:nth-child(even)
+      background: $surface-subtle
+    &:last-child
+      border-bottom: 0
+  tbody td
+    padding: 1.1rem 1.15rem
+    vertical-align: top
+    color: $ink-secondary
+    word-break: break-word
+    border-right: 1px solid $hairline
+    &:last-child
+      border-right: 0
+    > div
+      margin-bottom: 0.7rem
+      &:last-child
+        margin-bottom: 0
+    span
+      display: inline-block
+      font-size: 0.76rem
+      font-weight: 700
       letter-spacing: 0.02em
-      text-transform: uppercase
-      color: #7c0000
+      color: $navy-deep
+      margin-right: 0.35rem
+    strong
+      color: $ink
 
-    // Quoted / emphasized blocks (if present in existing content)
-    .jm-quote,
-    blockquote
-      margin: 16px 0
-      padding: 14px 16px
-      background: #fbfbfd
-      border-left: 4px solid rgba(0, 0, 0, 0.18)
-      border-radius: 12px
-      color: rgba(0, 0, 0, 0.78)
+.jm-statute-box
+  max-width: 72ch
+  padding: 1.4rem 1.55rem
+  border: 1px solid $hairline-strong
+  border-radius: 8px
+  background: $surface-subtle
+  margin: 0 0 1.5rem
+  p
+    margin: 0 0 0.95rem
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-style: italic
+    font-size: 0.99rem
+    line-height: 1.7
+    color: $ink
+    &:last-child
+      margin-bottom: 0
+    strong
+      font-style: normal
+      color: $navy-deep
 
-    // Impeachment (the one table we keep)
-    .jm-section--impeachment
-      margin: 26px 0 18px
-      padding: 18px 18px 12px
-      background: linear-gradient(180deg, rgba(255, 245, 245, 1), rgba(255, 255, 255, 1))
-      border: 1px solid rgba(124, 0, 0, 0.14)
-      border-radius: 18px
+.jm-statute-head
+  font-size: 0.78rem
+  font-weight: 700
+  letter-spacing: 0.03em
+  color: $accent-blue
+  margin-bottom: 0.75rem
 
-    .jm-table-wrap
-      margin-top: 12px
-      overflow-x: auto
-      border-radius: 16px
-      border: 1px solid rgba(0, 0, 0, 0.10)
-      background: #fff
+.jm-cite-bar
+  display: inline-flex
+  align-items: center
+  gap: 0.45rem
+  padding: 0.55rem 0.9rem
+  margin: 0 0 1.4rem
+  border: 1px solid $hairline
+  border-radius: 6px
+  background: $surface-subtle
+  font-size: 0.86rem
+  font-weight: 600
+  color: $accent-blue
+  text-decoration: none
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out
+  mat-icon
+    font-size: 17px
+    width: 17px
+    height: 17px
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-hover
 
-    .jm-visually-hidden
-      position: absolute !important
-      width: 1px
-      height: 1px
-      padding: 0
-      margin: -1px
-      overflow: hidden
-      clip: rect(0,0,0,0)
-      white-space: nowrap
-      border: 0
+// Clinical Video Grid
+.jm-video-grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1.35rem
+  margin: 0 0 2rem
 
-    table.jm-impeachment-table
+.jm-video-card
+  display: flex
+  flex-direction: column
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface
+  overflow: hidden
+
+.jm-video-stage
+  background: #0d1620
+  aspect-ratio: 16 / 10
+  display: flex
+  align-items: center
+  justify-content: center
+  video
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: contain
+    background: #0d1620
+
+.jm-video-details
+  padding: 1rem 1.15rem
+  background: $surface-subtle
+  border-top: 1px solid $hairline
+  flex: 1
+
+.jm-video-dl
+  margin: 0
+  padding: 0
+
+.jm-video-row
+  display: grid
+  grid-template-columns: 88px minmax(0, 1fr)
+  gap: 0.25rem 0.75rem
+  padding: 0.45rem 0
+  border-bottom: 1px solid rgba(220, 228, 236, 0.8)
+  font-size: 0.88rem
+  line-height: 1.5
+  &:last-child
+    border-bottom: 0
+    padding-bottom: 0
+  dt
+    font-weight: 700
+    color: $navy-deep
+  dd
+    margin: 0
+    color: $ink-secondary
+
+.jm-outcome-alert
+  color: $crimson
+  font-weight: 700
+
+// External YouTube Feature Card
+.jm-yt-card
+  display: block
+  max-width: 680px
+  margin: 0 0 2rem
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+  overflow: hidden
+  text-decoration: none
+  transition: border-color 160ms $ease-out, transform 160ms $ease-out
+  &:hover
+    border-color: $accent-blue
+    transform: translateY(-1px)
+    .jm-yt-play
+      background: $crimson
+      transform: translate(-50%, -50%) scale(1.06)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.jm-yt-thumb
+  position: relative
+  background: #0d1620
+  overflow: hidden
+  img
+    display: block
+    width: 100%
+    height: auto
+    max-height: 440px
+    object-fit: cover
+
+.jm-yt-play
+  position: absolute
+  top: 50%
+  left: 50%
+  transform: translate(-50%, -50%)
+  width: 60px
+  height: 60px
+  border-radius: 50%
+  background: rgba(11, 34, 57, 0.88)
+  color: #ffffff
+  display: flex
+  align-items: center
+  justify-content: center
+  border: 2px solid rgba(255, 255, 255, 0.9)
+  transition: background-color 160ms $ease-out, transform 160ms $ease-out
+  mat-icon
+    font-size: 32px
+    width: 32px
+    height: 32px
+
+.jm-yt-footer
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1rem
+  padding: 0.85rem 1.1rem
+  border-top: 1px solid $hairline
+  background: $surface-subtle
+
+.jm-yt-title
+  font-weight: 700
+  font-size: 0.92rem
+  color: $navy-deep
+
+.jm-yt-link
+  display: inline-flex
+  align-items: center
+  gap: 0.3rem
+  font-size: 0.82rem
+  font-weight: 600
+  color: $accent-blue
+  white-space: nowrap
+  mat-icon
+    font-size: 16px
+    width: 16px
+    height: 16px
+
+// Footnotes
+.jm-footnotes-list
+  margin: 0
+  padding: 0 0 0 1.35rem
+  max-width: 72ch
+  li
+    margin-bottom: 1.15rem
+    font-size: 0.93rem
+    line-height: 1.7
+    color: $ink-secondary
+    padding-left: 0.35rem
+    &:last-child
+      margin-bottom: 0
+    &::marker
+      font-weight: 700
+      color: $navy-deep
+
+// Footer Share Bar
+.jm-footer-bar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 1rem 1.5rem
+  flex-wrap: wrap
+  padding-top: 1.5rem
+  border-top: 1px solid $hairline
+
+.jm-share-group
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.5rem
+
+.jm-share-label
+  font-size: 0.82rem
+  font-weight: 700
+  color: $ink-muted
+  margin-right: 0.35rem
+
+.jm-share-btn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.35rem
+  min-height: 38px
+  padding: 0 12px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface
+  color: $navy-deep
+  font-family: inherit
+  font-size: 0.83rem
+  font-weight: 600
+  text-decoration: none
+  cursor: pointer
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 17px
+    width: 17px
+    height: 17px
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.jm-share-btn-primary
+  background: $navy-deep
+  border-color: $navy-deep
+  color: #ffffff
+  &:hover
+    background: $accent-blue
+    border-color: $accent-blue
+    color: #ffffff
+
+// Exhibit Lightbox Modal
+.jm-lightbox-backdrop
+  position: fixed
+  inset: 0
+  z-index: 1200
+  background: rgba(11, 22, 35, 0.86)
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 1.25rem
+
+.jm-lightbox-dialog
+  position: relative
+  width: min(1040px, 100%)
+  max-height: 92vh
+  display: flex
+  flex-direction: column
+  background: $surface
+  border-radius: 10px
+  overflow: hidden
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45)
+
+.jm-lightbox-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 1rem
+  padding: 0.9rem 1.25rem
+  background: $surface-subtle
+  border-bottom: 1px solid $hairline
+
+.jm-lightbox-title
+  font-size: 0.92rem
+  font-weight: 700
+  color: $navy-deep
+
+.jm-lightbox-actions
+  display: flex
+  align-items: center
+  gap: 0.5rem
+
+.jm-lightbox-body
+  overflow: auto
+  padding: 1.25rem
+  background: #e9eef3
+  display: flex
+  align-items: flex-start
+  justify-content: center
+  img
+    display: block
+    max-width: 100%
+    height: auto
+    border-radius: 4px
+    background: $surface
+    box-shadow: 0 6px 24px rgba(11, 34, 57, 0.16)
+
+.jm-lightbox-close
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 38px
+  height: 38px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface
+  color: $navy-deep
+  cursor: pointer
+  &:hover
+    background: $crimson-soft
+    border-color: $crimson
+    color: $crimson
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.jm-sr-only
+  position: absolute
+  width: 1px
+  height: 1px
+  padding: 0
+  margin: -1px
+  overflow: hidden
+  clip: rect(0, 0, 0, 0)
+  white-space: nowrap
+  border: 0
+
+@media (max-width: 960px)
+  .jm-dossier-grid
+    grid-template-columns: 1fr
+  .jm-exhibit-pair
+    grid-template-columns: 1fr
+  .jm-video-grid
+    grid-template-columns: 1fr
+
+@media (max-width: 760px)
+  .jm-impeachment-table
+    table-layout: auto
+    thead
+      display: none
+    tbody tr
+      display: block
+      padding: 0.25rem 0
+      border-bottom: 2px solid $hairline-strong
+    tbody td
+      display: block
       width: 100%
-      border-collapse: separate
-      border-spacing: 0
-      font-size: 0.98rem
+      border-right: 0
+      border-bottom: 1px dashed $hairline
+      padding: 0.95rem 1rem
+      &:last-child
+        border-bottom: 0
+      &:first-child::before
+        content: 'Sworn Testimony (Dr. Jacobs)'
+        display: block
+        font-size: 0.74rem
+        font-weight: 700
+        letter-spacing: 0.03em
+        color: $crimson
+        margin-bottom: 0.45rem
+      &:last-child::before
+        content: 'Contradicting Records'
+        display: block
+        font-size: 0.74rem
+        font-weight: 700
+        letter-spacing: 0.03em
+        color: $accent-blue
+        margin-bottom: 0.45rem
 
-      th, td
-        padding: 16px 18px
-        vertical-align: top
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08)
+@media (max-width: 600px)
+  .jm-editorial
+    padding: 1.25rem 1rem
+    border-radius: 8px
+  .jm-judge-card
+    grid-template-columns: 1fr
+  .jm-portrait-frame
+    max-width: 170px
+  .jm-meta-item
+    grid-template-columns: 1fr
+    gap: 0.1rem
+  .jm-toc-btn,
+  .jm-share-btn
+    min-height: 44px
+  .jm-lightbox-close
+    width: 44px
+    height: 44px
 
-      th
-        position: sticky
-        top: 0
-        z-index: 2
-        background: #f0f4ff
-        font-weight: 900
-        text-align: left
-
-      td
-        background: #fff
-
-      tbody tr:nth-child(even) td
-        background: #fbfbfc
-
-      td:first-child
-        width: 48%
-
-      td:last-child
-        width: 52%
-
-      strong
-        font-weight: 900
-
-  // small screens: keep it readable, remove floats
-  @media (max-width: 860px)
-    .jm-article
-      padding: 16px 16px
-
-      .jm-section-title
-        font-size: 1.5rem
-
-      .jm-img-float
-        width: 100%
-        max-width: 100%
-
-      .jm-float-right,
-      .jm-float-left
-        float: none
-        margin: 0 0 14px 0
-
-      /* Judicial card should stack on narrow screens */
-      .jm-judicial-card,
-      .jm-portrait--card
-        float: none
-        width: 100%
-        margin: 0 0 16px 0
-        display: flex
-        align-items: center
-        justify-content: center
-        img
-          margin: 0 12px 8px 0
+@media (prefers-reduced-motion: reduce)
+  .jm-toc-btn,
+  .jm-exhibit-trigger,
+  .jm-cite-bar,
+  .jm-yt-card,
+  .jm-yt-play,
+  .jm-share-btn,
+  .jm-lightbox-close
+    transition: none

@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { FaersServiceService } from '../faers-service.service';
 
 import { TardiveDyskenisiaComponent } from './tardive-dyskenisia.component';
 
@@ -8,9 +11,18 @@ describe('TardiveDyskenisiaComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TardiveDyskenisiaComponent ]
-    })
-    .compileComponents();
+      imports: [TardiveDyskenisiaComponent],
+      providers: [
+        provideRouter([]),
+        {
+          provide: FaersServiceService,
+          useValue: {
+            getTdCountsForVmatInhibitors: () => of([]),
+            getTopReactionsForDrug: () => of([])
+          }
+        }
+      ]
+    }).compileComponents();
   });
 
   beforeEach(() => {

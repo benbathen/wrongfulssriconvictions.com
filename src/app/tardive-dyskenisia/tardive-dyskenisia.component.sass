@@ -1,227 +1,567 @@
-.tardive-article
-    .media-strip
-        display: flex
-        flex-wrap: nowrap
-        gap: .5rem
-        justify-content: flex-start
-        align-items: flex-start
-        margin: .5rem 0 1rem
-        overflow-x: auto
-        -webkit-overflow-scrolling: touch
+$navy-deep: #0b2239
+$accent-blue: #0b5a8a
+$accent-hover: #08476e
+$accent-soft: #eef5fa
+$crimson: #a61c1c
+$crimson-hover: #861515
+$crimson-soft: #fdf4f4
+$surface: #ffffff
+$surface-subtle: #f7f9fb
+$ink: #162636
+$ink-secondary: #2e4154
+$ink-muted: #52667a
+$hairline: #dce4ec
+$hairline-strong: #c5d2df
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
-        video
-            width: 200px
-            min-width: 180px
-            aspect-ratio: 16 / 9
-            height: auto
-            border-radius: 6px
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15)
+.td-editorial
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  color: $ink
+  background: $surface
+  padding: clamp(1.5rem, 3.8vw, 3rem) clamp(1.25rem, 4vw, 3.25rem)
+  border: 1px solid rgba(11, 34, 57, 0.08)
+  box-shadow: 0 8px 28px rgba(11, 34, 57, 0.06)
+  border-radius: 10px
 
-    // Small stats row for OpenFDA TD counts
-    .td-stats
-        display: flex
-        flex-wrap: wrap
-        gap: .75rem 1.25rem
-        align-items: baseline
-        border-left: 4px solid var(--accent, #c0392b)
-        background: linear-gradient(to bottom, #f8f9fa, #eef2f5)
-        padding: .5rem .75rem
-        margin: .5rem 0 1rem
-        border-radius: 6px
-        box-shadow: 0 2px 8px rgba(0,0,0,0.06)
+  h1
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.95rem, 3.8vw, 2.75rem)
+    color: $navy-deep
+    letter-spacing: -0.015em
+    line-height: 1.15
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.85rem
 
-        strong
-            margin-right: .5rem
-        span
-            font-size: .95rem
-            color: #2b2b2b
-        em
-            font-size: .9rem
-            color: var(--muted, #666)
+  h2
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.38rem, 2.4vw, 1.7rem)
+    color: $navy-deep
+    text-align: left
+    text-wrap: balance
+    margin: 0
+    line-height: 1.24
 
-    // Top reactions panels
-    .reactions-grid
-        display: grid
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
-        gap: 14px
-        margin: .5rem 0 1.25rem
+  h3
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: 1.12rem
+    color: $navy-deep
+    text-align: left
+    margin: 0 0 0.45rem
+    line-height: 1.3
 
-    .reactions-panel
-        background: linear-gradient(to bottom, #ffffff, #f8f9fa)
-        border-left: 4px solid var(--accent, #c0392b)
-        border-radius: 8px
-        box-shadow: 0 8px 22px rgba(22, 28, 36, 0.08)
-        padding: .75rem .9rem
+.num
+  font-variant-numeric: tabular-nums
 
-        h3
-            margin: 0 0 .5rem 0
-            font-size: 1.05rem
-            color: #2c3e50
-            font-weight: 700
+.td-header
+  padding-bottom: 1.75rem
+  border-bottom: 1px solid $hairline
+  margin-bottom: 2.5rem
 
-        ul
-            list-style: none
-            padding: 0
-            margin: 0
+.td-header-top
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1.25rem
+  flex-wrap: wrap
+  margin-bottom: 0.9rem
 
-        li
-            display: flex
-            align-items: center
-            justify-content: space-between
-            padding: .35rem .25rem
-            border-bottom: 1px dashed #e6e6e6
+.td-kicker
+  display: inline-flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.45rem
+  font-size: 0.8rem
+  font-weight: 600
+  letter-spacing: 0.03em
+  color: $ink-muted
 
-            &:last-child
-                border-bottom: 0
+.td-sep
+  color: $hairline-strong
 
-            .term
-                color: #333
-                margin-right: .5rem
-
-            .count
-                font-variant-numeric: tabular-nums
-                font-weight: 600
-                color: #111
-
-    h1
-        margin-top: 0.5rem
-        margin-bottom: 1rem
-
-    .donate
-        text-align: right
-        margin-bottom: 0.5rem
-
-    p
-        line-height: 1.7
-        margin: 0 0 1rem
-
-    // Ensure floating video figures render nicely
-    figure.float-figure
-        width: clamp(220px, 32%, 320px)
-        max-width: 100%
-        margin: 16px
-        padding: 0
-        border-radius: 8px
-        box-shadow: 0 2px 6px rgba(0,0,0,0.2)
-        figcaption
-            font-size: .85rem
-            color: #666
-            text-align: center
-            margin-top: 6px
-        video
-            display: block
-            width: 100%
-            height: auto
-
-    // Float utilities for inline media
-    .float-left
-        float: left
-        margin: 0 16px 12px 0
-        shape-outside: inset(0 round 8px)
-        max-width: min(320px, 100%)
-
-    .float-right
-        float: right
-        margin: 0 0 12px 16px
-        shape-outside: inset(0 round 8px)
-        max-width: min(320px, 100%)
-
-    // Direct video float variants
-    video.float-left,
-    video.float-right
-        width: min(320px, 100%)
-        height: auto
-        border-radius: 8px
-        box-shadow: 0 2px 6px rgba(0,0,0,0.2)
-
-    // Clear helper
-    .clearfix
-        &::after
-            content: ""
-            display: table
-            clear: both
-
-    // Compact footnotes that wrap cleanly on narrow screens
-    .footnotes
-        margin-top: .75rem
-        border-top: 1px solid #eee
-        padding-top: .5rem
-        display: flex
-        flex-wrap: wrap
-        gap: .75rem 1rem
-
-        p
-            font-size: .78rem
-            line-height: 1.35
-            color: var(--muted, #666)
-            margin: 0
-            display: inline-block
-            white-space: normal
-
-    @media screen and (max-width: 768px)
-        figure.float-figure,
-        .float-left,
-        .float-right,
-        video.float-left,
-        video.float-right
-            float: none !important
-            width: 100% !important
-            max-width: 100% !important
-            margin: 0.75rem auto !important
-
-        .reactions-grid
-            grid-template-columns: 1fr
-
-$small: 600px
-$medium: 900px
-
-.center
-    display: flex
-    flex-direction: row
-    justify-content: center
-    align-items: flex-start
-    gap: 12px
-    margin-left: auto
-    margin-right: auto
-    padding: 0 20px
-    max-width: 100%
-    overflow-x: auto
-    @media screen and (max-width: $small)
-        flex-wrap: wrap
-        justify-content: center
-        gap: 10px
-        padding: 0 10px
-
-video
-    width: 280px
-    height: auto
-    border-radius: 6px
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2)
-    border: none
-    background: linear-gradient(to bottom, #000, #111)
-    transition: transform 0.2s, box-shadow 0.2s
-    &:hover
-        transform: translateY(-2px)
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3)
-    @media screen and (max-width: $medium)
-        width: 240px
-    @media screen and (max-width: $small)
-        width: 100%
-
-p
-    margin: 20px 5%
+.td-donate-cta
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.45rem
+  min-height: 40px
+  padding: 0 18px
+  border-radius: 6px
+  background: $crimson
+  color: #ffffff
+  font-size: 0.88rem
+  font-weight: 700
+  letter-spacing: 0.02em
+  text-decoration: none
+  white-space: nowrap
+  transition: background-color 150ms $ease-out, transform 150ms $ease-out
+  mat-icon
     font-size: 18px
-    line-height: 32px
-    color: #111
-    @media screen and (max-width: $small)
-        margin: 15px 3%
-        font-size: 16px
-        line-height: 26px
+    width: 18px
+    height: 18px
+  &:hover
+    background: $crimson-hover
+    color: #ffffff
+    transform: translateY(-1px)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
 
-a
-    color: rgb(4, 83, 123)
+.td-deck
+  font-size: clamp(1.02rem, 1.7vw, 1.14rem)
+  line-height: 1.66
+  color: $ink-secondary
+  max-width: 72ch
+  margin: 0 0 1.5rem
+
+.td-toc
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 0.5rem
+
+.td-toc-btn
+  display: inline-flex
+  align-items: center
+  gap: 0.4rem
+  min-height: 38px
+  padding: 0 13px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface-subtle
+  color: $navy-deep
+  font-family: inherit
+  font-size: 0.84rem
+  font-weight: 600
+  white-space: nowrap
+  cursor: pointer
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 17px
+    width: 17px
+    height: 17px
+    color: $accent-blue
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.td-section
+  margin: 0 0 3.25rem
+  scroll-margin-top: 1.5rem
+  &:last-child
+    margin-bottom: 0.25rem
+
+.td-section-head
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.5rem 1.5rem
+  flex-wrap: wrap
+  padding-bottom: 0.75rem
+  border-bottom: 1px solid $hairline
+  margin-bottom: 1.65rem
+
+.td-section-head-alert
+  border-bottom-color: #e6d1d1
+  h2
+    color: $crimson
+
+.td-section-meta
+  font-size: 0.82rem
+  font-weight: 600
+  color: $ink-muted
+
+// Video Gallery Grid
+.td-video-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 1.2rem
+
+.td-video-card
+  margin: 0
+  display: flex
+  flex-direction: column
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface
+  overflow: hidden
+
+.td-video-stage
+  background: #0d1620
+  aspect-ratio: 16 / 10
+  display: flex
+  align-items: center
+  justify-content: center
+  video
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    background: #0d1620
+
+.td-video-caption
+  display: flex
+  flex-direction: column
+  gap: 0.2rem
+  padding: 0.8rem 0.95rem
+  background: $surface-subtle
+  border-top: 1px solid $hairline
+  flex: 1
+
+.td-video-patient
+  font-size: 0.88rem
+  font-weight: 700
+  color: $navy-deep
+
+.td-video-desc
+  font-size: 0.8rem
+  line-height: 1.45
+  color: $ink-muted
+
+// OpenFDA FAERS KPIs & Reactions Panels
+.td-kpi-strip
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 1.1rem
+  margin-bottom: 1.6rem
+
+.td-kpi-card
+  display: flex
+  flex-direction: column
+  gap: 0.35rem
+  padding: 1.15rem 1.25rem
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+
+.td-kpi-card-alert
+  background: $crimson-soft
+  border-color: #e6d1d1
+  .td-kpi-eyebrow,
+  .td-kpi-value
+    color: $crimson
+
+.td-kpi-eyebrow
+  font-size: 0.78rem
+  font-weight: 700
+  letter-spacing: 0.02em
+  color: $accent-blue
+
+.td-kpi-value
+  font-family: 'Playfair Display', Georgia, serif
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem)
+  font-weight: 700
+  line-height: 1.15
+  color: $navy-deep
+
+.td-kpi-label
+  font-size: 0.82rem
+  line-height: 1.45
+  color: $ink-muted
+
+.td-reactions-grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1.35rem
+
+.td-reactions-panel
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface
+  overflow: hidden
+
+.td-panel-head
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.5rem 1rem
+  flex-wrap: wrap
+  padding: 0.95rem 1.15rem
+  background: $surface-subtle
+  border-bottom: 1px solid $hairline
+  h3
+    margin: 0
+    font-size: 1.04rem
+
+.td-panel-sub
+  font-size: 0.78rem
+  font-weight: 600
+  color: $ink-muted
+
+.td-reactions-list
+  list-style: none
+  margin: 0
+  padding: 0.45rem 1.15rem 0.75rem
+
+.td-reaction-row
+  padding: 0.55rem 0
+  border-bottom: 1px solid rgba(220, 228, 236, 0.75)
+  &:last-child
+    border-bottom: 0
+
+.td-reaction-meta
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.75rem
+  margin-bottom: 0.35rem
+  font-size: 0.88rem
+
+.td-reaction-term
+  color: $ink
+  font-weight: 500
+
+.td-reaction-count
+  font-weight: 700
+  color: $navy-deep
+  white-space: nowrap
+
+.td-bar-track
+  height: 5px
+  border-radius: 999px
+  background: #edf2f7
+  overflow: hidden
+
+.td-bar-fill
+  height: 100%
+  border-radius: 999px
+  background: $accent-blue
+
+.td-bar-fill-alt
+  background: $navy-deep
+
+.td-loading-note
+  display: inline-flex
+  align-items: center
+  gap: 0.55rem
+  padding: 0.85rem 1.1rem
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+  font-size: 0.88rem
+  color: $ink-muted
+
+.td-spin
+  font-size: 19px
+  width: 19px
+  height: 19px
+  animation: td-rotate 1s linear infinite
+
+@keyframes td-rotate
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
+
+// Prose Flow
+.td-prose
+  max-width: 72ch
+  margin-bottom: 1.75rem
+  p
+    margin: 0 0 1.2rem
+    font-size: 1.02rem
+    line-height: 1.76
+    color: $ink-secondary
+    text-align: left
+    &:last-child
+      margin-bottom: 0
+  a
+    color: $accent-blue
     font-weight: 600
     text-decoration: underline
-    transition: opacity 0.2s
+    text-underline-offset: 2px
     &:hover
-        opacity: 0.8
+      color: $accent-hover
+  sup
+    font-size: 0.72em
+    font-weight: 600
+    color: $accent-blue
+    margin-left: 1px
+
+// Split Patient Feature Blocks (replaces awkward floats)
+.td-patient-feature
+  display: grid
+  grid-template-columns: minmax(240px, 310px) minmax(0, 1fr)
+  gap: 1.5rem
+  align-items: start
+  padding: 1.35rem
+  margin: 0 0 1.85rem
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+
+.td-patient-feature-reverse
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 310px)
+  .td-feature-media
+    order: 2
+  .td-feature-copy
+    order: 1
+
+.td-feature-media
+  margin: 0
+  border: 1px solid $hairline
+  border-radius: 6px
+  background: $surface
+  overflow: hidden
+  figcaption
+    padding: 0.6rem 0.85rem
+    font-size: 0.84rem
+    font-weight: 700
+    color: $navy-deep
+    text-align: left
+    border-top: 1px solid $hairline
+    background: $surface
+
+.td-feature-stage
+  background: #0d1620
+  aspect-ratio: 16 / 10
+  video
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    background: #0d1620
+
+.td-feature-copy
+  p
+    margin: 0
+    font-size: 0.99rem
+    line-height: 1.74
+    color: $ink-secondary
+    text-align: left
+  a
+    color: $accent-blue
+    font-weight: 600
+    text-decoration: underline
+    text-underline-offset: 2px
+    &:hover
+      color: $accent-hover
+  sup
+    font-size: 0.72em
+    font-weight: 600
+    color: $accent-blue
+    margin-left: 1px
+
+// Tribute & Fundraiser Callout
+.td-tribute-callout
+  padding: 1.5rem 1.65rem
+  border: 1px solid #e6d1d1
+  border-radius: 8px
+  background: $crimson-soft
+  margin-top: 2rem
+  h3
+    color: $crimson
+    margin-bottom: 0.65rem
+  p
+    margin: 0 0 1.25rem
+    font-size: 0.99rem
+    line-height: 1.72
+    color: $ink
+    max-width: 72ch
+
+.td-tribute-actions
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 0.75rem
+
+.td-action-primary,
+.td-action-secondary
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.4rem
+  min-height: 40px
+  padding: 0 16px
+  border-radius: 6px
+  font-size: 0.86rem
+  font-weight: 600
+  text-decoration: none
+  white-space: nowrap
+  transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
+  mat-icon
+    font-size: 18px
+    width: 18px
+    height: 18px
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.td-action-primary
+  background: $crimson
+  border: 1px solid $crimson
+  color: #ffffff
+  &:hover
+    background: $crimson-hover
+    border-color: $crimson-hover
+    color: #ffffff
+
+.td-action-secondary
+  background: $surface
+  border: 1px solid $hairline-strong
+  color: $navy-deep
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+
+// References
+.td-ref-list
+  margin: 0
+  padding: 0 0 0 1.35rem
+  max-width: 72ch
+  li
+    margin-bottom: 0.85rem
+    padding-left: 0.35rem
+    font-size: 0.9rem
+    line-height: 1.65
+    color: $ink-secondary
+    &:last-child
+      margin-bottom: 0
+    &::marker
+      font-weight: 700
+      color: $navy-deep
+
+@media (max-width: 960px)
+  .td-video-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  .td-kpi-strip
+    grid-template-columns: 1fr
+  .td-reactions-grid
+    grid-template-columns: 1fr
+
+@media (max-width: 780px)
+  .td-patient-feature,
+  .td-patient-feature-reverse
+    grid-template-columns: 1fr
+    .td-feature-media,
+    .td-feature-copy
+      order: initial
+
+@media (max-width: 600px)
+  .td-editorial
+    padding: 1.25rem 1rem
+    border-radius: 8px
+  .td-video-grid
+    grid-template-columns: 1fr
+  .td-donate-cta,
+  .td-toc-btn,
+  .td-action-primary,
+  .td-action-secondary
+    min-height: 44px
+
+@media (prefers-reduced-motion: reduce)
+  .td-donate-cta,
+  .td-toc-btn,
+  .td-action-primary,
+  .td-action-secondary
+    transition: none
+  .td-spin
+    animation: none
