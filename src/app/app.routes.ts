@@ -225,6 +225,7 @@ export const routes: Routes = [
   { path: 'introduction', redirectTo: '', pathMatch: 'full' },
   { path: 'wrongful_convictions', redirectTo: '', pathMatch: 'full' },
   { path: 'dna_evidence', redirectTo: 'dna-evidence', pathMatch: 'full' },
+  { path: 'dnaevidence', redirectTo: 'dna-evidence', pathMatch: 'full' },
   { path: 'false_testimony', redirectTo: 'false-testimony', pathMatch: 'full' },
   { path: 'tardive-dyskenisia', redirectTo: 'tardive-dyskinesia', pathMatch: 'full' },
   { path: 'medically_induced_tremor', redirectTo: 'medically-induced-tremor', pathMatch: 'full' },

@@ -266,79 +266,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
         color: $accent-hover
         text-decoration: underline
 
-  // Clinical Evidence Pair & Exhibits
-  .evidence-pair
-    display: grid
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr)
-    gap: 1.5rem
-    align-items: start
-    margin-bottom: 2rem
-
-  .exhibit-card
-    margin: 0
-
-  .exhibit-frame
-    position: relative
-    display: block
-    width: 100%
-    padding: 0
-    border: 1px solid $hairline
-    border-radius: 8px
-    overflow: hidden
-    background: $surface-subtle
-    cursor: zoom-in
-    text-align: left
-    transition: border-color 150ms $ease-out, box-shadow 150ms $ease-out
-
-    img
-      display: block
-      width: 100%
-      height: auto
-
-    .zoom-hint
-      display: flex
-      align-items: center
-      justify-content: flex-end
-      gap: 0.3rem
-      padding: 0.5rem 0.8rem
-      background: $surface
-      border-top: 1px solid $hairline
-      font-family: inherit
-      font-size: 0.78rem
-      font-weight: 600
-      color: $accent-blue
-
-      mat-icon
-        font-size: 16px
-        width: 16px
-        height: 16px
-
-    &:hover
-      border-color: $accent-blue
-      box-shadow: 0 6px 18px rgba(11, 34, 57, 0.08)
-
-    &:focus-visible
-      outline: 2px solid $accent-blue
-      outline-offset: 2px
-
-  .exhibit-caption
-    display: flex
-    align-items: baseline
-    justify-content: space-between
-    gap: 0.5rem 1rem
-    flex-wrap: wrap
-    margin-top: 0.6rem
-    font-size: 0.84rem
-    line-height: 1.48
-    color: $ink-muted
-
-    strong
-      color: $ink
-
-  .caption-alert
-    color: $crimson
-    font-weight: 600
-
   .inline-ext-link
     display: inline-flex
     align-items: center
@@ -347,57 +274,13 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     font-weight: 600
     text-decoration: none
     white-space: nowrap
-
     mat-icon
       font-size: 15px
       width: 15px
       height: 15px
-
     &:hover
       color: $accent-hover
       text-decoration: underline
-
-  // Confidential Audio Exhibit
-  .audio-exhibit
-    border: 1px solid $hairline
-    border-radius: 8px
-    background: $surface-subtle
-    overflow: hidden
-
-  .audio-exhibit-header
-    display: flex
-    align-items: center
-    justify-content: space-between
-    gap: 0.5rem 1rem
-    flex-wrap: wrap
-    padding: 0.85rem 1.1rem
-    background: $surface
-    border-bottom: 1px solid $hairline
-
-  .audio-kicker
-    display: inline-flex
-    align-items: center
-    gap: 0.4rem
-    font-size: 0.84rem
-    font-weight: 700
-    color: $crimson
-
-    mat-icon
-      font-size: 17px
-      width: 17px
-      height: 17px
-
-  .audio-subnote
-    font-size: 0.78rem
-    color: $ink-muted
-
-  .audio-player-wrap
-    padding: 1rem 1.1rem 0.5rem
-
-  .audio-player
-    display: block
-    width: 100%
-    min-height: 36px
 
   .ethics-note
     margin: 0
@@ -405,7 +288,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     font-size: 0.85rem
     line-height: 1.6
     color: $ink-muted
-
     strong
       color: $ink
 
@@ -452,45 +334,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
           color: $accent-hover
           text-decoration: underline
 
-  // Medication Guide Grid & Document Exhibit
-  .medguide-grid
-    display: grid
-    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr)
-    gap: 1.5rem
-    align-items: start
-    margin-top: 1.5rem
-
-  .doc-exhibit
-    border: 1px solid $hairline
-    border-radius: 8px
-    overflow: hidden
-    background: $surface
-
-  .doc-exhibit-header
-    display: flex
-    align-items: center
-    justify-content: space-between
-    gap: 0.75rem 1rem
-    flex-wrap: wrap
-    padding: 0.8rem 1.05rem
-    background: $surface-subtle
-    border-bottom: 1px solid $hairline
-
-  .doc-exhibit-title
-    display: inline-flex
-    align-items: center
-    gap: 0.45rem
-    font-size: 0.88rem
-    font-weight: 600
-    color: $navy-deep
-
-    mat-icon
-      font-size: 18px
-      width: 18px
-      height: 18px
-      color: $accent-blue
-      flex-shrink: 0
-
   .doc-link
     display: inline-flex
     align-items: center
@@ -506,86 +349,36 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     font-weight: 600
     white-space: nowrap
     transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out
-
     mat-icon
       font-size: 15px
       width: 15px
       height: 15px
-
     &:hover
       background: $accent-soft
       border-color: $accent-blue
       color: $accent-blue
 
-  .pdf
-    display: block
-    width: 100%
-    height: clamp(420px, 58vh, 620px)
-    border: 0
-    background: #eef2f6
-
-  // FDA Report 2-Page Grid
-  .report-pages-grid
-    display: grid
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-    gap: 1.5rem
-    align-items: start
-
-  // Case Splits (Lindsay Clancy / Andrea Yates)
-  .case-split
-    display: grid
-    grid-template-columns: minmax(0, 1fr) 290px
-    gap: 1.75rem 2.5rem
-    align-items: start
-
-    &.reverse
-      grid-template-columns: 290px minmax(0, 1fr)
-
-  .case-portrait
-    width: 100%
-
-  // Closing CTA Band
-  .closing-cta-band
-    display: flex
-    align-items: center
-    justify-content: space-between
-    gap: 1.5rem 2rem
-    flex-wrap: wrap
-    padding: 1.5rem 1.75rem
-    border-radius: 8px
-    border: 1px solid $hairline
-    background: $surface-subtle
-    margin-top: 2rem
-
   .closing-cta-copy
     max-width: 48ch
-
     h3
       font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
       font-size: 1.25rem
       font-weight: 700
       color: $navy-deep
       text-align: left
-      margin: 0 0 0.35rem 0
-
+      margin: 0 0 0.35rem
+      line-height: 1.25
     p
       margin: 0
       font-size: 0.92rem
       line-height: 1.55
       color: $ink-muted
 
-  .closing-cta-actions
-    display: flex
-    flex-direction: column
-    align-items: flex-end
-    gap: 0.85rem
-
   .archive-links
     display: flex
     align-items: center
     gap: 1.25rem
     flex-wrap: wrap
-
     a
       display: inline-flex
       align-items: center
@@ -595,15 +388,198 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
       color: $accent-blue
       text-decoration: none
       white-space: nowrap
-
       mat-icon
         font-size: 16px
         width: 16px
         height: 16px
-
       &:hover
         color: $accent-hover
         text-decoration: underline
+
+.medguide-grid
+  display: grid
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr)
+  gap: 1.5rem
+  align-items: start
+  margin-top: 1.5rem
+
+.doc-exhibit
+  border: 1px solid $hairline
+  border-radius: 8px
+  overflow: hidden
+  background: $surface
+
+.doc-exhibit-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1rem
+  flex-wrap: wrap
+  padding: 0.8rem 1.05rem
+  background: $surface-subtle
+  border-bottom: 1px solid $hairline
+
+.doc-exhibit-title
+  display: inline-flex
+  align-items: center
+  gap: 0.45rem
+  font-size: 0.88rem
+  font-weight: 600
+  color: $navy-deep
+  mat-icon
+    font-size: 18px
+    width: 18px
+    height: 18px
+    color: $accent-blue
+    flex-shrink: 0
+
+.pdf
+  display: block
+  width: 100%
+  height: clamp(420px, 58vh, 620px)
+  border: 0
+  background: #eef2f6
+
+.report-pages-grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1.5rem
+  align-items: start
+
+.case-split
+  display: grid
+  grid-template-columns: minmax(0, 1fr) 290px
+  gap: 1.75rem 2.5rem
+  align-items: start
+  &.reverse
+    grid-template-columns: 290px minmax(0, 1fr)
+
+.case-portrait
+  width: 100%
+
+.closing-cta-band
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 1.5rem 2rem
+  flex-wrap: wrap
+  padding: 1.5rem 1.75rem
+  border-radius: 8px
+  border: 1px solid $hairline
+  background: $surface-subtle
+  margin-top: 2rem
+
+.closing-cta-actions
+  display: flex
+  flex-direction: column
+  align-items: flex-end
+  gap: 0.85rem
+
+.evidence-pair
+  display: grid
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr)
+  gap: 1.5rem
+  align-items: start
+  margin-bottom: 2rem
+
+.exhibit-card
+  margin: 0
+
+.exhibit-frame
+  position: relative
+  display: block
+  width: 100%
+  padding: 0
+  border: 1px solid $hairline
+  border-radius: 8px
+  overflow: hidden
+  background: $surface-subtle
+  cursor: zoom-in
+  text-align: left
+  transition: border-color 150ms $ease-out, box-shadow 150ms $ease-out
+  img
+    display: block
+    width: 100%
+    height: auto
+  .zoom-hint
+    display: flex
+    align-items: center
+    justify-content: flex-end
+    gap: 0.3rem
+    padding: 0.5rem 0.8rem
+    background: $surface
+    border-top: 1px solid $hairline
+    font-family: inherit
+    font-size: 0.78rem
+    font-weight: 600
+    color: $accent-blue
+    mat-icon
+      font-size: 16px
+      width: 16px
+      height: 16px
+  &:hover
+    border-color: $accent-blue
+    box-shadow: 0 6px 18px rgba(11, 34, 57, 0.08)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.exhibit-caption
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.5rem 1rem
+  flex-wrap: wrap
+  margin-top: 0.6rem
+  font-size: 0.84rem
+  line-height: 1.48
+  color: $ink-muted
+  strong
+    color: $ink
+
+.caption-alert
+  color: $crimson
+  font-weight: 600
+
+.audio-exhibit
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface-subtle
+  overflow: hidden
+
+.audio-exhibit-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.5rem 1rem
+  flex-wrap: wrap
+  padding: 0.85rem 1.1rem
+  background: $surface
+  border-bottom: 1px solid $hairline
+
+.audio-kicker
+  display: inline-flex
+  align-items: center
+  gap: 0.4rem
+  font-size: 0.84rem
+  font-weight: 700
+  color: $crimson
+  mat-icon
+    font-size: 17px
+    width: 17px
+    height: 17px
+
+.audio-subnote
+  font-size: 0.78rem
+  color: $ink-muted
+
+.audio-player-wrap
+  padding: 1rem 1.1rem 0.5rem
+
+.audio-player
+  display: block
+  width: 100%
+  min-height: 36px
 
 .faers-panel
   border: 1px solid $hairline
@@ -692,6 +668,37 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     font-weight: 700
     color: $navy-deep
     white-space: nowrap
+
+.case-narrative
+  margin-bottom: 0
+
+.narrative-title
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem)
+  font-weight: 700
+  line-height: 1.25
+  color: $navy-deep
+  margin: 0 0 1.15rem
+  text-align: left
+
+.transcript-quote
+  margin: 1.4rem 0
+
+.quote-cite
+  font-family: 'Public Sans', sans-serif
+  font-style: normal
+  font-size: 0.84rem
+  line-height: 1.5
+  color: $ink-muted
+
+.email-code
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+  font-size: 0.88em
+  padding: 0.08rem 0.35rem
+  border-radius: 4px
+  background: $surface-subtle
+  border: 1px solid $hairline
+  color: $navy-deep
 
 // Subscribe Modal & Lightbox
 .modal-overlay,

@@ -8,7 +8,7 @@ describe('ForrestComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ForrestComponent ]
+      imports: [ForrestComponent]
     })
     .compileComponents();
   });
