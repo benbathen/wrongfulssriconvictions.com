@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FaersServiceService } from '../faers-service.service';
 import { RegulatorStatsService, RegulatorCountsRecord } from '../regulator-stats.service';
@@ -6,7 +7,7 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-marci-webber',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './marci-webber.component.html',
   styleUrls: ['./marci-webber.component.sass']
 })

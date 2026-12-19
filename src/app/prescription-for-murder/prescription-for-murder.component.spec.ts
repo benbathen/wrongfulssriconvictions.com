@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { PrescriptionForMurderComponent } from './prescription-for-murder.component';
 
@@ -8,9 +9,9 @@ describe('PrescriptionForMurderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PrescriptionForMurderComponent ]
-    })
-    .compileComponents();
+      imports: [PrescriptionForMurderComponent],
+      providers: [provideRouter([])]
+    }).compileComponents();
   });
 
   beforeEach(() => {

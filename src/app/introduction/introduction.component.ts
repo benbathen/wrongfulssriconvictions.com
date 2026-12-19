@@ -72,6 +72,17 @@ export class IntroductionComponent implements OnInit, AfterViewInit {
     return this.service.loadingSignal() ? '…' : '—';
   }
 
+  getTermRoute(term: string): string | null {
+    const key = term.trim().toLowerCase();
+    if (key === 'akathisia') {
+      return '/akathisia';
+    }
+    if (key === 'tardive dyskinesia') {
+      return '/tardive-dyskinesia';
+    }
+    return null;
+  }
+
   retryFaers(): void {
     this.service.refreshLexaproCounts(true);
   }

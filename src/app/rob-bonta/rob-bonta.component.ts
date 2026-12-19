@@ -1,4 +1,5 @@
 import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { FaersServiceService } from '../faers-service.service';
@@ -6,7 +7,7 @@ declare const google: any;
 
 @Component({
   selector: 'app-rob-bonta',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './rob-bonta.component.html',
   styleUrls: ['./rob-bonta.component.sass']
 })

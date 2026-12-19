@@ -36,7 +36,7 @@
 
     <section class="violence-stats">
         <h2 class="title">Violence-related FAERS Counts by Medication</h2>
-        <p class="description">OpenFDA FAERS aggregated reaction counts for selected violent MedDRA terms per medication (generic names used for accuracy).</p>
+        <p class="description"><a class="site-link" routerLink="/fda-statistics">OpenFDA FAERS</a> aggregated reaction counts for selected violent MedDRA terms per medication (generic names used for accuracy).</p>
 
         <ng-container *ngIf="violentSummary$ | async as summary">
             <div class="drug-grid">
@@ -55,7 +55,7 @@
                 </div>
             </div>
         </ng-container>
-        <p class="footnote">Counts reflect reports matched by drug text search; data from OpenFDA FAERS. Terms: {{ violentTermsList }}.</p>
+        <p class="footnote">Counts reflect reports matched by drug text search; data from <a class="site-link" routerLink="/fda-statistics">OpenFDA FAERS</a>. Terms: {{ violentTermsList }}.</p>
     </section>
 
     <section class="empathy-note">

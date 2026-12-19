@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { PdfViewerComponent } from 'ng2-pdf-viewer';
+import { ShaneClancyForensicsComponent } from './shane-clancy-forensics.component';
 
 export interface PatientCaseMeta {
   id: string;
@@ -129,7 +130,7 @@ const PATIENT_CASES: PatientCaseMeta[] = [
 
 @Component({
   selector: 'app-other-patients',
-  imports: [MatTooltipModule, MatIconModule, PdfViewerComponent],
+  imports: [MatTooltipModule, MatIconModule, PdfViewerComponent, RouterLink, ShaneClancyForensicsComponent],
   templateUrl: './other-patients.component.html',
   styleUrls: ['./other-patients.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,

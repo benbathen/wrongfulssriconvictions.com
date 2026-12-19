@@ -1,25 +1,475 @@
+$navy-deep: #0b2239
+$accent-blue: #0b5a8a
+$accent-hover: #08476e
+$accent-soft: #eef5fa
+$surface: #ffffff
+$surface-subtle: #f7f9fb
+$cinema-dark: #0b131d
+$ink: #162636
+$ink-secondary: #2e4154
+$ink-muted: #52667a
+$hairline: #dce4ec
+$hairline-strong: #c5d2df
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
+.pfm-editorial
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+  color: $ink
+  background: $surface
+  padding: clamp(1.5rem, 3.8vw, 3rem) clamp(1.25rem, 4vw, 3.25rem)
+  border: 1px solid rgba(11, 34, 57, 0.08)
+  box-shadow: 0 8px 28px rgba(11, 34, 57, 0.06)
+  border-radius: 10px
 
-.video
-    margin: 0 auto
-    @media only screen and (max-width: 600px) 
-        width: 100%
+  h1
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.95rem, 3.8vw, 2.75rem)
+    color: $navy-deep
+    letter-spacing: -0.015em
+    line-height: 1.15
+    text-align: left
+    text-wrap: balance
+    margin: 0 0 0.85rem
 
-.credit
+  h2
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: clamp(1.32rem, 2.2vw, 1.62rem)
+    color: $navy-deep
+    text-align: left
+    text-wrap: balance
+    line-height: 1.25
+    margin: 0 0 1rem
+
+  h3
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-weight: 700
+    font-size: 1.06rem
+    color: $navy-deep
+    text-align: left
+    line-height: 1.3
+    margin: 0 0 0.75rem
+
+.num
+  font-variant-numeric: tabular-nums
+
+.pfm-header
+  padding-bottom: 1.75rem
+  border-bottom: 1px solid $hairline
+  margin-bottom: 2rem
+
+.pfm-header-top
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1.25rem
+  flex-wrap: wrap
+  margin-bottom: 0.9rem
+
+.pfm-kicker
+  display: inline-flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 0.45rem
+  font-size: 0.8rem
+  font-weight: 600
+  letter-spacing: 0.025em
+  color: $ink-muted
+
+.pfm-sep
+  color: $hairline-strong
+
+.pfm-external-action
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.4rem
+  min-height: 40px
+  padding: 0 16px
+  border-radius: 6px
+  border: 1px solid $hairline-strong
+  background: $surface
+  color: $navy-deep
+  font-size: 0.84rem
+  font-weight: 600
+  text-decoration: none
+  white-space: nowrap
+  flex-shrink: 0
+  transition: background-color 150ms $ease-out, border-color 150ms $ease-out, color 150ms $ease-out
+  mat-icon
+    font-size: 16px
+    width: 16px
+    height: 16px
+  &:hover
+    background: $accent-soft
+    border-color: $accent-blue
+    color: $accent-blue
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.pfm-deck
+  font-size: clamp(1rem, 1.6vw, 1.12rem)
+  line-height: 1.66
+  color: $ink-secondary
+  max-width: 72ch
+  margin: 0
+
+.pfm-screening
+  margin-bottom: 2.5rem
+
+.pfm-stage
+  border: 1px solid $hairline-strong
+  border-radius: 8px
+  overflow: hidden
+  background: $surface
+
+.pfm-video-frame
+  position: relative
+  width: 100%
+  aspect-ratio: 16 / 9
+  background: $cinema-dark
+
+.pfm-iframe
+  display: block
+  width: 100%
+  height: 100%
+  border: 0
+
+.pfm-caption-bar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem 1.5rem
+  flex-wrap: wrap
+  padding: 0.9rem 1.25rem
+  background: $surface-subtle
+  border-top: 1px solid $hairline
+
+.pfm-credit
+  margin: 0
+  font-size: 0.86rem
+  line-height: 1.5
+  color: $ink-muted
+  a
+    color: $accent-blue
+    font-weight: 600
+    text-decoration: underline
+    text-decoration-thickness: 1px
+    text-underline-offset: 2px
+    &:hover
+      color: $accent-hover
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
+
+.pfm-profile-link
+  display: inline-flex
+  align-items: center
+  gap: 0.35rem
+  font-size: 0.85rem
+  font-weight: 600
+  color: $navy-deep
+  text-decoration: none
+  white-space: nowrap
+  min-height: 40px
+  transition: color 150ms $ease-out
+  mat-icon
+    font-size: 16px
+    width: 16px
+    height: 16px
+    transition: transform 150ms $ease-out
+  &:hover
+    color: $accent-blue
+    mat-icon
+      transform: translateX(2px)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.pfm-facts-strip
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  border-top: 1px solid $hairline
+  border-bottom: 1px solid $hairline
+  margin-top: 1.75rem
+
+.pfm-fact-cell
+  padding: 1.25rem 1.25rem 1.25rem 0
+  display: flex
+  flex-direction: column
+  gap: 0.35rem
+  & + &
+    padding-left: 1.25rem
+    border-left: 1px solid $hairline
+
+.pfm-fact-value
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+  font-size: clamp(1.55rem, 2.5vw, 1.95rem)
+  font-weight: 700
+  color: $navy-deep
+  line-height: 1.1
+
+.pfm-fact-label
+  font-size: 0.84rem
+  line-height: 1.48
+  color: $ink-muted
+
+.pfm-reading-layout
+  display: grid
+  grid-template-columns: minmax(0, 1.75fr) minmax(260px, 0.95fr)
+  gap: clamp(2rem, 4vw, 3.25rem)
+  align-items: start
+
+.pfm-prose-column
+  p
+    font-size: 1.02rem
+    line-height: 1.78
+    color: $ink
+    max-width: 72ch
+    margin: 0 0 1.25rem
+
+.pfm-dropcap::first-letter
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+  font-weight: 700
+  font-size: 3.1rem
+  line-height: 0.86
+  float: left
+  padding-right: 0.55rem
+  padding-top: 0.25rem
+  color: $navy-deep
+
+.pfm-section
+  margin-bottom: 2rem
+
+.pfm-pullquote
+  margin: 2rem 0 2.25rem
+  padding: 1.5rem 0
+  border-top: 1px solid $hairline-strong
+  border-bottom: 1px solid $hairline-strong
+  p
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+    font-style: italic
+    font-size: clamp(1.22rem, 2vw, 1.45rem)
+    line-height: 1.48
+    color: $navy-deep
+    margin: 0 0 0.75rem
+    max-width: 56ch
+  footer
+    font-size: 0.82rem
+    font-weight: 600
+    letter-spacing: 0.02em
+    color: $ink-muted
+
+.pfm-cite
+  font-size: 0.74rem
+  font-weight: 600
+  color: $accent-blue
+  margin-left: 0.1rem
+
+.pfm-windows
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 1rem
+  margin-top: 1.5rem
+  padding-top: 1.25rem
+  border-top: 1px solid $hairline
+
+.pfm-window-item
+  display: flex
+  flex-direction: column
+  gap: 0.35rem
+  strong
     display: block
-    margin: 0 auto
-    color: black
-    text-align: center
-    margin-top: 2vh
-    margin-bottom: 2vh
-
-a
-    color: black
-
-.credit *:visited
-    color: darkgray
-
-iframe
+    font-size: 0.9rem
+    font-weight: 700
+    color: $navy-deep
+    margin-bottom: 0.2rem
+  span
     display: block
-    margin-top: 5vh
+    font-size: 0.84rem
+    line-height: 1.48
+    color: $ink-muted
 
+.pfm-window-index
+  font-size: 0.76rem
+  font-weight: 700
+  letter-spacing: 0.04em
+  color: $accent-blue
+
+.pfm-dossier
+  display: flex
+  flex-direction: column
+  gap: 1.75rem
+
+.pfm-dossier-block
+  padding: 1.35rem
+  background: $surface-subtle
+  border: 1px solid $hairline
+  border-radius: 8px
+
+.pfm-meta-list
+  margin: 0
+
+.pfm-meta-row
+  display: flex
+  flex-direction: column
+  gap: 0.15rem
+  padding: 0.65rem 0
+  border-top: 1px solid $hairline
+  &:first-child
+    padding-top: 0.15rem
+    border-top: 0
+  &:last-child
+    padding-bottom: 0
+  dt
+    font-size: 0.76rem
+    font-weight: 600
+    letter-spacing: 0.03em
+    color: $ink-muted
+  dd
+    margin: 0
+    font-size: 0.92rem
+    font-weight: 500
+    color: $ink
+    line-height: 1.45
+
+.pfm-side-links
+  display: flex
+  flex-direction: column
+
+.pfm-side-link
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.5rem
+  min-height: 44px
+  padding: 0.55rem 0.25rem
+  border-top: 1px solid $hairline
+  color: $ink
+  font-size: 0.9rem
+  font-weight: 600
+  text-decoration: none
+  transition: color 150ms $ease-out
+  &:first-child
+    border-top: 0
+  mat-icon
+    font-size: 18px
+    width: 18px
+    height: 18px
+    color: $ink-muted
+    flex-shrink: 0
+    transition: transform 150ms $ease-out, color 150ms $ease-out
+  &:hover
+    color: $accent-blue
+    mat-icon
+      color: $accent-blue
+      transform: translateX(2px)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.pfm-related
+  margin-top: 2.75rem
+  padding-top: 2rem
+  border-top: 1px solid $hairline
+
+.pfm-related-header
+  margin-bottom: 1.25rem
+  h2
+    margin-bottom: 0.35rem
+  p
+    margin: 0
+    font-size: 0.94rem
+    color: $ink-muted
+
+.pfm-related-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 1.25rem
+
+.pfm-related-card
+  display: flex
+  flex-direction: column
+  padding: 1.25rem
+  border: 1px solid $hairline
+  border-radius: 8px
+  background: $surface
+  text-decoration: none
+  transition: border-color 160ms $ease-out, transform 160ms $ease-out
+  &:hover
+    border-color: $accent-blue
+    transform: translateY(-2px)
+    .pfm-related-cta
+      color: $accent-hover
+      mat-icon
+        transform: translateX(2px)
+  &:focus-visible
+    outline: 2px solid $accent-blue
+    outline-offset: 2px
+
+.pfm-related-kicker
+  font-size: 0.76rem
+  font-weight: 600
+  letter-spacing: 0.03em
+  color: $ink-muted
+  margin-bottom: 0.4rem
+
+.pfm-related-title
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
+  font-size: 1.08rem
+  font-weight: 700
+  color: $navy-deep
+  margin: 0 0 0.5rem
+  line-height: 1.28
+
+.pfm-related-desc
+  margin: 0 0 1rem
+  font-size: 0.88rem
+  line-height: 1.55
+  color: $ink-secondary
+  flex: 1
+
+.pfm-related-cta
+  display: inline-flex
+  align-items: center
+  gap: 0.3rem
+  font-size: 0.84rem
+  font-weight: 600
+  color: $accent-blue
+  mat-icon
+    font-size: 16px
+    width: 16px
+    height: 16px
+    transition: transform 150ms $ease-out
+
+@media (max-width: 960px)
+  .pfm-reading-layout
+    grid-template-columns: 1fr
+  .pfm-related-grid
+    grid-template-columns: 1fr
+
+@media (max-width: 720px)
+  .pfm-facts-strip
+    grid-template-columns: 1fr
+  .pfm-fact-cell
+    padding: 1rem 0
+    & + &
+      padding-left: 0
+      border-left: 0
+      border-top: 1px solid $hairline
+  .pfm-windows
+    grid-template-columns: 1fr
+
+@media (prefers-reduced-motion: reduce)
+  .pfm-external-action,
+  .pfm-profile-link,
+  .pfm-profile-link mat-icon,
+  .pfm-side-link,
+  .pfm-side-link mat-icon,
+  .pfm-related-card,
+  .pfm-related-cta mat-icon
+    transition: none
+    &:hover
+      transform: none

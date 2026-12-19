@@ -86,11 +86,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
       outline: 2px solid $forest
       outline-offset: 2px
 
-  .donate-cta-lg
-    min-height: 44px
-    padding: 0 22px
-    font-size: 0.92rem
-
   h1
     font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
     font-weight: 700
@@ -180,6 +175,24 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
 
   .strong-link
     font-weight: 600
+
+  a.site-link
+    color: $accent-blue
+    font-weight: 600
+    background: $accent-soft
+    padding: 0.04em 0.3em
+    border-radius: 3px
+    text-decoration: underline
+    text-decoration-color: rgba(11, 90, 138, 0.45)
+    text-underline-offset: 3px
+    transition: background-color 140ms $ease-out, color 140ms $ease-out
+    &:hover
+      background: #dcebf6
+      color: $accent-hover
+      text-decoration-color: $accent-hover
+    &:focus-visible
+      outline: 2px solid $accent-blue
+      outline-offset: 2px
 
   .case-subhead
     font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
@@ -358,44 +371,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
       border-color: $accent-blue
       color: $accent-blue
 
-  .closing-cta-copy
-    max-width: 48ch
-    h3
-      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif
-      font-size: 1.25rem
-      font-weight: 700
-      color: $navy-deep
-      text-align: left
-      margin: 0 0 0.35rem
-      line-height: 1.25
-    p
-      margin: 0
-      font-size: 0.92rem
-      line-height: 1.55
-      color: $ink-muted
-
-  .archive-links
-    display: flex
-    align-items: center
-    gap: 1.25rem
-    flex-wrap: wrap
-    a
-      display: inline-flex
-      align-items: center
-      gap: 0.25rem
-      font-size: 0.84rem
-      font-weight: 600
-      color: $accent-blue
-      text-decoration: none
-      white-space: nowrap
-      mat-icon
-        font-size: 16px
-        width: 16px
-        height: 16px
-      &:hover
-        color: $accent-hover
-        text-decoration: underline
-
 .medguide-grid
   display: grid
   grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr)
@@ -445,35 +420,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   grid-template-columns: repeat(2, minmax(0, 1fr))
   gap: 1.5rem
   align-items: start
-
-.case-split
-  display: grid
-  grid-template-columns: minmax(0, 1fr) 290px
-  gap: 1.75rem 2.5rem
-  align-items: start
-  &.reverse
-    grid-template-columns: 290px minmax(0, 1fr)
-
-.case-portrait
-  width: 100%
-
-.closing-cta-band
-  display: flex
-  align-items: center
-  justify-content: space-between
-  gap: 1.5rem 2rem
-  flex-wrap: wrap
-  padding: 1.5rem 1.75rem
-  border-radius: 8px
-  border: 1px solid $hairline
-  background: $surface-subtle
-  margin-top: 2rem
-
-.closing-cta-actions
-  display: flex
-  flex-direction: column
-  align-items: flex-end
-  gap: 0.85rem
 
 .evidence-pair
   display: grid
@@ -868,17 +814,9 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     .evidence-pair,
     .media-prose-split,
     .medguide-grid,
-    .report-pages-grid,
-    .case-split,
-    .case-split.reverse
+    .report-pages-grid
       grid-template-columns: 1fr
       gap: 1.5rem
-
-    .case-portrait
-      max-width: 380px
-
-    .closing-cta-actions
-      align-items: flex-start
 
 @media (max-width: 600px)
   .intro-editorial
@@ -888,9 +826,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     .donate-cta,
     .doc-link
       min-height: 44px
-
-    .closing-cta-band
-      padding: 1.25rem 1rem
 
     .form-actions
       flex-direction: column

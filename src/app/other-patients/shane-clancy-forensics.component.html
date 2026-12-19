@@ -1,0 +1,331 @@
+<section class="scf-dossier" aria-labelledby="scf-main-heading">
+  <header class="scf-header">
+    <div class="scf-kicker">
+      <span>Forensic Clinical Vignette &amp; Pharmacogenetic Report</span>
+      <span class="scf-sep" aria-hidden="true">&middot;</span>
+      <span>Case Series Subject 20</span>
+      <span class="scf-sep" aria-hidden="true">&middot;</span>
+      <span>Citalopram (CYP450 &amp; Post-Mortem Toxicology)</span>
+    </div>
+    <h2 id="scf-main-heading">Clinical Vignette, DNA Analysis &amp; Post-Mortem Toxicology</h2>
+    <p class="scf-intro">
+      Detailed pharmacogenetic and clinical review of Shane Clancy (documented in forensic
+      literature as <strong>Subject 20</strong>, aged 22), examining inappropriate initial dosing,
+      overdose-and-restart <a class="site-link" routerLink="/akathisia">akathisia</a>,
+      <a class="site-link" routerLink="/dna-evidence">CYP450</a> genotype and age-dependent brain
+      enzyme development, and post-mortem citalopram toxicology findings.
+    </p>
+
+    <div class="scf-kpi-strip" role="region" aria-label="Key pharmacogenetic and toxicology figures">
+      <div class="scf-kpi-cell">
+        <span class="scf-kpi-value num">2D6 *1/*2</span>
+        <span class="scf-kpi-label">CYP2D6 genotype (with CYP2C9 *1/*1 &amp; CYP2C19 *1/*1)</span>
+      </div>
+      <div class="scf-kpi-cell">
+        <span class="scf-kpi-value num">574 mg</span>
+        <span class="scf-kpi-label">Day-5 citalopram overdose (23 tablets &times; 24.95 mg)</span>
+      </div>
+      <div class="scf-kpi-cell scf-kpi-alert">
+        <span class="scf-kpi-value num">3,100 ng/mL</span>
+        <span class="scf-kpi-label">Post-mortem haemolysed blood level (3.10 &micro;g/mL; ~30&times; therapeutic)</span>
+      </div>
+      <div class="scf-kpi-cell">
+        <span class="scf-kpi-value num">100&times;&ndash;500&times;</span>
+        <span class="scf-kpi-label">Post-discharge suicide rate multiplier vs. general population</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Clinical Vignette Timeline -->
+  <section class="scf-section" aria-labelledby="scf-timeline-heading">
+    <h3 id="scf-timeline-heading">Clinical Sequence: Inappropriate Dosing, Overdose &amp; Violent Akathisia</h3>
+    <p class="scf-lead-note">
+      The vignette documents a sharp transition from a non-violent, alcohol-free 22-year-old
+      student to severe <a class="site-link" routerLink="/akathisia">akathisia</a> and behavioral
+      collapse across two weeks of citalopram exposure, overdose, and dose restart.
+    </p>
+
+    <ol class="scf-timeline">
+      @for (stage of timelineStages; track stage.step) {
+        <li class="scf-timeline-item">
+          <div class="scf-step-meta">
+            <span class="scf-step-num num">{{ stage.step }}</span>
+            <span class="scf-step-timing">{{ stage.timing }}</span>
+          </div>
+          <div class="scf-step-body">
+            <h4>{{ stage.title }}</h4>
+            <p>{{ stage.summary }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- 2. DNA / CYP450 Pharmacogenetic Profile -->
+  <section class="scf-section" aria-labelledby="scf-dna-heading">
+    <h3 id="scf-dna-heading">DNA Genotype Profile &amp; Age-Dependent Cortical CYP2D6</h3>
+
+    <div class="scf-geno-grid">
+      @for (item of genotypes; track item.gene) {
+        <div class="scf-geno-card">
+          <div class="scf-geno-head">
+            <span class="scf-geno-gene">{{ item.gene }}</span>
+            <span class="scf-geno-allele num">{{ item.genotype }}</span>
+          </div>
+          <div class="scf-geno-role">{{ item.role }}</div>
+          <p class="scf-geno-note">{{ item.interpretation }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="scf-prose">
+      <p>
+        Citalopram interacts across four cytochrome pathways (inhibitor of <code>CYP1A2</code>,
+        substrate and inhibitor of <code>CYP2C19</code> and <code>CYP2D6</code>, and substrate of
+        <code>CYP3A4</code>), with hepatic clearance mediated primarily by
+        <a class="site-link" routerLink="/dna-evidence">CYP450</a> enzymes 3A4, 2C19, and 2D6.
+        Across doses of <span class="num">10&ndash;40 mg/day</span>, citalopram has an average
+        half-life of <span class="num">34 hours</span> (range <span class="num">28&ndash;48 hours</span>),
+        with <span class="num">93%</span> normally eliminated within <span class="num">7 days</span>.
+        While Shane&rsquo;s baseline genotypes were normal aside from one <code>CYP2D6*2</code>
+        variant of uncertain, possibly substrate-specific significance, two biological mechanisms
+        directly explain heightened neurotoxicity in a 22-year-old patient:
+      </p>
+
+      <div class="scf-mechanism-grid">
+        <div class="scf-mechanism-card">
+          <h4>Low Cortical CYP2D6 Until Age 24</h4>
+          <p>
+            Research by Mann et al.<sup class="scf-cite">ii</sup> shows that brain cortical
+            <code>CYP2D6</code> develops in three distinct phases: rising from birth to infancy,
+            showing no apparent increase until roughly age 20, and then increasing through age 80.
+            This developmentally low cortical CYP2D6 correlates with increased antidepressant-linked
+            suicidality in young people up to age 24&mdash;the exact threshold covered by mandated
+            black box warnings (though Australia&rsquo;s Therapeutic Goods Administration was
+            advised a black box warning was unnecessary).
+          </p>
+        </div>
+
+        <div class="scf-mechanism-card">
+          <h4>Dose-Related Metabolic Auto-Inhibition</h4>
+          <p>
+            Neither concurrent paracetamol nor penicillin would be expected to interfere with
+            citalopram clearance. However, citalopram inhibits both <code>CYP2C19</code> and
+            <code>CYP2D6</code> in a <strong>dose-related</strong> manner. Following a
+            <span class="num">574 mg</span> overdose and continued daily dosing, high and rising
+            drug concentrations can inhibit the very enzymes required to clear it&mdash;contributing
+            to clinical failure to metabolize the drug.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Post-Mortem Toxicology Comparison -->
+  <section class="scf-section" aria-labelledby="scf-tox-heading">
+    <h3 id="scf-tox-heading">Post-Mortem Toxicology vs. Therapeutic Reference Levels</h3>
+
+    <div class="scf-prose">
+      <p>
+        Post-mortem toxicology of haemolysed blood (collected at an unidentified post-mortem
+        interval from an unknown source) revealed a citalopram level of
+        <strong><span class="num">3.10 &micro;g/mL</span> (<span class="num">3,100 ng/mL</span>)</strong>&mdash;roughly
+        <strong>30 times</strong> the therapeutic range of
+        <span class="num">30&ndash;130 ng/mL</span> reported by Baumann et al.<sup class="scf-cite">i</sup>
+        Standard pharmacokinetics predict that nine days after ingesting
+        <span class="num">574 mg</span> (with <span class="num">10 mg/day</span> continuation),
+        blood levels should have fallen by half every <span class="num">35&ndash;48 hours</span>
+        (or dropped by <span class="num">93%</span> within 7 days). No standard product-information
+        model accounts for a concentration 30 times above therapeutic levels.
+      </p>
+    </div>
+
+    <div class="scf-table-wrap">
+      <table class="scf-table">
+        <thead>
+          <tr>
+            <th scope="col">Reference / Sample</th>
+            <th scope="col" class="num">Measured in ng/mL</th>
+            <th scope="col" class="num">Measured in &micro;g/mL</th>
+            <th scope="col">Forensic Context</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of toxicologyRows; track row.source) {
+            <tr [class.scf-row-alert]="row.highlight">
+              <td>
+                <strong>{{ row.source }}</strong>
+                <sup class="scf-cite">{{ row.cite }}</sup>
+              </td>
+              <td class="num">{{ row.ngPerMl }}</td>
+              <td class="num">{{ row.ugPerMl }}</td>
+              <td>{{ row.note }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="scf-prose">
+      <p>
+        As R. E. Ferner documented in his forensic pharmacology reviews<sup class="scf-cite">iii, iv</sup>,
+        there is no reliable or straightforward correspondence between drug concentrations measured
+        during life and those measured after death due to post-mortem redistribution. Post-mortem
+        blood levels therefore cannot be assumed to reflect exact antemortem brain exposure.
+      </p>
+    </div>
+
+    <blockquote class="scf-quote">
+      <p>&ldquo;Unlike airplanes, we have no black box recorder in our bodies.&rdquo;</p>
+      <footer>&mdash; Dr. David Flockart, Indiana University<sup class="scf-cite">v</sup></footer>
+    </blockquote>
+  </section>
+
+  <!-- 4. Clinical & Hospital Discharge Warning -->
+  <section class="scf-section scf-safety-panel" aria-labelledby="scf-safety-heading">
+    <h3 id="scf-safety-heading">Overdose Monitoring &amp; Post-Discharge Danger Window</h3>
+    <div class="scf-prose">
+      <p>
+        Behavioural disturbances are strongly associated with <strong>high or rapidly changing</strong>
+        blood and brain SSRI levels&mdash;explaining why both starting and stopping (or altering) a
+        dose represent acute danger periods for violence, suicide, and homicide.
+      </p>
+      <p>
+        This clinical vignette concludes that patients who have taken an SSRI overdose should
+        <strong>not be discharged from hospital until blood drug levels have returned to normal</strong>.
+        An overdosed yet conscious patient may appear sedated or &ldquo;zombie-like&rdquo; and
+        non-suicidal for the first two to three days, only for severe suicidality or homicidal
+        impulses to emerge days later during sustained high concentrations or rapid washout.
+        Patients who have attempted suicide on SSRIs face an elevated risk of both suicide and
+        homicide in the days following discharge<sup class="scf-cite">viii</sup>&mdash;a window in
+        which the suicide rate has long been documented at
+        <strong><span class="num">100</span> times</strong> the general population rate, and up to
+        <strong><span class="num">500</span> times</strong> for patients with
+        depression<sup class="scf-cite">ix</sup>.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Source PDF Document Viewer -->
+  <section class="scf-section" aria-labelledby="scf-pdf-heading">
+    <div class="scf-pdf-header">
+      <div>
+        <h3 id="scf-pdf-heading">Original Vignette &amp; DNA Analysis Report (PDF)</h3>
+        <p class="scf-pdf-subtitle">
+          Full 3-page Subject 20 forensic clinical vignette, CYP450 genotype summary, toxicology
+          table, and citations.
+        </p>
+      </div>
+      <a
+        class="scf-pdf-open"
+        [href]="pdfSrc"
+        target="_blank"
+        rel="noopener noreferrer">
+        <mat-icon aria-hidden="true">open_in_new</mat-icon>
+        <span>Open Full PDF</span>
+      </a>
+    </div>
+
+    <div class="scf-reader">
+      <div class="scf-reader-toolbar">
+        <div class="scf-toolbar-group">
+          <button
+            type="button"
+            class="scf-tool-btn"
+            aria-label="Previous page"
+            [disabled]="currentPage() <= 1"
+            (click)="prevPage()">
+            <mat-icon aria-hidden="true">chevron_left</mat-icon>
+          </button>
+          <span class="scf-page-indicator num">Page {{ currentPage() }} of {{ totalPages() }}</span>
+          <button
+            type="button"
+            class="scf-tool-btn"
+            aria-label="Next page"
+            [disabled]="currentPage() >= totalPages()"
+            (click)="nextPage()">
+            <mat-icon aria-hidden="true">chevron_right</mat-icon>
+          </button>
+        </div>
+
+        <div class="scf-toolbar-group">
+          <button
+            type="button"
+            class="scf-tool-btn"
+            aria-label="Zoom out"
+            [disabled]="zoom() <= 0.6"
+            (click)="zoomOut()">
+            <mat-icon aria-hidden="true">remove</mat-icon>
+          </button>
+          <button
+            type="button"
+            class="scf-zoom-btn num"
+            aria-label="Reset zoom to 100 percent"
+            (click)="resetZoom()">
+            {{ zoomPercent() }}%
+          </button>
+          <button
+            type="button"
+            class="scf-tool-btn"
+            aria-label="Zoom in"
+            [disabled]="zoom() >= 1.75"
+            (click)="zoomIn()">
+            <mat-icon aria-hidden="true">add</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="scf-reader-stage">
+        @if (pdfLoading()) {
+          <div class="scf-reader-status" role="status">
+            <mat-icon class="scf-spin" aria-hidden="true">autorenew</mat-icon>
+            <span>Loading Subject 20 Clinical Vignette &amp; DNA Analysis PDF...</span>
+          </div>
+        }
+
+        @if (pdfError()) {
+          <div class="scf-reader-status" role="alert">
+            <mat-icon aria-hidden="true">error_outline</mat-icon>
+            <p>Unable to render the PDF inline in this browser. Open the report directly below.</p>
+            <a
+              class="scf-pdf-open"
+              [href]="pdfSrc"
+              target="_blank"
+              rel="noopener noreferrer">
+              <mat-icon aria-hidden="true">open_in_new</mat-icon>
+              <span>Open PDF Document</span>
+            </a>
+          </div>
+        } @else {
+          <pdf-viewer
+            class="scf-pdf-viewer"
+            [src]="pdfSrc"
+            [page]="currentPage()"
+            [zoom]="zoom()"
+            [original-size]="false"
+            [fit-to-page]="true"
+            [show-all]="false"
+            [render-text]="true"
+            [autoresize]="true"
+            (after-load-complete)="onPdfLoaded($event)"
+            (error)="onPdfError()"
+            (pageChange)="onPageChange($event)">
+          </pdf-viewer>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Scholarly References -->
+  <section class="scf-section scf-references" aria-labelledby="scf-refs-heading">
+    <h3 id="scf-refs-heading">Clinical &amp; Forensic References</h3>
+    <ol class="scf-ref-list">
+      @for (ref of citations; track ref.numeral) {
+        <li>
+          <span class="scf-ref-num">{{ ref.numeral }}.</span>
+          <span>{{ ref.text }}</span>
+        </li>
+      }
+    </ol>
+  </section>
+</section>

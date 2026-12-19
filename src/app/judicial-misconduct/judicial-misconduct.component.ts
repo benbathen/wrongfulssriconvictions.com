@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 export interface ExhibitItem {
@@ -16,7 +17,7 @@ export interface SectionAnchor {
 
 @Component({
   selector: 'app-judicial-misconduct',
-  imports: [MatIconModule],
+  imports: [MatIconModule, RouterLink],
   templateUrl: './judicial-misconduct.component.html',
   styleUrls: ['./judicial-misconduct.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,

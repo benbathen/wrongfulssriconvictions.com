@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { PDFDocumentProxy, PdfViewerComponent } from 'ng2-pdf-viewer';
+import { LinkedTextComponent } from '../shared/linked-text.component';
 
 export type StudyCategory = 'all' | 'violence' | 'akathisia' | 'forensic' | 'clinical';
 
@@ -294,7 +296,7 @@ const STUDIES: ResearchStudy[] = [
 
 @Component({
   selector: 'app-scientific-research',
-  imports: [PdfViewerComponent, MatIconModule],
+  imports: [PdfViewerComponent, MatIconModule, RouterLink, LinkedTextComponent],
   templateUrl: './scientific-research.component.html',
   styleUrls: ['./scientific-research.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush

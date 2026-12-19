@@ -20,7 +20,7 @@
     <h1>Scientific Research</h1>
     <p class="deck">
       Key peer-reviewed studies, pharmacovigilance analyses, and forensic reviews documenting
-      antidepressant-related adverse events, akathisia, and medication-induced violence.
+      antidepressant-related adverse events, <a class="site-link" routerLink="/akathisia">akathisia</a>, and medication-induced violence.
     </p>
   </header>
 
@@ -80,7 +80,7 @@
             </h3>
 
             <p class="study-authors">{{ study.authors }}</p>
-            <p class="study-summary">{{ study.summary }}</p>
+            <p class="study-summary"><app-linked-text [text]="study.summary" excludeRoute="/scientific-research" /></p>
 
             <div class="study-actions">
               <button
@@ -326,7 +326,7 @@
 
               <h3 class="archive-title">{{ study.title }}</h3>
               <p class="archive-authors">{{ study.authors }}</p>
-              <p class="archive-summary">{{ study.summary }}</p>
+              <p class="archive-summary"><app-linked-text [text]="study.summary" excludeRoute="/scientific-research" /></p>
             </div>
 
             <div class="archive-row-actions">

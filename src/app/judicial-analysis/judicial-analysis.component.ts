@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FaersServiceService } from '../faers-service.service';
 import { forkJoin } from 'rxjs';
@@ -28,7 +29,7 @@ interface ContentSection {
  */
 @Component({
   selector: 'app-judicial-analysis',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './judicial-analysis.component.html',
   styleUrls: ['./judicial-analysis.component.sass'],
 })

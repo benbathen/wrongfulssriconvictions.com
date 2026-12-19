@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { PdfViewerComponent } from 'ng2-pdf-viewer';
 
 @Component({
   selector: 'app-fda-detailed-reports',
-  imports: [CommonModule, PdfViewerComponent],
+  imports: [CommonModule, PdfViewerComponent, RouterLink],
   templateUrl: './fda-detailed-reports.component.html',
   styleUrls: ['./fda-detailed-reports.component.sass']
 })

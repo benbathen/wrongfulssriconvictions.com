@@ -273,3 +273,25 @@ img, video, canvas, svg
         grid-template-columns: repeat(8, 1fr)
     @media screen and (max-width: $sm)
         grid-template-columns: repeat(4, 1fr)
+
+/* Editorial highlighted internal cross-links */
+a.site-link
+    color: #0b5a8a
+    font-weight: 600
+    background: #eef5fa
+    padding: 0.03em 0.28em
+    border-radius: 3px
+    text-decoration: underline
+    text-decoration-color: rgba(11, 90, 138, 0.45)
+    text-underline-offset: 3px
+    transition: background-color 140ms ease, color 140ms ease
+    strong, em, i, b
+        color: inherit
+    &:hover
+        background: #dcebf6
+        color: #08476e
+        text-decoration-color: #08476e
+    &:focus-visible
+        outline: 2px solid #0b5a8a
+        outline-offset: 2px
+

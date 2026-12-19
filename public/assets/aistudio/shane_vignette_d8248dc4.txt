@@ -1,0 +1,38 @@
+Youth suicide, inappropriate dosing and a suicide/homicide 
+
+Subject 20, youth homicide attempted homicide and suicide
+       Subject 20 (aged 22), a working student, genotypes 2D6*1*2, 2C9*1*1, 2C19*1*1, was grieving an amicable split with a girlfriend. He had lost weight. He was a popular young man, of excellent personality, whose refusal to use alcohol made him a desirable ‘designated driver’.
+       He was prescribed citalopram (Inh 1A2, Inh Sub 2C19 Sub Inh 2D6 Sub 3A4) 20 mg/day (double standard dose) concurrently with penicillin. 
+       On the fifth day, while talking to the departing girlfriend on the phone, he overdosed on the remaining 23 tablets (each contained 24.95 mg of citalopram, making a total of 574 mg), 2 gm of paracetamol and some penicillin. He slept that off, and reported the overdose to his doctor two days later.
+       The doctor restarted citalopram at 10/mg, a lower dose. He then became violently akathisic, unable to stay in one place, moving constantly between the houses of friends, unable to sit and have a conversation. According to his mother, communicating with him was like “talking to a brick wall”. His friends reported that, immediately after taking citalopram, he became agitated, emotional, irrational and aggressive. His brother saw him throw a mobile phone, destroying it, with trivial, if any provocation.
+       Nine days later, he joined friends at a pub. His former girlfriend’s new boyfriend was there, entirely by coincidence. That evening he was described as “quiet” initially but as he became more talkative, his friends elicited concern among those attending, about his potential for violence.
+       Sober, he drove others home, driving erratically and hitting the gutter. Then he went to a shop and bought knives. He returned to the home of the new boyfriend. He then launched an attack, killing him and injuring two other people. He sent a text message to ensure that he was found: “I’ve done something stupid. I am going to die,” before stabbing himself 19 times including fatally through the heart. 
+       A post mortem toxicology of blood (taken at an unidentified time after death by an unknown source), disclosed a level of citalopram 3.1 ?gm/ml, (3100 ng/mL). According to Baumann et al, the therapeutic level of citalopram is 30-130 ng/mL).i
+       Citalopram has a half-life of 34 hours and a range of 28-48 hours, across the dose range of 10-40 mg/day; 93 per cent is eliminated in 7 days. Citalopram is metabolized by CYP450, 3A4, 2C19 and 2D6. The subject’s genotypes were normal, with one variant, 2D6*2, of uncertain significance but possibly substrate specific. 
+       	CYP2D6 exhibits three distinct phases of change: 2D6 in the cortex or the brain increases from birth to infancy; then no apparent increase occurs until the age of twenty or so, after which it increases to the age of 80. ii This low level of cortical 2D6 correlates with increased suicidality in young people taking antidepressants to age 24 as defined in the mandated black box warning about sucidality in young people. The Australian Therapeutic Goods Administration (TGA) was advised that a black box warning was not needed in Australia. Neither paracetamol nor penicillin could be expected to interfere with the metabolism of citalopram. The ingestion of 574 mg of citalopram nine days earlier, and the continuing use of a lower dose of 10 mg/day, should still have produced a downward change in levels from a sleep inducing level following the overdose, falling by half every 35–48 hours, with an incremental upward change from continuing ingestion of 10 mg daily. 
+       The post mortem blood level of 3.10 ?g/mL (3100 ng/mL/mL) is about 30 times the therapeutic level. No reading of Product Information about absorption, distribution, metabolism and half-life (ranging from 35 to 48 hours) makes sense of this figure. The post mortem level in his blood was around 30 times that which would be expected if his blood level had indeed halved every 35–48 hours as expected, or had dropped by 93 per cent in 7 days; however, it was meaningless. 
+       Ferner reviewed the literature on forensic toxicology and found no reliable or obvious connection between concentrations measured in life and subsequent to death, finding that concentrations measured after death could not generally be interpreted to yield concentrations present before death.iii,iv 
+       Citalopram inhibits both 2C19 and 2D6 and inhibition is dose related, so inhibition of metabolism by high and rising blood levels of citalopram might have contributed to clinical evidence of failure to metabolize the drug. 
+       David Flockart of Indiana University says, “Unlike airplanes, we have no black box recorder in our bodies”.v
+       Behavioural disturbances are associated with high or fast changing blood and brain levels, hence the increased frequency of suicide associated with starting and stopping a drug, both danger periods for violence, suicide and homicide.  See figure 2
+       Source       Measured in ng/mL       Measured in ?g/mL       Therapeutic level Baumann et alvi       30–130       0.03–0.13       Therapeutic level suggested in Winekvii       0.000081–0.00016       0.081–0.16       Haemolysed blood level post mortem        3100       3.10       This vignette suggests persons who have taken an overdose of Selective Serotonin Re-uptake Inhibitors (SSRI) should not leave hospital until their blood level has returned to normal. Otherwise an overdosed but conscious person may be sleeping and in a zombie-like state and not suicidal in the next two or three days, but suicidality may return in subsequent days if there are high blood levels or a rapid fall of blood levels of the SSRI. Persons who have attempted suicide on SSRIs are at high risk of both suicide and homicide, which often occur in the days after discharge from hospital, particularly after an overdose. viii This pattern has been noticed in Australia, but poorly understood by psychiatrists. 
+Yet it has been known for at least a decade that the suicide rate in the immediate period after discharge is 100 times the rate for the general population; for patients with depression, it is up to 500 times.ix 
+
+
+i : Baumann P, Hiemke C, Ulrich S, Gaertner I, Rao ML, Eckermann G, Gerlach M, Kuss HJ, Laux G, Müller-Oerlinghausen B, Riederer P, Zernig G. Therapeutic monitoring of psychotropic drugs: an outline of the AGNP-TDM expert group consensus guideline. Ther Drug Monit. 2004 Apr;26(2):167-70. PubMed PMID: 15228159.
+ii Mann A, Miksys SL, Gaedigk A, Kish SJ, Mash DC, Tyndale RF. Theneuroprotective enzyme CYP2D6 increases in the brain with age and is lower inParkinson's disease patients. Neurobiol Aging. 2012 Sep;33(9):2160-71.doi:10.1016/j.neurobiolaging.2011.08.014. Epub 2011 Sep 29. PubMed PMID: 21958961.
+iii Ferner, R. E. (2008). Post?mortem clinical pharmacology. British journal of clinical pharmacology, 66(4), 430-443.
+iv RE Fermer, Forensic Pharmacology: Medicines, Mayhem, and Malpractice. Oxford Medical Publications 1996.
+v David Flockart personal communication.
+vi Bauman P et al., The ANGP-TDM Expert group consensus guidelines: Therapeutic drug monitoring in psychiatry. Pharmacopsychiatry 37 (2004), 243–265
+vii Winek CL, Wahba WW, Winek CL Jr, Balzer TW. Drug and chemical blood-level data. 2001. Forensic Sci Int. 2001 Nov 1;122(2-3):107-23. PubMed PMID: 11672964.
+viii Greenland H The Bulletin October 3, 2003.
+ix The Bulletin October 3, 2003
+---------------
+
+------------------------------------------------------------
+
+---------------
+
+------------------------------------------------------------
+

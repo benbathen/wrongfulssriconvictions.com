@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-fda-hearing-videos',
   templateUrl: './fda-hearing-videos.component.html',
   styleUrls: ['./fda-hearing-videos.component.sass']
